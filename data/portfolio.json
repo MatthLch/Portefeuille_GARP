@@ -242,6 +242,39 @@
       ],
       "statut": "ouverte",
       "date_sortie": "2026-11-30"
+    },
+    {
+      "ticker": "MC.PA",
+      "nom": "LVMH",
+      "pays": "FR",
+      "secteur": "Luxe",
+      "archetype": "Marques & medtech",
+      "devise": "EUR",
+      "date_entree": "2026-11-30",
+      "poids_cible": 1.5,
+      "cours_dcf": 406.45,
+      "rendement_implicite_pct": 9.9,
+      "prix_entree_max": 469.85,
+      "valeur_intrinseque": 512.19,
+      "methode_valo": "Reverse DCF : rendement implicite de 9,9 % au cours de 406,45 €, contre 9 % exigés pour un Gem de 16,8/20. FCF normalisé de 14,4 Md$, croissance de 8,2 % sur 5 ans (CA sur 10 ans) puis convergence vers 2 %.",
+      "gem_moat": 3.83,
+      "gem_management": 4.27,
+      "gem_reinvestissement": 3.93,
+      "gem_transparence": 4.73,
+      "vetos_ok": true,
+      "phase": "C",
+      "these": "Premier groupe mondial du luxe, avec un portefeuille de maisons dont la valeur tient à leur ancienneté et à leur rareté, impossibles à reproduire pour un nouvel entrant. Marge opérationnelle de 22 % en moyenne sur dix ans, conversion du résultat en cash supérieure à 100 %, endettement modéré. Le cycle du luxe s'est retourné (chiffre d'affaires en recul de 2 % par an sur trois ans) : le cours actuel rémunère ce ralentissement, avec un rendement implicite de 9,9 % si la croissance revient vers sa moyenne de long terme.",
+      "catalyseurs": [
+        "Reprise de la demande chinoise et américaine dans le haut de gamme",
+        "Effet de levier opérationnel au retour de la croissance",
+        "Poursuite des rachats d'actions et de la politique de dividende"
+      ],
+      "invalidation": [
+        "Le chiffre d'affaires de la mode et maroquinerie recule pendant deux exercices supplémentaires",
+        "La marge opérationnelle reste sous 18 % pendant deux exercices",
+        "Le pilier moat passe sous 3, par exemple avec une perte durable de pouvoir de prix de la maison principale"
+      ],
+      "statut": "ouverte"
     }
   ]
 }
