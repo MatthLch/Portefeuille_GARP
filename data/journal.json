@@ -137,6 +137,14 @@
       "ticker": "AUTO.L",
       "titre": "Autotrader complété à la ligne pleine",
       "texte": "Passage en phase A confirmé sur les relevés des 20 et 27 novembre. Comme prévu lors de l'entrée du 2 novembre en tranche réduite, le solde de 3 % est exécuté à la clôture du jour, ce qui porte la ligne à 4,5 %. Clôture du 27 novembre à 546,8 p, à 1,6 % du cours du reverse DCF (538,4 p) : le rendement implicite de 11,4 % pour 8 % exigés reste valable."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "Écarté",
+      "ticker": "BKNG",
+      "titre": "Booking reporté : toujours en phase B",
+      "etape_blocage": "Phase B",
+      "texte": "Rang 4 de la file, toujours en phase B au relevé du 27 novembre (cours 12,9 % sous la moyenne mobile 200 jours). Reporté pour la troisième semaine consécutive ; il garde son rang."
     }
   ]
 }
