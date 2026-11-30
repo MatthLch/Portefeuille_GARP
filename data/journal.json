@@ -145,6 +145,14 @@
       "titre": "Booking reporté : toujours en phase B",
       "etape_blocage": "Phase B",
       "texte": "Rang 4 de la file, toujours en phase B au relevé du 27 novembre (cours 12,9 % sous la moyenne mobile 200 jours). Reporté pour la troisième semaine consécutive ; il garde son rang."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "Écarté",
+      "ticker": "ZTS",
+      "titre": "Zoetis : rendement implicite passé sous le rendement exigé",
+      "etape_blocage": "Rendement",
+      "texte": "Huitième dossier de la file (Gem 17,6/20, rendement exigé de 9 %). Le cours ayant progressé de 12 % depuis le calcul initial, le reverse DCF a été refait à la clôture du 27 novembre (82,45 $) : le rendement implicite ressort à 8,9 %, sous les 9 % exigés. Conformément à la règle publiée le 22 octobre, le dossier sort de la file d'attente et passe en liste de suivi. Il pourra y revenir sous 81,39 $, prix auquel le rendement implicite retrouve 9 %."
     }
   ]
 }
