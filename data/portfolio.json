@@ -108,6 +108,14 @@
       "gem_transparence": 4.93,
       "vetos_ok": true,
       "phase": "P",
+      "mouvements": [
+        {
+          "date": "2026-11-30",
+          "type": "Renforcement",
+          "poids_pct": 3,
+          "motif": "Solde de la ligne pleine au passage confirmé en phase A"
+        }
+      ],
       "these": "Première plateforme d'annonces automobiles du Royaume-Uni. Les professionnels paient un abonnement pour accéder à l'audience, et l'effet de réseau entre acheteurs et vendeurs donne à la société un pouvoir de prix rare : marge opérationnelle de 65 % en moyenne sur dix ans, ROIC très élevé, peu de capital à réinvestir. Au cours de 538 p, le marché ne price aucune croissance, alors que le chiffre d'affaires progresse de 8 % par an depuis dix ans.",
       "catalyseurs": [
         "Hausse du revenu par professionnel, portée par les évolutions annuelles de prix et de produits",
@@ -232,7 +240,8 @@
         "Des marques importantes quittent la plateforme au profit de la vente en direct",
         "Le pilier management passe sous 3, par exemple sur une décision défavorable aux minoritaires de l'actionnaire de contrôle"
       ],
-      "statut": "ouverte"
+      "statut": "ouverte",
+      "date_sortie": "2026-11-30"
     }
   ]
 }
