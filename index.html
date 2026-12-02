@@ -343,6 +343,43 @@ footer p { margin: 0; max-width: 95ch; }
   .drawer { padding-inline: 18px; }
   .gem-row { grid-template-columns: minmax(0, 1fr) 90px 30px; }
 }
+/* Vue d'ensemble « bento » */
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(118px, auto); gap: 12px; }
+.bt { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.bt-hero { grid-column: span 2; grid-row: span 2; }
+.bt-donut { grid-row: span 2; }
+.bt-next { grid-column: span 2; }
+.bt-big { font: 500 2.75rem/1 var(--f-data); letter-spacing: -.03em; margin-top: 4px; }
+.bt-sub { font-size: var(--s-sm); color: var(--muted); }
+.bt-sub b { font-weight: 500; color: var(--ink); } .bt-sub b.pos { color: var(--pos); } .bt-sub b.neg { color: var(--neg); }
+.bt-spark { width: 100%; height: 96px; margin-top: auto; display: block; }
+.bt-foot { font-size: var(--s-xs); color: var(--muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.lg-pf, .lg-bm { display: inline-block; width: 14px; height: 2px; background: var(--accent); margin-left: 4px; }
+.lg-bm { background: var(--chart-bench); }
+.bt-v { font: 500 1.75rem/1.1 var(--f-data); letter-spacing: -.01em; }
+.bt-v small { font-size: .55em; color: var(--muted); margin-left: 4px; }
+.bt-d { font-size: var(--s-sm); color: var(--muted); margin-top: auto; }
+.bt-d b { color: var(--ink); font-weight: 600; }
+.bt-bar { position: relative; height: 6px; border-radius: 3px; background: var(--line); overflow: visible; }
+.bt-bar i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--accent); }
+.bt-bar em { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--ink); opacity: .5; }
+.bt-dots { display: grid; grid-template-columns: repeat(18, 1fr); gap: 3px; }
+.bt-dots i { height: 8px; border-radius: 2px; background: var(--line-strong); opacity: .5; }
+.bt-dots i.on { background: var(--accent); opacity: 1; }
+.bt-dots i.opt { opacity: .2; }
+.bt-dn { position: relative; width: 120px; height: 120px; margin: 8px auto 4px; }
+.bt-dn-c { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
+.bt-dn-c b { font: 500 1.25rem/1 var(--f-data); }
+.bt-dn-c span { font-size: var(--s-xs); color: var(--muted); }
+.bt-leg { display: grid; gap: 5px; font-size: var(--s-sm); margin-top: auto; }
+.bt-leg span { display: flex; align-items: center; gap: 8px; }
+.bt-leg i { width: 9px; height: 9px; border-radius: 2px; flex: none; }
+.bt-leg b { margin-left: auto; font-weight: 500; color: var(--muted); }
+@media (max-width: 900px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bt-hero, .bt-donut, .bt-next { grid-column: span 2; grid-row: auto; }
+  .bt-big { font-size: 2.25rem; }
+}
 /* Répartition */
 .rp { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); padding: 6px 20px; }
 .rp-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 14px 0; align-items: start; }
@@ -546,6 +583,54 @@ function repartition() {
       <div class="rp">${axes.map(barre).join("")}</div>
     </div>`;
 }
+/* Vue d'ensemble en grille (« bento ») en tête de la page Portefeuille */
+function donut(parts, size = 120, ep = 16) {
+  const r = (size - ep) / 2, c = 2 * Math.PI * r; let acc = 0;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true" style="transform:rotate(-90deg)">
+    ${parts.map(([w, col]) => { const len = w / 100 * c, seg = `<circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${col}" stroke-width="${ep}" stroke-dasharray="${Math.max(len - 1.5, 0)} ${c}" stroke-dashoffset="${-acc}"/>`; acc += len; return seg; }).join("")}</svg>`;
+}
+function bento(sy, ouvertes, ecartMoy, gemMoy) {
+  const s = D.site, c = D.marche.courbe || {}, ecart = sy.perf_benchmark_pct == null ? null : sy.perf_pct - sy.perf_benchmark_pct;
+  const pf = c.portefeuille || [], bm = c.benchmark || [];
+  const spark = pf.length > 1 ? (() => {
+    const all = pf.concat(bm.length === pf.length ? bm : []).filter(x => x != null), lo = Math.min(...all), hi = Math.max(...all), sp = hi - lo || 1, w = 320, h = 70;
+    const path = arr => arr.map((y, i) => `${i ? "L" : "M"}${(i / (arr.length - 1) * w).toFixed(1)},${(h - 4 - (y - lo) / sp * (h - 8)).toFixed(1)}`).join("");
+    return `<svg class="bt-spark" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+      ${bm.length === pf.length ? `<path d="${path(bm)}" fill="none" stroke="var(--chart-bench)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>` : ""}
+      <path d="${path(pf)}L${w},${h}L0,${h}Z" fill="var(--accent)" opacity=".08"/>
+      <path d="${path(pf)}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
+  })() : "";
+  // Répartition par zone, liquidités comprises
+  const g = {}; ouvertes.forEach(p => { const w = +(mk(p).poids_actuel_pct || 0); if (w > 0) { const k = zone(p.pays); g[k] = (g[k] || 0) + w; } });
+  const zs = Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, w], i) => [k, w, `var(--cat${i % 6 + 1})`]);
+  const cash = +(sy.cash_pct || 0);
+  const parts = zs.map(([, w, col]) => [w, col]).concat(cash > 0 ? [[cash, "var(--line-strong)"]] : []);
+  const prochain = (typeof prochainesExecutions === "function" ? prochainesExecutions() : [])[0];
+  const lignesCible = 15, nb = ouvertes.length;
+  return `<div class="bento">
+    <div class="bt bt-hero">
+      <span class="eyebrow">Valeur liquidative</span>
+      <span class="bt-big num">${fmt(sy.valeur, 0)} €</span>
+      <span class="bt-sub"><b class="num ${cls(sy.perf_pct)}">${pct(sy.perf_pct, 2)}</b> depuis le ${dfr(s.date_lancement)} · ${esc(s.benchmark_nom)} <b class="num">${pct(sy.perf_benchmark_pct, 2)}</b>${ecart == null ? "" : ` · écart <b class="num ${cls(ecart)}">${(ecart > 0 ? "+" : "") + fmt(ecart, 2)} pt</b>`}</span>
+      ${spark}
+      <span class="bt-foot">pour ${fmt(s.capital_initial, 0)} € de capital fictif · <span class="lg-pf"></span> portefeuille <span class="lg-bm"></span> indice</span>
+    </div>
+    <div class="bt bt-donut">
+      <span class="eyebrow">Répartition par zone</span>
+      <div class="bt-dn">${donut(parts)}<div class="bt-dn-c"><b class="num">${fmt(100 - cash, 0)} %</b><span>investis</span></div></div>
+      <div class="bt-leg">${zs.map(([k, w, col]) => `<span><i style="background:${col}"></i>${esc(k)}<b class="num">${fmt(w, 1)} %</b></span>`).join("")}${cash > 0 ? `<span><i style="background:var(--line-strong)"></i>Liquidités<b class="num">${fmt(cash, 1)} %</b></span>` : ""}</div>
+    </div>
+    <div class="bt"><span class="eyebrow">Lignes</span><span class="bt-v num">${nb}<small>/ ${lignesCible}</small></span>
+      <span class="bt-dots">${Array.from({ length: 18 }, (_, i) => `<i class="${i < nb ? "on" : i < 12 ? "" : "opt"}"></i>`).join("")}</span><span class="bt-d">cible 12 à 18 lignes</span></div>
+    <div class="bt"><span class="eyebrow">Liquidités</span><span class="bt-v num">${fmt(cash, 1)} %</span>
+      <span class="bt-bar"><i style="width:${Math.min(100, cash)}%"></i></span><span class="bt-d">investissement progressif, une ligne par semaine</span></div>
+    <div class="bt"><span class="eyebrow">Rendement implicite à l'entrée</span><span class="bt-v num">${ecartMoy == null ? "—" : "+" + fmt(ecartMoy, 1) + " pt"}</span><span class="bt-d">en moyenne au-dessus du rendement exigé (8 à 10 % selon le score)</span></div>
+    <div class="bt"><span class="eyebrow">Score Gem moyen</span><span class="bt-v num">${fmt(gemMoy, 1)}<small>/20</small></span>
+      <span class="bt-bar"><i style="width:${Math.min(100, gemMoy / 20 * 100)}%"></i><em style="left:${s.seuil_gem / 20 * 100}%"></em></span><span class="bt-d">seuil ${s.seuil_gem}/20, aucun pilier sous ${s.plancher_pilier ?? 3}</span></div>
+    <div class="bt bt-next"><span class="eyebrow">Prochaine exécution</span>
+      ${prochain ? `<span class="bt-v num">${prochain.semaine ? "sem. du " : prochain.borne ? "≤ " : ""}${dfr(prochain.date).slice(0, 5)}</span><span class="bt-d"><b>${esc(prochain.p ? prochain.p.nom : prochain.nom)}</b> · ${esc(prochain.action)}</span>` : `<span class="bt-d">Aucune échéance prévue</span>`}</div>
+  </div>`;
+}
 /* Dates ISO (AAAA-MM-JJ) en heure locale */
 const isoJ = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const dIso = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
@@ -724,12 +809,7 @@ function renderPortefeuille() {
       <th class="n">Gem /20</th><th>Règles</th></tr></thead>`;
 
   v.innerHTML = `
-    <div class="kpis">
-      <div class="kpi"><span class="eyebrow">Valeur liquidative</span><span class="v num">${fmt(sy.valeur, 0)} €</span><span class="d">pour ${fmt(s.capital_initial, 0)} € de capital fictif</span></div>
-      <div class="kpi"><span class="eyebrow">Lignes</span><span class="v num">${ouvertes.length}</span><span class="d">${fmt(sy.cash_pct, 1)} % de liquidités · cible 12 à 18 lignes</span></div>
-      <div class="kpi"><span class="eyebrow">Rendement implicite à l'entrée</span><span class="v num">${ecartMoy == null ? "—" : "+" + fmt(ecartMoy, 1) + " pt"}</span><span class="d">en moyenne au-dessus du rendement exigé (8 à 10 % selon le score)</span></div>
-      <div class="kpi"><span class="eyebrow">Score Gem moyen</span><span class="v num">${fmt(gemMoy, 1)}/20</span><span class="d">seuil ${s.seuil_gem}/20, aucun pilier sous ${s.plancher_pilier ?? 3}</span></div>
-    </div>
+    ${bento(sy, ouvertes, ecartMoy, gemMoy)}
 
     <div>
       <div class="sec-head"><h2>Performance comparée</h2><p>Base 100 au ${dfr(s.date_lancement)}, dividendes bruts encaissés en liquidités, frais de ${fmt(s.frais_transaction_pct, 2)} % inclus</p></div>
