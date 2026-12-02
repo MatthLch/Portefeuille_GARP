@@ -367,6 +367,10 @@ footer p { margin: 0; max-width: 95ch; }
 .bt-dots i { height: 8px; border-radius: 2px; background: var(--line-strong); opacity: .5; }
 .bt-dots i.on { background: var(--accent); opacity: 1; }
 .bt-dots i.opt { opacity: .2; }
+.bt-seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--bg); border: 1px solid var(--line); align-self: flex-start; }
+.bt-seg button { font: 500 var(--s-xs)/1 var(--f-ui); padding: 6px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; }
+.bt-seg button[aria-selected="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.bt-seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .bt-dn { position: relative; width: 120px; height: 120px; margin: 8px auto 4px; }
 .bt-dn-c { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; }
 .bt-dn-c b { font: 500 1.25rem/1 var(--f-data); }
@@ -600,11 +604,20 @@ function bento(sy, ouvertes, ecartMoy, gemMoy) {
       <path d="${path(pf)}L${w},${h}L0,${h}Z" fill="var(--accent)" opacity=".08"/>
       <path d="${path(pf)}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`;
   })() : "";
-  // Répartition par zone, liquidités comprises
-  const g = {}; ouvertes.forEach(p => { const w = +(mk(p).poids_actuel_pct || 0); if (w > 0) { const k = zone(p.pays); g[k] = (g[k] || 0) + w; } });
-  const zs = Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, w], i) => [k, w, `var(--cat${i % 6 + 1})`]);
+  // Répartition, liquidités comprises, selon trois axes au choix
   const cash = +(sy.cash_pct || 0);
-  const parts = zs.map(([, w, col]) => [w, col]).concat(cash > 0 ? [[cash, "var(--line-strong)"]] : []);
+  const AXES = { zone: ["Zone", p => zone(p.pays)],
+    devise: ["Devise", p => { const d = (p.devise || "").toUpperCase(); return d === "GBX" ? "GBP" : d || "—"; }],
+    archetype: ["Archétype", p => p.archetype || "Non renseigné"] };
+  const groupes = cle => { const g = {}; ouvertes.forEach(p => { const w = +(mk(p).poids_actuel_pct || 0); if (w > 0) { const k = cle(p); g[k] = (g[k] || 0) + w; } });
+    return Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, w], i) => [k, w, `var(--cat${i % 6 + 1})`]); };
+  const rendu = {}; Object.entries(AXES).forEach(([id, [, cle]]) => {
+    const zs = groupes(cle), parts = zs.map(([, w, col]) => [w, col]).concat(cash > 0 ? [[cash, "var(--line-strong)"]] : []);
+    rendu[id] = { dn: `${donut(parts)}<div class="bt-dn-c"><b class="num">${fmt(100 - cash, 0)} %</b><span>investis</span></div>`,
+      leg: zs.map(([k, w, col]) => `<span><i style="background:${col}"></i>${esc(k)}<b class="num">${fmt(w, 1)} %</b></span>`).join("")
+        + (cash > 0 ? `<span><i style="background:var(--line-strong)"></i>Liquidités<b class="num">${fmt(cash, 1)} %</b></span>` : "") };
+  });
+  window.__repartition = rendu;
   const prochain = (typeof prochainesExecutions === "function" ? prochainesExecutions() : [])[0];
   const lignesCible = 15, nb = ouvertes.length;
   return `<div class="bento">
@@ -616,9 +629,10 @@ function bento(sy, ouvertes, ecartMoy, gemMoy) {
       <span class="bt-foot">pour ${fmt(s.capital_initial, 0)} € de capital fictif · <span class="lg-pf"></span> portefeuille <span class="lg-bm"></span> indice</span>
     </div>
     <div class="bt bt-donut">
-      <span class="eyebrow">Répartition par zone</span>
-      <div class="bt-dn">${donut(parts)}<div class="bt-dn-c"><b class="num">${fmt(100 - cash, 0)} %</b><span>investis</span></div></div>
-      <div class="bt-leg">${zs.map(([k, w, col]) => `<span><i style="background:${col}"></i>${esc(k)}<b class="num">${fmt(w, 1)} %</b></span>`).join("")}${cash > 0 ? `<span><i style="background:var(--line-strong)"></i>Liquidités<b class="num">${fmt(cash, 1)} %</b></span>` : ""}</div>
+      <span class="eyebrow">Répartition</span>
+      <div class="bt-seg" role="tablist" aria-label="Axe de répartition">${Object.entries(AXES).map(([id, [lib]], i) => `<button type="button" role="tab" data-axe="${id}" aria-selected="${i === 0}">${lib}</button>`).join("")}</div>
+      <div class="bt-dn">${rendu.zone.dn}</div>
+      <div class="bt-leg">${rendu.zone.leg}</div>
     </div>
     <div class="bt"><span class="eyebrow">Lignes</span><span class="bt-v num">${nb}<small>/ ${lignesCible}</small></span>
       <span class="bt-dots">${Array.from({ length: 18 }, (_, i) => `<i class="${i < nb ? "on" : i < 12 ? "" : "opt"}"></i>`).join("")}</span><span class="bt-d">cible 12 à 18 lignes</span></div>
@@ -631,6 +645,14 @@ function bento(sy, ouvertes, ecartMoy, gemMoy) {
       ${prochain ? `<span class="bt-v num">${prochain.semaine ? "sem. du " : prochain.borne ? "≤ " : ""}${dfr(prochain.date).slice(0, 5)}</span><span class="bt-d"><b>${esc(prochain.p ? prochain.p.nom : prochain.nom)}</b> · ${esc(prochain.action)}</span>` : `<span class="bt-d">Aucune échéance prévue</span>`}</div>
   </div>`;
 }
+document.addEventListener("click", e => {
+  const b = e.target.closest(".bt-seg button[data-axe]");
+  if (!b || !window.__repartition) return;
+  const carte = b.closest(".bt-donut"), r = window.__repartition[b.dataset.axe];
+  if (!r) return;
+  carte.querySelectorAll(".bt-seg button").forEach(x => x.setAttribute("aria-selected", x === b));
+  carte.querySelector(".bt-dn").innerHTML = r.dn; carte.querySelector(".bt-leg").innerHTML = r.leg;
+});
 /* Dates ISO (AAAA-MM-JJ) en heure locale */
 const isoJ = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const dIso = iso => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d); };
@@ -828,8 +850,6 @@ function renderPortefeuille() {
       </div>
       <p class="rule-note">Le cours d'exécution est la clôture réelle du jour d'exécution, relevée automatiquement, et non un cours saisi à la main.</p>
     </div>
-
-    ${repartition()}
 
     ${(() => {
       const it = prochainesExecutions();
