@@ -626,7 +626,7 @@ function bento(sy, ouvertes, ecartMoy, gemMoy) {
       <span class="bt-big num">${fmt(sy.valeur, 0)} €</span>
       <span class="bt-sub"><b class="num ${cls(sy.perf_pct)}">${pct(sy.perf_pct, 2)}</b> depuis le ${dfr(s.date_lancement)} · ${esc(s.benchmark_nom)} <b class="num">${pct(sy.perf_benchmark_pct, 2)}</b>${ecart == null ? "" : ` · écart <b class="num ${cls(ecart)}">${(ecart > 0 ? "+" : "") + fmt(ecart, 2)} pt</b>`}</span>
       ${spark}
-      <span class="bt-foot">pour ${fmt(s.capital_initial, 0)} € de capital fictif · <span class="lg-pf"></span> portefeuille <span class="lg-bm"></span> indice</span>
+      <span class="bt-foot">pour ${fmt(s.capital_initial, 0)} € de capital fictif, liquidités comprises · ${fmt(100 - cash, 0)} % investis · <span class="lg-pf"></span> portefeuille <span class="lg-bm"></span> indice</span>
     </div>
     <div class="bt bt-donut">
       <span class="eyebrow">Répartition</span>
@@ -637,7 +637,7 @@ function bento(sy, ouvertes, ecartMoy, gemMoy) {
     <div class="bt"><span class="eyebrow">Lignes</span><span class="bt-v num">${nb}<small>/ ${lignesCible}</small></span>
       <span class="bt-dots">${Array.from({ length: 18 }, (_, i) => `<i class="${i < nb ? "on" : i < 12 ? "" : "opt"}"></i>`).join("")}</span><span class="bt-d">cible 12 à 18 lignes</span></div>
     <div class="bt"><span class="eyebrow">Liquidités</span><span class="bt-v num">${fmt(cash, 1)} %</span>
-      <span class="bt-bar"><i style="width:${Math.min(100, cash)}%"></i></span><span class="bt-d">investissement progressif, une ligne par semaine</span></div>
+      <span class="bt-bar"><i style="width:${Math.min(100, cash)}%"></i></span><span class="bt-d">${sy.monetaire_actif && s.monetaire ? `placées en monétaire euro (${esc(s.monetaire.nom.replace(/ UCITS ETF.*$/, ""))})${sy.revenus_monetaire ? `, ${fmt(sy.revenus_monetaire, 0)} € d'intérêts` : ""} · ` : ""}investissement progressif, une ligne par semaine</span></div>
     <div class="bt"><span class="eyebrow">Rendement implicite à l'entrée</span><span class="bt-v num">${ecartMoy == null ? "—" : "+" + fmt(ecartMoy, 1) + " pt"}</span><span class="bt-d">en moyenne au-dessus du rendement exigé (8 à 10 % selon le score)</span></div>
     <div class="bt"><span class="eyebrow">Score Gem moyen</span><span class="bt-v num">${fmt(gemMoy, 1)}<small>/20</small></span>
       <span class="bt-bar"><i style="width:${Math.min(100, gemMoy / 20 * 100)}%"></i><em style="left:${s.seuil_gem / 20 * 100}%"></em></span><span class="bt-d">seuil ${s.seuil_gem}/20, aucun pilier sous ${s.plancher_pilier ?? 3}</span></div>

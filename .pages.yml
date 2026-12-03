@@ -157,6 +157,18 @@ content:
       - { name: frais_transaction_pct, label: Frais par transaction (%), type: number }
       - { name: benchmark_ticker, label: "Ticker Yahoo du benchmark (coté dans la devise du portefeuille)", type: string }
       - { name: benchmark_nom, label: Nom du benchmark, type: string }
+      - name: monetaire
+        label: Placement des liquidités (fonds monétaire)
+        type: object
+        fields:
+          - { name: nom, label: Nom du fonds, type: string }
+          - { name: isin, label: ISIN, type: string }
+          - { name: ticker, label: "Ticker Yahoo (coté en euros)", type: string }
+          - name: date_debut
+            label: "Date de mise en place (liquidités placées à la clôture de ce jour)"
+            type: date
+            options:
+              format: yyyy-MM-dd
       - { name: seuil_gem, label: Seuil Gem (/20), type: number }
       - { name: plancher_pilier, label: Note minimale par pilier, type: number }
       - name: rendements_exiges
