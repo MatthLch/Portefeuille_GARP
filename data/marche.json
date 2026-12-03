@@ -5,7 +5,7 @@
  "synthese": {
   "valeur": 99779.99,
   "perf_pct": -0.22,
-  "perf_benchmark_pct": 0.04,
+  "perf_benchmark_pct": 0.45,
   "volatilite_pct": 2.02,
   "drawdown_max_pct": -0.91,
   "cash_pct": 76.94,
@@ -300,8 +300,8 @@
    97.914,
    99.007,
    100.038,
-   100.038,
-   100.038
+   100.446,
+   100.446
   ]
  },
  "avertissements": []
