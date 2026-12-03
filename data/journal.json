@@ -160,6 +160,12 @@
       "ticker": "MC.PA",
       "titre": "Entrée partielle sur LVMH",
       "texte": "Pourquoi ce dossier : Premier groupe mondial du luxe, dont les maisons constituent une barrière à l'entrée impossible à reproduire. Le cycle s'est retourné, et le cours rémunère ce ralentissement.\n\nDécision : Rang 9 de la file, réintégré le 23 novembre ; Booking est reporté (phase B) et Zoetis sort de la file (rendement implicite passé sous l'exigé). Clôture du 27 novembre à 400,95 €, à moins de 10 % du cours du reverse DCF : rendement implicite de 9,9 % pour 9 % exigés. Phase C : tranche réduite de 1,5 % à la clôture du jour, solde au passage en phase A et au plus tard le 28 février 2027.\n\nPoint de vigilance : La croissance retenue (8,2 %, celle des dix dernières années) suppose un retour à la moyenne : sur trois ans, le chiffre d'affaires recule de 2 % par an. C'est le principal risque de la thèse."
+    },
+    {
+      "date": "2026-12-03",
+      "type": "Note",
+      "titre": "Les liquidités sont désormais placées en fonds monétaire euro",
+      "texte": "Depuis le lancement, la trésorerie non investie restait sans rémunération. Ce n'était pas un choix : cela ajoutait au coût de l'attente une perte qui ne rémunérait aucun risque. À partir de la clôture du 3 décembre 2026, les liquidités sont placées dans l'iShares EUR Cash UCITS ETF (Acc) (ISIN IE000JJPY166) : un fonds monétaire euro indexé sur le taux au jour le jour, sans duration ni risque de crédit, en réplication physique, avec 0,10 % de frais courants. Les achats d'actions sont financés par la vente de parts, et le produit des ventes est replacé dans le fonds.\n\nLa règle s'applique à partir d'aujourd'hui, sans effet rétroactif. Sur la période du 22 octobre au 3 décembre, le manque à gagner est estimé à environ 270 €, soit 0,27 point de performance. Il reste dans l'historique publié.\n\nLa performance continue d'être calculée sur le capital total, liquidités comprises. Le taux de déploiement (la part investie en actions) est affiché à côté."
     }
   ]
 }
