@@ -5,6 +5,10 @@ Met à jour data/marche.json à partir de data/site.json et data/portfolio.json.
 - Télécharge les cours de clôture bruts et les dividendes via yfinance. Les dividendes
   sont crédités en cash à leur date de détachement (montant brut, sans retenue à la source),
   de sorte que les cours d'exécution et les PRU publiés ne changent jamais après coup.
+- À partir de la date fixée dans site.json (bloc « monetaire »), les liquidités sont placées
+  dans le fonds monétaire indiqué : elles suivent sa valeur de clôture jour après jour. Les achats
+  d'actions sont financés par la vente de parts, les ventes réinvesties en parts, sans frais
+  supplémentaires (les frais courants du fonds sont déjà dans son cours).
 - Convertit chaque ligne dans la devise du portefeuille (EUR par défaut).
 - Recalcule la valeur liquidative jour par jour : chaque ligne est exécutée au
   cours de clôture RÉEL du jour d'exécution (pas au cours saisi à la main),
@@ -194,6 +198,9 @@ def calculer(site: dict, portefeuille: dict, closes: pd.DataFrame,
     bench = site["benchmark_ticker"]
     lancement = pd.Timestamp(site["date_lancement"])
     avertissements: list[str] = []
+    mm = site.get("monetaire") or {}
+    mm_ticker = mm.get("ticker")
+    mm_debut = pd.Timestamp(mm["date_debut"]) if mm.get("date_debut") else None
 
     # Date de la dernière vraie cotation de chaque titre, avant tout report du cours précédent.
     derniere_cotation = {t: closes[t].last_valid_index() for t in closes.columns}
@@ -275,12 +282,26 @@ def calculer(site: dict, portefeuille: dict, closes: pd.DataFrame,
                 div_base[t] = vers_base(p, d).fillna(0.0)
     total_dividendes = 0.0
 
+    # Fonds monétaire : rendement quotidien appliqué aux liquidités détenues la veille au soir.
+    rend_mm = None
+    if mm_ticker and mm_debut is not None:
+        if mm_ticker in closes and closes[mm_ticker].notna().any():
+            rend_mm = closes[mm_ticker].ffill().pct_change().fillna(0.0)
+        else:
+            avertissements.append(f"Pas de cours pour le fonds monétaire {mm_ticker} : liquidités non rémunérées.")
+    revenus_mm = 0.0
+
     cash = capital
     titres: dict[str, float] = {}
     infos: dict[str, dict] = {}
     vl = pd.Series(index=idx, dtype=float)
     k = 0
     for jour in idx:
+        # Liquidités placées au soir de la date de début : le rendement court à partir de la séance suivante.
+        if rend_mm is not None and jour > mm_debut:
+            gain_mm = cash * float(rend_mm.loc[jour])
+            cash += gain_mm
+            revenus_mm += gain_mm
         # Le dividende revient aux titres détenus à la veille du détachement : crédit avant les ordres du jour.
         for t, n in titres.items():
             if t in div_base:
@@ -398,6 +419,9 @@ def calculer(site: dict, portefeuille: dict, closes: pd.DataFrame,
             "volatilite_pct": round(vol * 100, 2) if vol is not None else None,
             "drawdown_max_pct": round(dd * 100, 2),
             "cash_pct": round(cash / valeur * 100, 2),
+            "taux_deploiement_pct": round((1 - cash / valeur) * 100, 2),
+            "monetaire_actif": rend_mm is not None and dernier >= mm_debut,
+            "revenus_monetaire": round(revenus_mm, 2),
             "dividendes_encaisses": round(total_dividendes, 2),
             "nb_lignes": len(titres),
             "jours": nb_jours,
@@ -419,7 +443,8 @@ def main() -> None:
     base = site.get("devise_portefeuille", "EUR")
     positions = [p for p in portefeuille.get("positions", []) if p.get("ticker")]
 
-    tickers = sorted({p["ticker"] for p in positions} | {site["benchmark_ticker"]})
+    mm_ticker = (site.get("monetaire") or {}).get("ticker")
+    tickers = sorted({p["ticker"] for p in positions} | {site["benchmark_ticker"]} | ({mm_ticker} if mm_ticker else set()))
     devises = sorted({devise_reelle(p["devise"]) for p in positions} - {base})
     tickers += [ticker_fx(d, base) for d in devises]
     debut = min([site["date_lancement"]] + [p["date_entree"] for p in positions])
