@@ -3,15 +3,15 @@
  "maj": "2026-12-04",
  "devise": "EUR",
  "synthese": {
-  "valeur": 99918.59,
-  "perf_pct": -0.08,
-  "perf_benchmark_pct": 0.76,
-  "volatilite_pct": 1.98,
+  "valeur": 100251.06,
+  "perf_pct": 0.25,
+  "perf_benchmark_pct": -0.22,
+  "volatilite_pct": 2.21,
   "drawdown_max_pct": -0.91,
-  "cash_pct": 76.83,
-  "taux_deploiement_pct": 23.17,
+  "cash_pct": 76.59,
+  "taux_deploiement_pct": 23.41,
   "monetaire_actif": true,
-  "revenus_monetaire": 0.0,
+  "revenus_monetaire": 9.29,
   "dividendes_encaisses": 20.83,
   "nb_lignes": 7,
   "jours": 43
@@ -39,12 +39,12 @@
    "cours_actuel": 1131.0,
    "date_cours": "2026-12-04",
    "perf_locale_pct": 0.27,
-   "perf_base_pct": 1.76,
+   "perf_base_pct": 1.83,
    "contribution_pct": 0.08,
    "investi_pct": 4.5,
-   "valeur": 4579.03,
+   "valeur": 4582.5,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.58
+   "poids_actuel_pct": 4.57
   },
   "EVO.ST": {
    "jour_execution": "2026-10-26",
@@ -65,15 +65,15 @@
      "poids_pct": 3.0
     }
    ],
-   "cours_actuel": 856.0,
-   "date_cours": "2026-12-03",
-   "perf_locale_pct": -0.54,
-   "perf_base_pct": -1.31,
-   "contribution_pct": -0.06,
+   "cours_actuel": 877.6,
+   "date_cours": "2026-12-04",
+   "perf_locale_pct": 1.97,
+   "perf_base_pct": 1.07,
+   "contribution_pct": 0.05,
    "investi_pct": 4.5,
-   "valeur": 4440.95,
+   "valeur": 4548.36,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.44
+   "poids_actuel_pct": 4.54
   },
   "AUTO.L": {
    "jour_execution": "2026-11-02",
@@ -94,15 +94,15 @@
      "poids_pct": 3.0
     }
    ],
-   "cours_actuel": 543.0,
-   "date_cours": "2026-12-03",
-   "perf_locale_pct": 1.38,
-   "perf_base_pct": 1.44,
-   "contribution_pct": 0.06,
+   "cours_actuel": 555.4,
+   "date_cours": "2026-12-04",
+   "perf_locale_pct": 3.69,
+   "perf_base_pct": 3.64,
+   "contribution_pct": 0.16,
    "investi_pct": 4.5,
-   "valeur": 4564.64,
+   "valeur": 4663.95,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.57
+   "poids_actuel_pct": 4.65
   },
   "FHI": {
    "jour_execution": "2026-11-10",
@@ -123,15 +123,15 @@
      "poids_pct": 3.0
     }
    ],
-   "cours_actuel": 62.45,
-   "date_cours": "2026-12-03",
-   "perf_locale_pct": -1.94,
-   "perf_base_pct": 0.19,
-   "contribution_pct": 0.01,
+   "cours_actuel": 63.07,
+   "date_cours": "2026-12-04",
+   "perf_locale_pct": -0.97,
+   "perf_base_pct": 1.47,
+   "contribution_pct": 0.07,
    "investi_pct": 4.5,
-   "valeur": 4508.35,
+   "valeur": 4566.15,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.51
+   "poids_actuel_pct": 4.55
   },
   "RMV.L": {
    "jour_execution": "2026-11-16",
@@ -146,15 +146,15 @@
      "poids_pct": 2.25
     }
    ],
-   "cours_actuel": 533.4,
-   "date_cours": "2026-12-03",
-   "perf_locale_pct": -7.97,
-   "perf_base_pct": -7.94,
-   "contribution_pct": -0.18,
+   "cours_actuel": 550.0,
+   "date_cours": "2026-12-04",
+   "perf_locale_pct": -5.11,
+   "perf_base_pct": -5.18,
+   "contribution_pct": -0.12,
    "investi_pct": 2.25,
-   "valeur": 2071.31,
+   "valeur": 2133.52,
    "dividendes": 0.0,
-   "poids_actuel_pct": 2.07
+   "poids_actuel_pct": 2.13
   },
   "3092.T": {
    "jour_execution": "2026-11-24",
@@ -172,10 +172,10 @@
    "cours_actuel": 1163.0,
    "date_cours": "2026-12-04",
    "perf_locale_pct": -1.27,
-   "perf_base_pct": -1.77,
+   "perf_base_pct": -1.7,
    "contribution_pct": -0.03,
    "investi_pct": 1.5,
-   "valeur": 1473.43,
+   "valeur": 1474.55,
    "dividendes": 0.0,
    "poids_actuel_pct": 1.47
   },
@@ -192,15 +192,15 @@
      "poids_pct": 1.5
     }
    ],
-   "cours_actuel": 398.8,
-   "date_cours": "2026-12-03",
-   "perf_locale_pct": 0.77,
-   "perf_base_pct": 2.06,
-   "contribution_pct": 0.03,
+   "cours_actuel": 396.65,
+   "date_cours": "2026-12-04",
+   "perf_locale_pct": 0.23,
+   "perf_base_pct": 1.52,
+   "contribution_pct": 0.02,
    "investi_pct": 1.5,
-   "valeur": 1510.05,
+   "valeur": 1501.91,
    "dividendes": 20.83,
-   "poids_actuel_pct": 1.51
+   "poids_actuel_pct": 1.5
   }
  },
  "courbe": {
@@ -270,7 +270,7 @@
    99.815,
    99.866,
    99.91,
-   99.919
+   100.251
   ],
   "benchmark": [
    100.0,
@@ -304,7 +304,7 @@
    100.038,
    100.446,
    100.762,
-   100.762
+   99.777
   ]
  },
  "avertissements": []
