@@ -166,6 +166,13 @@
       "type": "Note",
       "titre": "Les liquidités sont désormais placées en fonds monétaire euro",
       "texte": "Depuis le lancement, la trésorerie non investie restait sans rémunération. Ce n'était pas un choix : cela ajoutait au coût de l'attente une perte qui ne rémunérait aucun risque. À partir de la clôture du 3 décembre 2026, les liquidités sont placées dans l'iShares EUR Cash UCITS ETF (Acc) (ISIN IE000JJPY166) : un fonds monétaire euro indexé sur le taux au jour le jour, sans duration ni risque de crédit, en réplication physique, avec 0,10 % de frais courants. Les achats d'actions sont financés par la vente de parts, et le produit des ventes est replacé dans le fonds.\n\nLa règle s'applique à partir d'aujourd'hui, sans effet rétroactif. Sur la période du 22 octobre au 3 décembre, le manque à gagner est estimé à environ 270 €, soit 0,27 point de performance. Il reste dans l'historique publié.\n\nLa performance continue d'être calculée sur le capital total, liquidités comprises. Le taux de déploiement (la part investie en actions) est affiché à côté."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "Renforcement",
+      "ticker": "RMV.L",
+      "titre": "Rightmove complété à la ligne pleine",
+      "texte": "Comme prévu lors de l'entrée du 16 novembre, la seconde moitié de la ligne pleine (2,25 %) est exécutée à la clôture du jour, ce qui porte la ligne à 4,5 %. Phase A confirmée au relevé du 4 décembre. Clôture du 4 décembre à 550 p, à 5,5 % sous le cours du reverse DCF (582,2 p) : l'écart reste sous le seuil de recalcul, et le rendement implicite reste supérieur aux 9,4 % calculés."
     }
   ]
 }
