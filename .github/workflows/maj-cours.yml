@@ -39,11 +39,15 @@ jobs:
       - name: Recalculer le portefeuille
         run: python scripts/maj_marche.py
 
-      - name: Publier data/marche.json
+      - name: Indicateurs de performance
+        run: python scripts/rapport_perf.py
+
+      - name: Publier les données
         run: |
           git config user.name "maj-cours[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/marche.json
+          git add data/marche.json data/performance.json
+          if [ -d rapport ]; then git add rapport; fi
           if git diff --cached --quiet; then
             echo "Aucun changement."
           else

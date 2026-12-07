@@ -295,10 +295,13 @@ def calculer(site: dict, portefeuille: dict, closes: pd.DataFrame,
     titres: dict[str, float] = {}
     infos: dict[str, dict] = {}
     vl = pd.Series(index=idx, dtype=float)
+    expo = pd.Series(index=idx, dtype=float)      # part investie en actions, en fin de séance
+    rend_cash = pd.Series(0.0, index=idx)         # rendement effectivement servi aux liquidités
     k = 0
     for jour in idx:
         # Liquidités placées au soir de la date de début : le rendement court à partir de la séance suivante.
         if rend_mm is not None and jour > mm_debut:
+            rend_cash.loc[jour] = float(rend_mm.loc[jour])
             gain_mm = cash * float(rend_mm.loc[jour])
             cash += gain_mm
             revenus_mm += gain_mm
@@ -354,6 +357,7 @@ def calculer(site: dict, portefeuille: dict, closes: pd.DataFrame,
                                           "cours": round(loc, 4), "part_vendue_pct": round(f * 100, 1)})
             k += 1
         vl.loc[jour] = cash + sum(n * series[t].loc[jour] for t, n in titres.items())
+        expo.loc[jour] = 1 - cash / vl.loc[jour]
 
     dernier = idx[-1]
     valeur = float(vl.iloc[-1])
@@ -431,6 +435,13 @@ def calculer(site: dict, portefeuille: dict, closes: pd.DataFrame,
             "dates": [d.strftime("%Y-%m-%d") for d in idx],
             "portefeuille": [round(v / capital * 100, 3) for v in vl],
             "benchmark": [round(float(v / b.iloc[0] * 100), 3) for v in b] if b is not None else [],
+            # Fonds monétaire (base 100) : sert de taux sans risque au rapport de performance.
+            "monetaire": [round(float(v) * 100, 4) for v in (1 + rend_mm.reindex(idx).fillna(0.0)).cumprod()]
+            if rend_mm is not None else [],
+            # Exposition actions de fin de séance et rendement servi aux liquidités : permettent de
+            # construire un indice ajusté de l'exposition, qui isole l'effet de la sélection.
+            "exposition": [round(float(v), 5) for v in expo],
+            "rendement_liquidites": [round(float(v), 7) for v in rend_cash],
         },
         "avertissements": avertissements,
     }
