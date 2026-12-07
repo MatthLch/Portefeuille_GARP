@@ -124,6 +124,20 @@ section.view > * { min-width: 0; }
 .perf-fonds .pf-chev { width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; flex: none; margin-top: -4px; }
 .perf-fonds[open] .pf-chev { transform: rotate(-135deg); margin-top: 4px; }
 .perf-fonds .pf-body { padding: 0 20px 18px; }
+.perf-fonds .pf-compo { display: grid; grid-template-columns: auto auto 1fr; gap: 12px 32px; padding: 14px 0 18px; margin-bottom: 4px; border-top: 1px solid var(--line); }
+.perf-fonds .pf-compo > div { display: flex; flex-direction: column; gap: 2px; }
+.perf-fonds .pf-compo b { font-size: var(--s-lg); }
+.perf-fonds .pf-compo .sub { color: var(--muted); font-size: var(--s-sm); }
+.perf-fonds .pf-top ol { margin: 4px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 230px)); gap: 2px 28px; counter-reset: t; }
+.perf-fonds .pf-top li { display: flex; justify-content: space-between; gap: 8px; font-size: var(--s-sm); counter-increment: t; }
+.perf-fonds .pf-top li span::before { content: counter(t) ". "; color: var(--muted); }
+.perf-fonds .pf-top li b { font-size: var(--s-sm); font-weight: 500; }
+.perf-fonds .pf-table td b { font-weight: 600; }
+.perf-fonds .pf-avenir { margin-top: 12px; }
+.perf-fonds .pf-avenir ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; font-size: var(--s-sm); color: var(--muted); }
+.perf-fonds .pf-avenir li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; }
+.perf-fonds .pf-avenir li b { color: var(--ink); font-weight: 500; }
+@media (max-width: 640px) { .perf-fonds .pf-compo { grid-template-columns: 1fr 1fr; } .perf-fonds .pf-top { grid-column: 1 / -1; } }
 .perf-fonds .pf-meta { margin: 0 0 12px; color: var(--muted); font-size: var(--s-sm); }
 @media (max-width: 640px) { .perf-fonds > summary { flex-wrap: wrap; } .perf-fonds .pf-k { margin-left: 0; text-align: left; order: 3; width: 100%; } }
 .lede { font-family: var(--f-prose); font-size: var(--s-md); max-width: 68ch; margin: 0; }
@@ -815,14 +829,33 @@ function gemMini(p) {
   return `<span class="gem" aria-hidden="true">${g.map(v => `<i style="height:${(v / 5) * 100}%"></i>`).join("")}</span>`;
 }
 /* Indicateurs de suivi (data/performance.json, calculé par scripts/rapport_perf.py) */
+// Calendrier mensuel : à l'ouverture, on fait défiler jusqu'aux mois les plus récents (utile sur mobile).
+document.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("perf-fonds") && e.target.open)
+  e.target.querySelectorAll("table.calendar").forEach(t => { t.parentElement.scrollLeft = t.parentElement.scrollWidth; }); }, true);
 function blocPerformance() {
   const P = D.performance;
   if (!P || !(P.indicateurs || []).length) return "";
   const f = (v, t) => v == null ? "—" : t === "pct" ? pct(v, 2) : t === "pct_ns" ? fmt(v, 1) + " %" : t === "jours" ? fmt(v, 0) + " j" : fmt(v, 2);
   const c = (v, t) => t === "pct" ? cls(v) : "";
-  const lignes = P.indicateurs.map(i => i.disponible
-    ? `<tr><td>${esc(i.libelle)}${i.note ? `<span class="sub">${esc(i.note)}</span>` : ""}</td><td class="n num ${c(i.portefeuille, i.format)}">${f(i.portefeuille, i.format)}</td><td class="n num muted">${i.benchmark == null ? "" : f(i.benchmark, i.format)}</td></tr>`
-    : `<tr><td>${esc(i.libelle)}</td><td class="n muted">à partir du ${dfr(i.disponible_le)}</td><td></td></tr>`).join("");
+  const dispo = P.indicateurs.filter(i => i.disponible), attente = P.indicateurs.filter(i => !i.disponible);
+  const lignes = dispo.map(i => `<tr><td>${esc(i.libelle)}${i.note ? `<span class="sub">${esc(i.note)}</span>` : ""}</td>`
+    + `<td class="n num ${c(i.portefeuille, i.format)}"><b>${f(i.portefeuille, i.format)}</b></td>`
+    + `<td class="n num muted">${i.ajuste == null ? "" : f(i.ajuste, i.format)}</td>`
+    + `<td class="n num muted">${i.benchmark == null ? "" : f(i.benchmark, i.format)}</td></tr>`).join("");
+  // Indicateurs à venir, regroupés par date de publication
+  const parDate = {}; attente.forEach(i => (parDate[i.disponible_le] = parDate[i.disponible_le] || []).push(i.libelle.replace(/^Ratio d'information$/, "ratio d'information")));
+  const minus = t => t.charAt(0).toLowerCase() + t.slice(1);
+  const avenir = Object.keys(parDate).sort().map(d => `<li><b class="num">${dfr(d)}</b><span>${parDate[d].map((t, k) => k ? minus(t) : t).join(", ")}</span></li>`).join("");
+  // Composition : exposition, nombre de lignes, cinq premières positions
+  const sy = D.marche.synthese || {}, expo = sy.taux_deploiement_pct;
+  const top = (D.portfolio.positions || []).filter(p => p.statut !== "cloturee" && +(mk(p).poids_actuel_pct || 0) > 0)
+    .sort((a, b) => mk(b).poids_actuel_pct - mk(a).poids_actuel_pct).slice(0, 5);
+  const compo = `<div class="pf-compo">
+      <div><span class="eyebrow">Exposition actions</span><b class="num">${expo == null ? "—" : fmt(expo, 1) + " %"}</b><span class="sub">reste en fonds monétaire</span></div>
+      <div><span class="eyebrow">Lignes</span><b class="num">${sy.nb_lignes ?? "—"}</b><span class="sub">cible 12 à 18</span></div>
+      <div class="pf-top"><span class="eyebrow">Cinq premières positions</span>
+        <ol>${top.map(p => `<li><span>${esc(p.nom)}</span><b class="num">${fmt(mk(p).poids_actuel_pct, 1)} %</b></li>`).join("")}</ol></div>
+    </div>`;
   const pc = v => v == null ? "" : Math.abs(v) < 0.05 ? "0,0" : (v > 0 ? "+" : "") + fmt(v, 1);
   const MC = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   const ans = [...new Set((P.mensuel || []).map(m => m.annee))];
@@ -830,27 +863,28 @@ function blocPerformance() {
     const ms = P.mensuel.filter(m => m.annee === a);
     const an = (ms.reduce((x, m) => x * (1 + (m.portefeuille || 0) / 100), 1) - 1) * 100;
     const cell = k => { const m = ms.find(x => x.mois === k); if (!m) return `<td class="n"></td>`;
-      return `<td class="n num ${Math.abs(m.portefeuille || 0) < 0.05 ? "" : cls(m.portefeuille)}" title="${esc(P.benchmark_nom || "Benchmark")} : ${pct(m.benchmark, 2)}">${pc(m.portefeuille)}${m.partiel ? "*" : ""}</td>`; };
+      return `<td class="n num ${Math.abs(m.portefeuille || 0) < 0.05 ? "" : cls(m.portefeuille)}" title="Indice ajusté : ${pct(m.ajuste, 2)} · ${esc(P.benchmark_nom || "Indice")} : ${pct(m.benchmark, 2)}">${pc(m.portefeuille)}${m.partiel ? "*" : ""}</td>`; };
     return `<tr><td><b>${a}</b></td>${MC.map((_, k) => cell(k + 1)).join("")}<td class="n num ${cls(an)}"><b>${pc(an)}</b></td></tr>`;
   }).join("");
-  const S = P.seuils_mois || { risque: 3, ratios: 6, annualise: 12 };
-  const dd = (P.indicateurs || []).find(i => i.cle === "dd");
+  const perf = dispo.find(i => i.cle === "perf"), ecartSel = perf && perf.ajuste != null ? perf.portefeuille - perf.ajuste : null;
   return `<details class="perf-fonds">
       <summary><span class="pf-t"><span class="eyebrow">Fiche de performance</span><b>Indicateurs de suivi</b></span>
-        <span class="pf-k">${P.indicateurs.filter(i => i.disponible).length}/${P.indicateurs.length} indicateurs publiés${dd && dd.disponible ? ` · perte maximale <b class="num">${pct(dd.portefeuille, 2)}</b>` : ""}</span>
+        <span class="pf-k">exposition <b class="num">${expo == null ? "—" : fmt(expo, 0) + " %"}</b>${ecartSel == null ? "" : ` · effet de sélection <b class="num ${cls(ecartSel)}">${(ecartSel > 0 ? "+" : "") + fmt(ecartSel, 2)} pt</b>`}</span>
         <span class="pf-chev" aria-hidden="true"></span></summary>
       <div class="pf-body">
       <p class="pf-meta">Depuis le ${dfr(P.debut)}, ${fmt(P.seances, 0)} séances · taux sans risque : ${esc(P.taux_sans_risque)}</p>
-      <div class="table-scroll"><table>
-        <thead><tr><th></th><th class="n">Portefeuille modèle</th><th class="n">${esc(P.benchmark_nom || "Benchmark")}</th></tr></thead>
+      ${compo}
+      <div class="table-scroll"><table class="pf-table">
+        <thead><tr><th></th><th class="n">Portefeuille modèle</th><th class="n">Indice ajusté de l'exposition</th><th class="n">${esc(P.benchmark_nom || "Indice")}</th></tr></thead>
         <tbody>${lignes}</tbody>
       </table></div>
-      <p class="rule-note">Un indicateur n'est publié qu'avec assez d'historique pour avoir un sens : ${S.risque} mois pour la volatilité et les mesures face au benchmark, ${S.ratios} mois pour les ratios de Sharpe, de Sortino et d'information, ${S.annualise} mois pour les rendements annualisés.${P.taux_deploiement_pct != null && P.taux_deploiement_pct < 90 ? ` Le portefeuille est investi à ${fmt(P.taux_deploiement_pct, 0)} % : pendant la construction, l'écart avec le benchmark reflète surtout la part de liquidités.` : ""}</p>
+      <p class="rule-note">L'indice ajusté de l'exposition est investi chaque jour dans l'indice à hauteur de la part du portefeuille investie en actions, le reste étant rémunéré comme les liquidités du portefeuille. L'écart avec lui mesure la sélection des titres ; l'écart avec l'indice ajoute l'effet du rythme d'investissement.</p>
+      ${avenir ? `<div class="pf-avenir"><span class="eyebrow">Publiés quand l'historique sera suffisant</span><ul>${avenir}</ul></div>` : ""}
       ${cal ? `<div class="table-scroll" style="margin-top:14px"><table class="calendar">
         <thead><tr><th>Rendements mensuels, en %</th>${MC.map(m => `<th class="n">${m}</th>`).join("")}<th class="n">Année</th></tr></thead>
         <tbody>${cal}</tbody>
       </table></div>
-      <p class="rule-note">* Mois incomplet. Survolez une case pour voir le benchmark.${P.rapport ? ` <a href="${esc(P.rapport)}" target="_blank" rel="noopener">Rapport de performance détaillé</a> (quantstats).` : ""}</p>` : ""}
+      <p class="rule-note">* Mois incomplet. Survolez une case pour voir l'indice ajusté et l'indice.${P.rapport ? ` <a href="${esc(P.rapport)}" target="_blank" rel="noopener">Rapport de performance détaillé</a> (quantstats).` : ""}</p>` : ""}
       </div>
     </details>`;
 }

@@ -1,0 +1,195 @@
+{
+ "maj": "2026-12-07",
+ "debut": "2026-10-22",
+ "seances": 32,
+ "jours": 46,
+ "taux_deploiement_pct": 23.46,
+ "benchmark_nom": "iShares Core MSCI World (EUR)",
+ "exposition_pct": 23.46,
+ "nb_lignes": 7,
+ "taux_sans_risque": "rendement du fonds monétaire iShares EUR Cash UCITS ETF (Acc)",
+ "taux_sans_risque_annualise_pct": 2.52,
+ "seuils_mois": {
+  "risque": 3,
+  "ratios": 6,
+  "annualise": 12
+ },
+ "indicateurs": [
+  {
+   "cle": "perf_1m",
+   "libelle": "Performance sur 1 mois",
+   "format": "pct",
+   "disponible": true,
+   "portefeuille": 0.18,
+   "ajuste": 0.22,
+   "benchmark": 1.82
+  },
+  {
+   "cle": "perf_ytd",
+   "libelle": "Performance depuis le 1er janvier",
+   "format": "pct",
+   "disponible": false,
+   "portefeuille": null,
+   "ajuste": null,
+   "benchmark": null,
+   "disponible_le": "2027-01-01"
+  },
+  {
+   "cle": "perf",
+   "libelle": "Performance depuis le lancement",
+   "format": "pct",
+   "disponible": true,
+   "portefeuille": 0.32,
+   "ajuste": 0.1,
+   "benchmark": -0.22
+  },
+  {
+   "cle": "cagr",
+   "libelle": "Performance annualisée",
+   "format": "pct",
+   "disponible": false,
+   "portefeuille": null,
+   "ajuste": null,
+   "benchmark": null,
+   "disponible_le": "2027-10-22"
+  },
+  {
+   "cle": "dd",
+   "libelle": "Perte maximale",
+   "format": "pct",
+   "disponible": true,
+   "portefeuille": -0.91,
+   "ajuste": -1.13,
+   "benchmark": -7.13
+  },
+  {
+   "cle": "vol",
+   "libelle": "Volatilité annualisée",
+   "format": "pct_ns",
+   "disponible": false,
+   "portefeuille": null,
+   "ajuste": null,
+   "benchmark": null,
+   "disponible_le": "2027-01-22"
+  },
+  {
+   "cle": "beta",
+   "libelle": "Bêta face à l'indice",
+   "format": "ratio",
+   "disponible": false,
+   "portefeuille": null,
+   "ajuste": null,
+   "benchmark": null,
+   "disponible_le": "2027-01-22"
+  },
+  {
+   "cle": "correlation",
+   "libelle": "Corrélation avec l'indice",
+   "format": "ratio",
+   "disponible": false,
+   "portefeuille": null,
+   "ajuste": null,
+   "benchmark": null,
+   "disponible_le": "2027-01-22"
+  },
+  {
+   "cle": "te",
+   "libelle": "Tracking error",
+   "format": "pct_ns",
+   "disponible": false,
+   "portefeuille": null,
+   "ajuste": null,
+   "benchmark": null,
+   "disponible_le": "2027-01-22",
+   "note": "face à l'indice ajusté de l'exposition"
+  },
+  {
+   "cle": "sharpe",
+   "libelle": "Ratio de Sharpe",
+   "format": "ratio",
+   "disponible": false,
+   "portefeuille": null,
+   "ajuste": null,
+   "benchmark": null,
+   "disponible_le": "2027-04-22"
+  },
+  {
+   "cle": "sortino",
+   "libelle": "Ratio de Sortino",
+   "format": "ratio",
+   "disponible": false,
+   "portefeuille": null,
+   "ajuste": null,
+   "benchmark": null,
+   "disponible_le": "2027-04-22"
+  },
+  {
+   "cle": "ir",
+   "libelle": "Ratio d'information",
+   "format": "ratio",
+   "disponible": false,
+   "portefeuille": null,
+   "ajuste": null,
+   "benchmark": null,
+   "disponible_le": "2027-04-22",
+   "note": "face à l'indice ajusté de l'exposition"
+  },
+  {
+   "cle": "pire_mois",
+   "libelle": "Pire mois complet",
+   "format": "pct",
+   "disponible": false,
+   "portefeuille": null,
+   "ajuste": null,
+   "benchmark": null,
+   "disponible_le": "2027-01-22"
+  },
+  {
+   "cle": "meilleur_mois",
+   "libelle": "Meilleur mois complet",
+   "format": "pct",
+   "disponible": false,
+   "portefeuille": null,
+   "ajuste": null,
+   "benchmark": null,
+   "disponible_le": "2027-01-22"
+  },
+  {
+   "cle": "mois_surperf",
+   "libelle": "Mois meilleurs que l'indice ajusté de l'exposition",
+   "format": "pct_ns",
+   "disponible": false,
+   "portefeuille": null,
+   "ajuste": null,
+   "benchmark": null,
+   "disponible_le": "2027-04-22"
+  }
+ ],
+ "mensuel": [
+  {
+   "annee": 2026,
+   "mois": 10,
+   "portefeuille": -0.05,
+   "ajuste": -0.01,
+   "benchmark": -0.19,
+   "partiel": true
+  },
+  {
+   "annee": 2026,
+   "mois": 11,
+   "portefeuille": -0.04,
+   "ajuste": -0.08,
+   "benchmark": -0.81,
+   "partiel": false
+  },
+  {
+   "annee": 2026,
+   "mois": 12,
+   "portefeuille": 0.4,
+   "ajuste": 0.19,
+   "benchmark": 0.78,
+   "partiel": true
+  }
+ ],
+ "rapport": null
+}
