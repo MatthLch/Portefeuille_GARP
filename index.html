@@ -114,6 +114,18 @@ section.view > * { min-width: 0; }
 .sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
 .sec-head h2 { font-size: var(--s-lg); font-weight: 600; letter-spacing: -.01em; }
 .sec-head p { margin: 0; color: var(--muted); font-size: var(--s-sm); }
+.perf-fonds { border: 1px solid var(--line); border-radius: 14px; background: var(--surface, var(--bg)); }
+.perf-fonds > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 16px 20px; }
+.perf-fonds > summary::-webkit-details-marker { display: none; }
+.perf-fonds > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 14px; }
+.perf-fonds .pf-t { display: flex; flex-direction: column; gap: 2px; }
+.perf-fonds .pf-t b { font-size: var(--s-lg); font-weight: 600; letter-spacing: -.01em; }
+.perf-fonds .pf-k { margin-left: auto; color: var(--muted); font-size: var(--s-sm); text-align: right; }
+.perf-fonds .pf-chev { width: 10px; height: 10px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; flex: none; margin-top: -4px; }
+.perf-fonds[open] .pf-chev { transform: rotate(-135deg); margin-top: 4px; }
+.perf-fonds .pf-body { padding: 0 20px 18px; }
+.perf-fonds .pf-meta { margin: 0 0 12px; color: var(--muted); font-size: var(--s-sm); }
+@media (max-width: 640px) { .perf-fonds > summary { flex-wrap: wrap; } .perf-fonds .pf-k { margin-left: 0; text-align: left; order: 3; width: 100%; } }
 .lede { font-family: var(--f-prose); font-size: var(--s-md); max-width: 68ch; margin: 0; }
 
 /* ---- Indicateurs ---- */
@@ -502,7 +514,7 @@ footer p { margin: 0; max-width: 95ch; }
 /* ------------------------------------------------------------------ */
 /* Données                                                             */
 /* ------------------------------------------------------------------ */
-const FICHIERS = ["site", "portfolio", "journal", "marche", "backtest"];
+const FICHIERS = ["site", "portfolio", "journal", "marche", "backtest", "performance"];
 const D = {};
 
 const nf = (d = 0) => new Intl.NumberFormat("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -802,6 +814,46 @@ function gemMini(p) {
   const g = notesGem(p);
   return `<span class="gem" aria-hidden="true">${g.map(v => `<i style="height:${(v / 5) * 100}%"></i>`).join("")}</span>`;
 }
+/* Indicateurs de suivi (data/performance.json, calculé par scripts/rapport_perf.py) */
+function blocPerformance() {
+  const P = D.performance;
+  if (!P || !(P.indicateurs || []).length) return "";
+  const f = (v, t) => v == null ? "—" : t === "pct" ? pct(v, 2) : t === "pct_ns" ? fmt(v, 1) + " %" : t === "jours" ? fmt(v, 0) + " j" : fmt(v, 2);
+  const c = (v, t) => t === "pct" ? cls(v) : "";
+  const lignes = P.indicateurs.map(i => i.disponible
+    ? `<tr><td>${esc(i.libelle)}${i.note ? `<span class="sub">${esc(i.note)}</span>` : ""}</td><td class="n num ${c(i.portefeuille, i.format)}">${f(i.portefeuille, i.format)}</td><td class="n num muted">${i.benchmark == null ? "" : f(i.benchmark, i.format)}</td></tr>`
+    : `<tr><td>${esc(i.libelle)}</td><td class="n muted">à partir du ${dfr(i.disponible_le)}</td><td></td></tr>`).join("");
+  const pc = v => v == null ? "" : Math.abs(v) < 0.05 ? "0,0" : (v > 0 ? "+" : "") + fmt(v, 1);
+  const MC = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  const ans = [...new Set((P.mensuel || []).map(m => m.annee))];
+  const cal = ans.map(a => {
+    const ms = P.mensuel.filter(m => m.annee === a);
+    const an = (ms.reduce((x, m) => x * (1 + (m.portefeuille || 0) / 100), 1) - 1) * 100;
+    const cell = k => { const m = ms.find(x => x.mois === k); if (!m) return `<td class="n"></td>`;
+      return `<td class="n num ${Math.abs(m.portefeuille || 0) < 0.05 ? "" : cls(m.portefeuille)}" title="${esc(P.benchmark_nom || "Benchmark")} : ${pct(m.benchmark, 2)}">${pc(m.portefeuille)}${m.partiel ? "*" : ""}</td>`; };
+    return `<tr><td><b>${a}</b></td>${MC.map((_, k) => cell(k + 1)).join("")}<td class="n num ${cls(an)}"><b>${pc(an)}</b></td></tr>`;
+  }).join("");
+  const S = P.seuils_mois || { risque: 3, ratios: 6, annualise: 12 };
+  const dd = (P.indicateurs || []).find(i => i.cle === "dd");
+  return `<details class="perf-fonds">
+      <summary><span class="pf-t"><span class="eyebrow">Fiche de performance</span><b>Indicateurs de suivi</b></span>
+        <span class="pf-k">${P.indicateurs.filter(i => i.disponible).length}/${P.indicateurs.length} indicateurs publiés${dd && dd.disponible ? ` · perte maximale <b class="num">${pct(dd.portefeuille, 2)}</b>` : ""}</span>
+        <span class="pf-chev" aria-hidden="true"></span></summary>
+      <div class="pf-body">
+      <p class="pf-meta">Depuis le ${dfr(P.debut)}, ${fmt(P.seances, 0)} séances · taux sans risque : ${esc(P.taux_sans_risque)}</p>
+      <div class="table-scroll"><table>
+        <thead><tr><th></th><th class="n">Portefeuille modèle</th><th class="n">${esc(P.benchmark_nom || "Benchmark")}</th></tr></thead>
+        <tbody>${lignes}</tbody>
+      </table></div>
+      <p class="rule-note">Un indicateur n'est publié qu'avec assez d'historique pour avoir un sens : ${S.risque} mois pour la volatilité et les mesures face au benchmark, ${S.ratios} mois pour les ratios de Sharpe, de Sortino et d'information, ${S.annualise} mois pour les rendements annualisés.${P.taux_deploiement_pct != null && P.taux_deploiement_pct < 90 ? ` Le portefeuille est investi à ${fmt(P.taux_deploiement_pct, 0)} % : pendant la construction, l'écart avec le benchmark reflète surtout la part de liquidités.` : ""}</p>
+      ${cal ? `<div class="table-scroll" style="margin-top:14px"><table class="calendar">
+        <thead><tr><th>Rendements mensuels, en %</th>${MC.map(m => `<th class="n">${m}</th>`).join("")}<th class="n">Année</th></tr></thead>
+        <tbody>${cal}</tbody>
+      </table></div>
+      <p class="rule-note">* Mois incomplet. Survolez une case pour voir le benchmark.${P.rapport ? ` <a href="${esc(P.rapport)}" target="_blank" rel="noopener">Rapport de performance détaillé</a> (quantstats).` : ""}</p>` : ""}
+      </div>
+    </details>`;
+}
 function renderPortefeuille() {
   const s = D.site, sy = D.marche.synthese || {}, c = D.marche.courbe || {};
   const pos = D.portfolio.positions || [];
@@ -840,6 +892,8 @@ function renderPortefeuille() {
         <div class="chart" id="ch-vl"></div>
       </div>
     </div>
+
+    ${blocPerformance()}
 
     <div>
       <div class="sec-head"><h2>Positions ouvertes</h2><p>Cliquez sur une ligne pour lire la thèse</p></div>
@@ -1452,7 +1506,7 @@ function audience(code) {
 /* Démarrage                                                           */
 /* ------------------------------------------------------------------ */
 Promise.all(FICHIERS.map(f => fetch(`data/${f}.json`, { cache: "no-cache" })
-  .then(r => r.ok ? r.json() : (f === "backtest" || f === "marche" ? {} : Promise.reject(new Error(f))))))
+  .then(r => r.ok ? r.json() : (f === "backtest" || f === "marche" || f === "performance" ? {} : Promise.reject(new Error(f))))))
   .then(res => {
     FICHIERS.forEach((f, i) => D[f] = res[i] || {});
     D.marche.positions = D.marche.positions || {};

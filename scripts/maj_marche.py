@@ -431,6 +431,9 @@ def calculer(site: dict, portefeuille: dict, closes: pd.DataFrame,
             "dates": [d.strftime("%Y-%m-%d") for d in idx],
             "portefeuille": [round(v / capital * 100, 3) for v in vl],
             "benchmark": [round(float(v / b.iloc[0] * 100), 3) for v in b] if b is not None else [],
+            # Fonds monétaire (base 100) : sert de taux sans risque au rapport de performance.
+            "monetaire": [round(float(v) * 100, 4) for v in (1 + rend_mm.reindex(idx).fillna(0.0)).cumprod()]
+            if rend_mm is not None else [],
         },
         "avertissements": avertissements,
     }
