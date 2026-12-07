@@ -284,6 +284,39 @@
       ],
       "statut": "ouverte",
       "date_sortie": "2026-12-07"
+    },
+    {
+      "ticker": "4732.T",
+      "nom": "USS",
+      "pays": "JP",
+      "secteur": "Enchères de véhicules d'occasion",
+      "archetype": "Franchise asset-light",
+      "devise": "JPY",
+      "date_entree": "2026-12-07",
+      "poids_cible": 1.5,
+      "cours_dcf": 1910,
+      "rendement_implicite_pct": 8.4,
+      "prix_entree_max": 2035.6,
+      "valeur_intrinseque": 1887.4,
+      "methode_valo": "Reverse DCF : rendement implicite de 8,4 % au cours de 1 910 JPY, contre 8 % exigés pour un Gem de 18,4/20. FCF normalisé de 262 M$, croissance de 5,6 % sur 5 ans (le plus faible du CA et du BPA sur 10 ans) puis convergence vers 2 %.",
+      "gem_moat": 4.67,
+      "gem_management": 4.67,
+      "gem_reinvestissement": 4.1,
+      "gem_transparence": 5,
+      "vetos_ok": true,
+      "phase": "P",
+      "these": "Premier opérateur d'enchères de véhicules d'occasion au Japon. Les concessionnaires et les négociants paient des frais pour mettre en vente et pour acheter sur son réseau de sites physiques et d'enchères en ligne. Plus il y a d'acheteurs, plus il y a de vendeurs, et cet effet de réseau protège la position. USS ne porte pas de stock : marge opérationnelle de 49 % en moyenne sur dix ans, ROIC de 24 %, trésorerie nette, et nombre d'actions en baisse de 1,9 % par an sur cinq ans grâce aux rachats. Au cours du calcul, le rendement implicite de 8,4 % suppose seulement une croissance de 5,6 % par an, en ligne avec l'historique.",
+      "catalyseurs": [
+        "Hausse des frais par véhicule et des services annexes (logistique, inspection, financement)",
+        "Montée des enchères en ligne, qui élargit la base d'acheteurs sans investissement lourd",
+        "Poursuite des rachats d'actions et d'une distribution élevée"
+      ],
+      "invalidation": [
+        "Le nombre de véhicules vendus aux enchères recule pendant deux exercices consécutifs, avec une perte de part de marché",
+        "La marge opérationnelle reste sous 40 % pendant deux exercices",
+        "Une plateforme de vente directe entre professionnels capte durablement une part significative des volumes"
+      ],
+      "statut": "ouverte"
     }
   ]
 }
