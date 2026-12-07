@@ -1,0 +1,49 @@
+{
+  "titre": "Quatre fonds modèles, gérés selon des chartes écrites et publiées.",
+  "introduction": "Chaque fonds part d'une valeur liquidative de 100 et d'un encours fictif de 100 000 €. Il a sa charte, son indice de référence et son journal : chaque décision y est datée et motivée avant d'être exécutée, et n'est jamais réécrite.",
+  "fonds": [
+    {
+      "id": "garp-monde",
+      "nom": "GARP Monde",
+      "strategie": "Quality Growth / GARP",
+      "description": "Sociétés capables de réinvestir durablement leurs capitaux à un rendement élevé, achetées à un prix qui n'anticipe pas déjà cette performance.",
+      "univers": "Actions de pays développés, capitalisation d'au moins 1 Md€",
+      "statut": "en_gestion",
+      "couleur": "garp"
+    },
+    {
+      "id": "value-monde",
+      "nom": "Value Monde",
+      "strategie": "Value",
+      "description": "Sociétés décotées par rapport à leur valeur normalisée, achetées avec une marge de rendement suffisante et revendues à leur juste valeur.",
+      "univers": "Actions de pays développés, capitalisation d'au moins 150 M€",
+      "statut": "en_conception",
+      "couleur": "value"
+    },
+    {
+      "id": "obligataire",
+      "nom": "Obligataire",
+      "strategie": "Obligataire",
+      "description": "Stratégie en cours de définition.",
+      "univers": "À définir",
+      "statut": "en_conception",
+      "couleur": "oblig"
+    },
+    {
+      "id": "opportunites",
+      "nom": "Opportunités",
+      "strategie": "Situations spéciales",
+      "description": "Scissions, restructurations, offres publiques et introductions en bourse.",
+      "univers": "À définir",
+      "statut": "a_developper",
+      "couleur": "opp"
+    }
+  ],
+  "regles_communes": [
+    { "titre": "Exécution", "texte": "Décision sur la clôture du vendredi, exécution au cours de clôture de la séance suivante, frais de 0,10 % par opération." },
+    { "titre": "Trésorerie", "texte": "Les liquidités non investies sont placées en fonds monétaire euro à réplication physique. La performance est mesurée trésorerie comprise, et le taux d'exposition est publié à côté." },
+    { "titre": "Journal", "texte": "Chaque décision est datée et motivée par écrit avant exécution. Une erreur se corrige par une nouvelle entrée datée, jamais en modifiant l'ancienne." },
+    { "titre": "Reporting", "texte": "Pour chaque fonds : valeur liquidative, performance face à l'indice, contributions, mouvements et commentaire de gestion." },
+    { "titre": "Momentum", "texte": "La tendance du cours est prise en compte pour dimensionner les positions et éviter d'acheter un titre en baisse établie, selon les règles de chaque charte." }
+  ]
+}

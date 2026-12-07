@@ -3,53 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Portefeuille modèle GARP</title>
-<meta name="description" content="Portefeuille modèle Quality Growth / GARP : positions, journal des décisions, backtest et méthodologie.">
+<title>Fonds modèles</title>
+<meta name="description" content="Une gamme de fonds modèles fictifs gérés selon des chartes publiées : valeurs liquidatives, positions, journal des décisions et méthodologie.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Literata:opsz,wght@7..72,400;7..72,500&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
 <style>
-/* Layout : dossier de recherche. Bandeau d'identité, onglets façon intercalaires,
-   tableaux denses à chiffres tabulaires, fiche valeur en tiroir latéral. */
+/* Identité : une société de gestion de fonds modèles. Chaque fonds a sa couleur, reprise par son
+   liseré, ses courbes et ses repères ; le reste de la page est un papier gris froid et une encre ardoise.
+   Grotesque à chiffres tabulaires pour les données, sérif de lecture pour les chartes et les thèses. */
 :root {
-  --bg: #f5f6f8;
+  --bg: #f1f2ef;
   --surface: #ffffff;
-  --ink: #141c29;
-  --muted: #5a6475;
-  --line: #dde1e8;
-  --line-strong: #c3c9d3;
-  --accent: #3140a6;
-  --accent-soft: #e8eaf8;
-  --pos: #187647;
-  --neg: #b3202d;
-  --warn: #9a6500;
-  --chart-bench: #9aa3b2;
-  --cat1: #3140a6; --cat2: #1f8a7a; --cat3: #c27c0e; --cat4: #8a3fb0; --cat5: #b83f5c; --cat6: #5a6475;
-  --shadow: 0 18px 50px rgba(20, 28, 41, .18);
+  --ink: #1b252c;
+  --muted: #5d6970;
+  --line: #d9ded9;
+  --line-strong: #bec6c1;
+  --f-garp: #1f4e8c; --f-value: #94581a; --f-oblig: #5a4a88; --f-opp: #2a7671;
+  --accent: var(--f-garp);
+  --accent-soft: #e6ecf4;
+  --pos: #1b7445;
+  --neg: #b02a33;
+  --warn: #946200;
+  --chart-bench: #a3aba6;
+  --cat1: #1f4e8c; --cat2: #2a7671; --cat3: #b8862b; --cat4: #5a4a88; --cat5: #a8475d; --cat6: #7d8780;
+  --shadow: 0 18px 50px rgba(27, 37, 44, .16);
 
-  --f-display: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --f-ui: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
-  --f-prose: "Literata", Georgia, "Times New Roman", serif;
-  --f-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --f-display: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-ui: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-prose: "Newsreader", Georgia, "Times New Roman", serif;
+  --f-data: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
 
   --s-xs: .75rem; --s-sm: .8125rem; --s-base: .9375rem; --s-md: 1.0625rem;
-  --s-lg: 1.375rem; --s-xl: 1.875rem; --s-xxl: clamp(2rem, 4.5vw, 2.875rem);
+  --s-lg: 1.375rem; --s-xl: 1.875rem; --s-xxl: clamp(2.25rem, 5vw, 3.25rem);
 }
+:root[data-fonds="value"] { --accent: var(--f-value); --accent-soft: #f4ebe0; }
+:root[data-fonds="oblig"] { --accent: var(--f-oblig); --accent-soft: #ece9f4; }
+:root[data-fonds="opp"] { --accent: var(--f-opp); --accent-soft: #e3f0ef; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0e131a; --surface: #151c26; --ink: #e5e9ef; --muted: #96a0af;
-    --line: #253041; --line-strong: #344155; --accent: #93a0ff; --accent-soft: #1e2647;
-    --pos: #4cc38a; --neg: #ff6b76; --warn: #e2b04a; --chart-bench: #5d6879;
-  --cat1: #93a0ff; --cat2: #4fc7b4; --cat3: #e8a945; --cat4: #c18ae6; --cat5: #f0839c; --cat6: #96a0af;
+    --bg: #12181c; --surface: #192126; --ink: #e4e8e6; --muted: #98a39e;
+    --line: #273238; --line-strong: #36434a;
+    --f-garp: #86a9de; --f-value: #d9a066; --f-oblig: #ad9ee0; --f-opp: #6cc3bb;
+    --accent-soft: #1e2a3a;
+    --pos: #57c48d; --neg: #ff7a82; --warn: #e2b04a; --chart-bench: #66716c;
+    --cat1: #86a9de; --cat2: #6cc3bb; --cat3: #e0b25a; --cat4: #ad9ee0; --cat5: #ec8fa3; --cat6: #98a39e;
     --shadow: 0 18px 50px rgba(0, 0, 0, .5);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0e131a; --surface: #151c26; --ink: #e5e9ef; --muted: #96a0af;
-  --line: #253041; --line-strong: #344155; --accent: #93a0ff; --accent-soft: #1e2647;
-  --pos: #4cc38a; --neg: #ff6b76; --warn: #e2b04a; --chart-bench: #5d6879;
-  --cat1: #93a0ff; --cat2: #4fc7b4; --cat3: #e8a945; --cat4: #c18ae6; --cat5: #f0839c; --cat6: #96a0af;
+  --bg: #12181c; --surface: #192126; --ink: #e4e8e6; --muted: #98a39e;
+  --line: #273238; --line-strong: #36434a;
+  --f-garp: #86a9de; --f-value: #d9a066; --f-oblig: #ad9ee0; --f-opp: #6cc3bb;
+  --accent-soft: #1e2a3a;
+  --pos: #57c48d; --neg: #ff7a82; --warn: #e2b04a; --chart-bench: #66716c;
+  --cat1: #86a9de; --cat2: #6cc3bb; --cat3: #e0b25a; --cat4: #ad9ee0; --cat5: #ec8fa3; --cat6: #98a39e;
   --shadow: 0 18px 50px rgba(0, 0, 0, .5);
   color-scheme: dark;
 }
@@ -371,7 +380,7 @@ footer p { margin: 0; max-width: 95ch; }
 }
 /* Vue d'ensemble « bento » */
 .bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(118px, auto); gap: 12px; }
-.bt { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.bt { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .bt-hero { grid-column: span 2; grid-row: span 2; }
 .bt-donut { grid-row: span 2; }
 .bt-next { grid-column: span 2; }
@@ -478,34 +487,137 @@ footer p { margin: 0; max-width: 95ch; }
   .drawer { animation: slide .22s ease-out; }
   @keyframes slide { from { transform: translateX(24px); opacity: .6; } to { transform: none; opacity: 1; } }
 }
+
+/* ================================================================== */
+/* Identité « gamme de fonds »                                         */
+/* ================================================================== */
+body { font-feature-settings: "tnum" 1, "lnum" 1; }
+.num, td.n, .mono { font-family: var(--f-data); font-variant-numeric: tabular-nums lining-nums; }
+/* Pas de capitales espacées : les libellés restent en casse normale. */
+.eyebrow, th, .month, .grp-t, .rp-t, .block h3, .lesson .fix b, table.positions td[data-label]::before {
+  text-transform: none !important; letter-spacing: 0 !important;
+}
+.eyebrow { font-size: var(--s-sm); font-weight: 500; }
+th { font-size: var(--s-sm); font-weight: 500; }
+.month { font-size: var(--s-sm); color: var(--ink); }
+.block h3 { font-size: var(--s-base); color: var(--ink); }
+
+/* Barre du site */
+.topbar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.topbar-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 64px; flex-wrap: wrap; }
+.brand { display: grid; text-decoration: none; color: var(--ink); line-height: 1.2; padding-block: 10px; }
+.brand b { font-weight: 700; font-size: var(--s-md); letter-spacing: -.01em; }
+.brand span { font-size: var(--s-sm); color: var(--muted); }
+.mainnav { display: flex; gap: 4px; }
+.mainnav a { text-decoration: none; color: var(--muted); font-weight: 500; padding: 8px 12px; border-radius: 6px; }
+.mainnav a:hover { color: var(--ink); }
+.mainnav a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); border-radius: 0; }
+
+/* Bandeau d'un fonds : le liseré de couleur identifie le fonds */
+.masthead { padding-block: 34px 0; background: var(--surface); border-top: 6px solid var(--accent); }
+.fund-kicker { margin: 0 0 6px; font-size: var(--s-sm); color: var(--muted); }
+.fund-kicker a { color: var(--muted); }
+.masthead h1 { font-size: var(--s-xxl); font-weight: 700; letter-spacing: -.03em; line-height: 1; margin-top: 0; color: var(--accent); }
+.masthead .pitch { font-size: var(--s-md); line-height: 1.6; max-width: 60ch; margin-top: 14px; }
+.fund-facts { display: flex; flex-wrap: wrap; gap: 10px 32px; margin: 22px 0 0; }
+.fund-facts dt { font-size: var(--s-xs); color: var(--muted); }
+.fund-facts dd { margin: 2px 0 0; font-weight: 500; }
+.vl-card { min-width: 250px; }
+.vl-k { font-size: var(--s-sm); color: var(--muted); }
+.vl-card .big { font: 300 4rem/1 var(--f-data); letter-spacing: -.04em; margin: 6px 0 2px; }
+.vl-base { font-size: var(--s-xs); color: var(--muted); }
+.vl-t { margin-top: 14px; width: auto; min-width: 200px; font-size: var(--s-sm); }
+.vl-t th { padding: 4px 16px 4px 0; border: 0; font-weight: 400; color: var(--muted); }
+.vl-t td { padding: 4px 0; border: 0; text-align: right; font-weight: 500; }
+.vl-t tr + tr th, .vl-t tr + tr td { border-top: 1px solid var(--line); }
+nav.tabs a[aria-current="page"] { box-shadow: inset 0 2px 0 var(--accent); }
+
+/* Accueil */
+#v-gamme { gap: 56px; }
+.home-hero { padding-top: 24px; max-width: 46rem; }
+.home-hero h1 { font-size: var(--s-xxl); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
+.home-hero p { font-family: var(--f-prose); font-size: 1.1875rem; line-height: 1.6; margin: 18px 0 0; max-width: 60ch; }
+.gamme { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.g-row { --c: var(--line-strong); display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.3fr) minmax(0, 1.9fr); gap: 24px; align-items: center;
+  padding: 22px 0 22px 22px; border-bottom: 1px solid var(--line); position: relative; }
+.g-row::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 6px; border-radius: 1px; background: var(--c); }
+.g-row[data-c="garp"] { --c: var(--f-garp); } .g-row[data-c="value"] { --c: var(--f-value); }
+.g-row[data-c="oblig"] { --c: var(--f-oblig); } .g-row[data-c="opp"] { --c: var(--f-opp); }
+.g-row.off::before { opacity: .45; }
+.g-id { display: grid; gap: 2px; align-content: start; }
+.g-id a { display: grid; gap: 2px; text-decoration: none; color: inherit; }
+.g-id a:hover .g-nom { text-decoration: underline; text-underline-offset: 3px; }
+.g-nom { font-size: 1.5rem; font-weight: 700; letter-spacing: -.02em; color: var(--c); line-height: 1.1; }
+.g-row.off .g-nom { color: var(--ink); }
+.g-strat { color: var(--muted); font-size: var(--s-sm); }
+.g-statut { font-size: var(--s-xs); color: var(--muted); margin-top: 8px; }
+.g-row.on .g-statut { color: var(--pos); font-weight: 600; }
+.g-desc { margin: 0; font-family: var(--f-prose); line-height: 1.5; }
+.g-desc span { display: block; font-family: var(--f-ui); font-size: var(--s-xs); color: var(--muted); margin-top: 6px; }
+.g-fig { display: grid; grid-template-columns: auto auto auto minmax(80px, 1fr); gap: 24px; align-items: end; }
+.g-fig > div { display: grid; gap: 2px; }
+.g-k, .g-i { font-size: var(--s-xs); color: var(--muted); white-space: nowrap; }
+.g-vl b { font-weight: 300; font-size: 2.25rem; line-height: 1; letter-spacing: -.03em; }
+.g-perf b, .g-exp b { font-weight: 600; font-size: var(--s-lg); line-height: 1.1; }
+.g-spark { width: 100%; height: 40px; }
+.g-spark polyline { fill: none; stroke: var(--c); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.g-wait { color: var(--muted); font-size: var(--s-sm); }
+.home-rules dl { margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px 40px; }
+.home-rules dt { font-weight: 600; }
+.home-rules dd { margin: 4px 0 0; color: var(--muted); font-size: var(--s-sm); line-height: 1.6; max-width: 40ch; }
+.home-gerant { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 28px; }
+.home-gerant h2 { font-size: var(--s-lg); font-weight: 600; margin-bottom: 8px; }
+@media (max-width: 900px) {
+  .home-rules dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-row { grid-template-columns: 1fr; gap: 12px; }
+  .g-fig { grid-template-columns: repeat(3, auto); justify-content: start; }
+  .g-spark { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .home-rules dl { grid-template-columns: 1fr; }
+  .topbar-in { min-height: 0; gap: 4px; padding-bottom: 6px; }
+  .mainnav { margin-left: -12px; }
+  .vl-card .big { font-size: 3.25rem; }
+  .g-fig { grid-template-columns: repeat(2, auto); gap: 14px 24px; }
+}
 </style>
 </head>
 <body>
 
-<header class="masthead">
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#gamme"><b id="brand-nom">Fonds modèles</b><span>Gestion de fonds modèles</span></a>
+    <nav class="mainnav" aria-label="Site">
+      <a href="#gamme" data-top="gamme">La gamme</a>
+      <a href="#garp-monde" data-top="garp-monde">GARP Monde</a>
+      <a href="#gerant" data-top="gerant">Le gérant</a>
+    </nav>
+  </div>
+</header>
+<section class="masthead" id="fund-hero" hidden>
   <div class="wrap">
     <div class="masthead-grid">
       <div>
-        <span class="tag-fictif">Portefeuille modèle · capital fictif</span>
-        <h1 id="nom">Portefeuille modèle</h1>
-        <div class="role" id="role"></div>
+        <p class="fund-kicker"><a href="#gamme">La gamme</a> <span aria-hidden="true">/</span> <span id="role"></span></p>
+        <h1 id="nom">Fonds</h1>
         <p class="pitch" id="pitch"></p>
+        <dl class="fund-facts" id="fund-facts"></dl>
       </div>
       <div class="vl-card" id="vlcard" aria-live="polite"></div>
     </div>
-    <div class="tabs-wrap"><nav class="tabs" aria-label="Sections">
-      <a href="#portefeuille" data-view="portefeuille">Portefeuille</a>
-      <a href="#journal" data-view="journal">Journal des décisions</a>
-      <a href="#methode" data-view="methode">Méthode</a>
-      <a href="#construction" data-view="construction">Construction</a>
-      <a href="#backtest" data-view="backtest">Backtest</a>
-      <a href="#apropos" data-view="apropos">À propos</a>
+    <div class="tabs-wrap"><nav class="tabs" aria-label="Sections du fonds">
+      <a href="#garp-monde" data-view="portefeuille">Portefeuille</a>
+      <a href="#garp-monde/journal" data-view="journal">Journal des décisions</a>
+      <a href="#garp-monde/methode" data-view="methode">Méthode</a>
+      <a href="#garp-monde/construction" data-view="construction">Construction</a>
+      <a href="#garp-monde/backtest" data-view="backtest">Backtest</a>
     </nav></div>
   </div>
-</header>
+</section>
 <div class="demo-banner" id="demo" hidden><div class="wrap"><b>Données d'exemple.</b> <span id="demo-txt"></span></div></div>
 
 <main class="wrap">
+  <section class="view" id="v-gamme" hidden></section>
   <section class="view" id="v-portefeuille"></section>
   <section class="view" id="v-journal" hidden></section>
   <section class="view" id="v-backtest" hidden></section>
@@ -528,7 +640,8 @@ footer p { margin: 0; max-width: 95ch; }
 /* ------------------------------------------------------------------ */
 /* Données                                                             */
 /* ------------------------------------------------------------------ */
-const FICHIERS = ["site", "portfolio", "journal", "marche", "backtest", "performance"];
+const FICHIERS = ["site", "gamme", "portfolio", "journal", "marche", "backtest", "performance"];
+const FONDS = "garp-monde";   // seul fonds en gestion : ses données sont dans data/*.json
 const D = {};
 
 const nf = (d = 0) => new Intl.NumberFormat("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -648,7 +761,7 @@ function bento(sy, ouvertes, ecartMoy, gemMoy) {
   const lignesCible = 15, nb = ouvertes.length;
   return `<div class="bento">
     <div class="bt bt-hero">
-      <span class="eyebrow">Valeur liquidative</span>
+      <span class="eyebrow">Encours du fonds</span>
       <span class="bt-big num">${fmt(sy.valeur, 0)} €</span>
       <span class="bt-sub"><b class="num ${cls(sy.perf_pct)}">${pct(sy.perf_pct, 2)}</b> depuis le ${dfr(s.date_lancement)} · ${esc(s.benchmark_nom)} <b class="num">${pct(sy.perf_benchmark_pct, 2)}</b>${ecart == null ? "" : ` · écart <b class="num ${cls(ecart)}">${(ecart > 0 ? "+" : "") + fmt(ecart, 2)} pt</b>`}</span>
       ${spark}
@@ -799,26 +912,84 @@ function barChart(el, rows) {
 /* ------------------------------------------------------------------ */
 /* En-tête                                                             */
 /* ------------------------------------------------------------------ */
+const vlBase100 = sy => sy && sy.perf_pct != null ? 100 * (1 + sy.perf_pct / 100) : null;
+function fondsInfo(id) { return ((D.gamme && D.gamme.fonds) || []).find(f => f.id === id) || { id, nom: "GARP Monde", strategie: "Quality Growth / GARP", couleur: "garp" }; }
 function renderHeader() {
-  const s = D.site, sy = D.marche.synthese || {};
-  document.getElementById("nom").textContent = s.nom;
-  document.getElementById("role").textContent = s.titre;
-  document.getElementById("pitch").textContent = s.accroche;
+  const s = D.site, sy = D.marche.synthese || {}, F = fondsInfo(FONDS);
+  document.getElementById("brand-nom").textContent = s.nom;
+  document.documentElement.dataset.fonds = F.couleur || "garp";
+  document.getElementById("nom").textContent = F.nom;
+  document.getElementById("role").textContent = F.strategie;
+  document.getElementById("pitch").textContent = s.accroche || F.description || "";
+  document.getElementById("fund-facts").innerHTML = [
+    ["Lancement", dfr(s.date_lancement)],
+    ["Indice de référence", esc(s.benchmark_nom)],
+    ["Encours fictif initial", fmt(s.capital_initial, 0) + " €"],
+    ["Exposition actions", sy.taux_deploiement_pct == null ? "—" : fmt(sy.taux_deploiement_pct, 0) + " %"],
+    ["Lignes", sy.nb_lignes ?? "—"],
+  ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   const ecart = sy.perf_pct != null && sy.perf_benchmark_pct != null ? sy.perf_pct - sy.perf_benchmark_pct : null;
   document.getElementById("vlcard").innerHTML = `
-    <div class="eyebrow">Depuis le lancement · ${dfr(s.date_lancement)}</div>
-    <div class="big ${cls(sy.perf_pct)}">${pct(sy.perf_pct, 2)}</div>
-    <div class="vs">${esc(s.benchmark_nom)} <b>${pct(sy.perf_benchmark_pct, 2)}</b></div>
-    <div class="vs">Écart <b class="${cls(ecart)}">${ecart == null ? "—" : (ecart > 0 ? "+" : "") + fmt(ecart, 2) + " pt"}</b></div>
-    <div class="asof">Cours au ${dfr(D.marche.maj)}, mis à jour automatiquement</div>`;
+    <div class="vl-k">Valeur liquidative au ${dfr(D.marche.maj)}</div>
+    <div class="big">${fmt(vlBase100(sy), 2)}</div>
+    <div class="vl-base">base 100 le ${dfr(s.date_lancement)}</div>
+    <table class="vl-t"><tbody>
+      <tr><th>Fonds</th><td class="${cls(sy.perf_pct)}">${pct(sy.perf_pct, 2)}</td></tr>
+      <tr><th>Indice</th><td>${pct(sy.perf_benchmark_pct, 2)}</td></tr>
+      <tr><th>Écart</th><td class="${cls(ecart)}">${ecart == null ? "—" : (ecart > 0 ? "+" : "") + fmt(ecart, 2) + " pt"}</td></tr>
+    </tbody></table>`;
   const demo = [D.portfolio, D.journal, D.marche, D.backtest].some(x => x && x.exemple);
   if (demo) {
     document.getElementById("demo").hidden = false;
     document.getElementById("demo-txt").textContent = "Positions, cours et backtest sont fictifs et servent à illustrer la présentation. Ils seront remplacés avant la mise en ligne.";
   }
   document.getElementById("footer-txt").textContent =
-    `Portefeuille modèle fictif, à vocation pédagogique. L'auteur ne détient aucune des positions présentées. Ce site ne constitue ni un conseil en investissement, ni une recommandation d'achat ou de vente, ni une sollicitation. Les performances passées, réelles ou simulées, ne préjugent pas des performances futures. Opinions personnelles de l'auteur, qui n'engagent aucun employeur. © ${new Date().getFullYear()} ${s.nom}.`;
-  document.title = `${s.nom} · Portefeuille modèle`;
+    `Fonds modèles fictifs, à vocation pédagogique : il ne s'agit pas de fonds d'investissement et ils ne sont pas commercialisés. L'auteur ne détient aucune des positions présentées. Ce site ne constitue ni un conseil en investissement, ni une recommandation d'achat ou de vente, ni une sollicitation. Les performances passées, réelles ou simulées, ne préjugent pas des performances futures. Opinions personnelles de l'auteur, qui n'engagent aucun employeur. © ${new Date().getFullYear()} ${s.nom}.`;
+}
+
+/* ------------------------------------------------------------------ */
+/* La gamme                                                            */
+/* ------------------------------------------------------------------ */
+function sparkVL() {
+  const c = D.marche.courbe || {}, v = (c.portefeuille || []).filter(x => x != null);
+  if (v.length < 2) return "";
+  const W = 160, H = 40, mn = Math.min(...v), mx = Math.max(...v), r = mx - mn || 1;
+  const pts = v.map((y, i) => `${(i / (v.length - 1) * W).toFixed(1)},${(H - 3 - (y - mn) / r * (H - 6)).toFixed(1)}`).join(" ");
+  return `<svg class="g-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}"/></svg>`;
+}
+function renderGamme() {
+  const G = D.gamme || {}, s = D.site, sy = D.marche.synthese || {};
+  const STATUT = { en_gestion: "En gestion", en_conception: "En conception", a_developper: "À développer" };
+  const lignes = (G.fonds || []).map(f => {
+    const actif = f.id === FONDS && f.statut === "en_gestion";
+    const chiffres = actif ? `
+        <div class="g-vl"><span class="g-k">VL</span><b class="num">${fmt(vlBase100(sy), 2)}</b></div>
+        <div class="g-perf"><span class="g-k">Depuis le ${dfr(s.date_lancement)}</span><b class="num ${cls(sy.perf_pct)}">${pct(sy.perf_pct, 2)}</b><span class="g-i">indice ${pct(sy.perf_benchmark_pct, 2)}</span></div>
+        <div class="g-exp"><span class="g-k">Exposition</span><b class="num">${sy.taux_deploiement_pct == null ? "—" : fmt(sy.taux_deploiement_pct, 0) + " %"}</b><span class="g-i">${sy.nb_lignes ?? "—"} lignes</span></div>
+        ${sparkVL()}` : `<div class="g-wait">${f.statut === "en_conception" ? "Charte en cours de rédaction" : "Fonds à développer"}</div>`;
+    const tete = `<span class="g-nom">${esc(f.nom)}</span><span class="g-strat">${esc(f.strategie)}</span>`;
+    return `<li class="g-row ${actif ? "on" : "off"}" data-c="${esc(f.couleur || "")}">
+        <div class="g-id">${actif ? `<a href="#${esc(f.id)}">${tete}</a>` : tete}
+          <span class="g-statut">${STATUT[f.statut] || ""}</span></div>
+        <p class="g-desc">${esc(f.description)}<span>${esc(f.univers)}</span></p>
+        <div class="g-fig">${chiffres}</div>
+      </li>`;
+  }).join("");
+  const regles = (G.regles_communes || []).map(r => `<div><dt>${esc(r.titre)}</dt><dd>${esc(r.texte)}</dd></div>`).join("");
+  document.getElementById("v-gamme").innerHTML = `
+    <div class="home-hero">
+      <h1>${esc(G.titre || "Fonds modèles")}</h1>
+      <p>${esc(G.introduction || "")}</p>
+    </div>
+    <div>
+      <div class="sec-head"><h2>La gamme</h2><p>Valeurs liquidatives au ${dfr(D.marche.maj)}</p></div>
+      <ol class="gamme">${lignes}</ol>
+    </div>
+    ${regles ? `<div class="home-rules"><div class="sec-head"><h2>Règles communes à tous les fonds</h2></div><dl>${regles}</dl></div>` : ""}
+    <div class="home-gerant">
+      <div><h2>Le gérant</h2><p class="lede">${esc(s.presentation || "")}</p></div>
+      <a class="btn" href="#gerant">Parcours et contact</a>
+    </div>`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1040,7 +1211,7 @@ function fermerFiche(pousser = true) {
   if (dr.hidden) return;
   dr.hidden = true; document.getElementById("backdrop").hidden = true;
   document.body.style.overflow = "";
-  if (pousser) history.pushState(null, "", "#" + (vueCourante || "portefeuille"));
+  if (pousser) history.pushState(null, "", hashDe(vueCourante || "portefeuille"));
   if (dernierFocus) dernierFocus.focus();
 }
 
@@ -1454,10 +1625,10 @@ function renderAPropos() {
   v.innerHTML = `
     <div class="about">
       <div style="display:grid;gap:22px;align-content:start">
-        <div><div class="sec-head"><h2>Qui suis-je</h2></div><p class="lede">${esc(s.presentation)}</p></div>
-        <div><div class="sec-head"><h2>Pourquoi un portefeuille modèle</h2></div>
-          <p class="lede">Un portefeuille fictif permet d'appliquer la stratégie sans contrainte de compte réel, et de la montrer en entier : les positions, mais aussi les dossiers écartés et les raisons de chaque décision. Les règles d'exécution sont fixées à l'avance et chaque décision est horodatée, pour que le suivi puisse être vérifié.</p></div>
-        <div><div class="sec-head"><h2>Avertissement</h2></div><p class="disclaimer">Portefeuille modèle fictif, à vocation pédagogique et de démonstration. L'auteur ne détient aucune des positions présentées. Ce site ne constitue ni un conseil en investissement, ni une recommandation d'achat ou de vente, ni une sollicitation à réaliser une opération sur un instrument financier. Les performances passées, réelles ou simulées, ne préjugent pas des performances futures. Les opinions exprimées sont personnelles et n'engagent aucun employeur.</p></div>
+        <div><div class="sec-head"><h2>Le gérant</h2></div><p class="lede">${esc(s.presentation)}</p></div>
+        <div><div class="sec-head"><h2>Pourquoi des fonds modèles</h2></div>
+          <p class="lede">Des fonds fictifs permettent d'appliquer chaque stratégie sans contrainte de compte réel, et de la montrer en entier : les positions, mais aussi les dossiers écartés et les raisons de chaque décision. Les règles d'exécution sont fixées à l'avance et chaque décision est horodatée, pour que le suivi puisse être vérifié.</p></div>
+        <div><div class="sec-head"><h2>Avertissement</h2></div><p class="disclaimer">Fonds modèles fictifs, à vocation pédagogique et de démonstration : il ne s'agit pas de fonds d'investissement et ils ne sont pas commercialisés. L'auteur ne détient aucune des positions présentées. Ce site ne constitue ni un conseil en investissement, ni une recommandation d'achat ou de vente, ni une sollicitation à réaliser une opération sur un instrument financier. Les performances passées, réelles ou simulées, ne préjugent pas des performances futures. Les opinions exprimées sont personnelles et n'engagent aucun employeur.</p></div>
       </div>
       <div class="contact">
         <span class="eyebrow">Contact</span>
@@ -1477,13 +1648,20 @@ function renderAPropos() {
 /* ------------------------------------------------------------------ */
 /* Navigation                                                          */
 /* ------------------------------------------------------------------ */
-const VUES = ["portefeuille", "journal", "methode", "construction", "backtest", "apropos"];
+const VUES = ["gamme", "portefeuille", "journal", "methode", "construction", "backtest", "apropos"];
+const VUES_FONDS = ["portefeuille", "journal", "methode", "construction", "backtest"];
+const hashDe = v => v === "gamme" ? "#gamme" : v === "apropos" ? "#gerant" : v === "portefeuille" ? "#" + FONDS : "#" + FONDS + "/" + v;
 const rendus = {};
-const RENDER = { portefeuille: renderPortefeuille, journal: renderJournal, backtest: renderBacktest, methode: renderMethode, construction: renderConstruction, apropos: renderAPropos };
+const RENDER = { gamme: renderGamme, portefeuille: renderPortefeuille, journal: renderJournal, backtest: renderBacktest, methode: renderMethode, construction: renderConstruction, apropos: renderAPropos };
 let vueCourante = null;
 function montrer(vue) {
   vueCourante = vue;
   VUES.forEach(k => { document.getElementById("v-" + k).hidden = k !== vue; });
+  const fonds = VUES_FONDS.includes(vue);
+  document.getElementById("fund-hero").hidden = !fonds;
+  const top = fonds ? FONDS : vue === "apropos" ? "gerant" : "gamme";
+  document.querySelectorAll(".mainnav a").forEach(a => a.toggleAttribute("aria-current", a.dataset.top === top));
+  document.title = fonds ? `${fondsInfo(FONDS).nom} · ${D.site.nom}` : vue === "apropos" ? `Le gérant · ${D.site.nom}` : `${D.site.nom} · Fonds modèles`;
   document.querySelectorAll("nav.tabs a").forEach(a => {
     if (a.dataset.view === vue) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
@@ -1498,15 +1676,19 @@ function montrer(vue) {
   nav.addEventListener("scroll", maj, { passive: true }); window.addEventListener("resize", maj); maj();
 })();
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith("f-")) {
-    if (!vueCourante) montrer("portefeuille");
+    if (!vueCourante || !VUES_FONDS.includes(vueCourante)) montrer("portefeuille");
     const p = (D.portfolio.positions || []).find(x => slug(x.ticker) === h.slice(2));
     if (p) ouvrirFiche(p.ticker, false);
     return;
   }
   fermerFiche(false);
-  montrer(VUES.includes(h) ? h : "portefeuille");
+  if (h.startsWith(FONDS)) h = h.slice(FONDS.length + 1) || "portefeuille";
+  else if (h === "gerant" || h === "apropos") h = "apropos";
+  else if (!VUES_FONDS.includes(h)) h = "gamme";   // anciens liens (#journal, #methode…) : vues du fonds GARP
+  if (vueCourante && vueCourante !== h) window.scrollTo(0, 0);
+  montrer(h);
 }
 
 document.addEventListener("click", ev => {
@@ -1540,7 +1722,7 @@ function audience(code) {
 /* Démarrage                                                           */
 /* ------------------------------------------------------------------ */
 Promise.all(FICHIERS.map(f => fetch(`data/${f}.json`, { cache: "no-cache" })
-  .then(r => r.ok ? r.json() : (f === "backtest" || f === "marche" || f === "performance" ? {} : Promise.reject(new Error(f))))))
+  .then(r => r.ok ? r.json() : (["backtest", "marche", "performance", "gamme"].includes(f) ? {} : Promise.reject(new Error(f))))))
   .then(res => {
     FICHIERS.forEach((f, i) => D[f] = res[i] || {});
     D.marche.positions = D.marche.positions || {};
@@ -1549,7 +1731,8 @@ Promise.all(FICHIERS.map(f => fetch(`data/${f}.json`, { cache: "no-cache" })
     audience(D.site.goatcounter);
   })
   .catch(err => {
-    document.getElementById("v-portefeuille").innerHTML =
+    document.getElementById("v-gamme").hidden = false;
+    document.getElementById("v-gamme").innerHTML =
       `<div class="err">Impossible de charger les données (${esc(err.message)}.json). Vérifiez que le fichier existe dans le dossier data/ et que son contenu est un JSON valide.</div>`;
   });
 })();
