@@ -181,6 +181,13 @@
       "titre": "Booking reporté : toujours en phase B",
       "etape_blocage": "Phase B",
       "texte": "Rang 4 de la file, toujours en phase B au relevé du 4 décembre (cours 12,7 % sous la moyenne mobile 200 jours). Reporté pour la quatrième semaine consécutive ; il garde son rang."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "Entrée",
+      "ticker": "4732.T",
+      "titre": "Entrée partielle sur USS",
+      "texte": "Pourquoi ce dossier : Premier réseau d'enchères de véhicules d'occasion au Japon, rémunéré par des frais sans porter de stock : marge opérationnelle de 49 % sur dix ans, ROIC de 24 %, trésorerie nette.\nDécision : Rang 10 de la file, Booking étant reporté (phase B) et Zoetis sorti de la file. Clôture du 4 décembre à 1 761 JPY, à moins de 10 % du cours du reverse DCF (1 910 JPY) : le rendement implicite de 8,4 % pour 8 % exigés reste valable, et la baisse du cours l'améliore. Phase P : tranche réduite de 1,5 %, exécutée à la clôture de Tokyo du 8 décembre (marché déjà fermé à la passation de l'ordre). Le solde suivra au passage en phase A, et au plus tard le 8 mars 2027.\nPoint de vigilance : La croissance est modeste, portée par les frais plutôt que par les volumes, dans un marché automobile japonais qui ne croît plus. Au cours du calcul, l'écart avec le rendement exigé n'est que de 0,4 point."
     }
   ]
 }
