@@ -645,7 +645,7 @@ button[aria-expanded="true"] .chev { transform: translateY(1px) rotate(-135deg);
       <div class="vl-card" id="vlcard" aria-live="polite"></div>
     </div>
     <div class="tabs-wrap"><nav class="tabs" aria-label="Sections du fonds">
-      <a href="#garp-monde" data-view="portefeuille">Portefeuille</a>
+      <a href="#garp-monde" data-view="portefeuille">Vue d'ensemble</a>
       <a href="#garp-monde/journal" data-view="journal">Journal des décisions</a>
       <a href="#garp-monde/methode" data-view="methode">Méthode</a>
       <a href="#garp-monde/construction" data-view="construction">Construction</a>
@@ -804,7 +804,7 @@ function bento(sy, ouvertes, ecartMoy, gemMoy) {
       <span class="bt-big num">${fmt(sy.valeur, 0)} €</span>
       <span class="bt-sub"><b class="num ${cls(sy.perf_pct)}">${pct(sy.perf_pct, 2)}</b> depuis le ${dfr(s.date_lancement)} · ${esc(s.benchmark_nom)} <b class="num">${pct(sy.perf_benchmark_pct, 2)}</b>${ecart == null ? "" : ` · écart <b class="num ${cls(ecart)}">${(ecart > 0 ? "+" : "") + fmt(ecart, 2)} pt</b>`}</span>
       ${spark}
-      <span class="bt-foot">pour ${fmt(s.capital_initial, 0)} € de capital fictif, liquidités comprises · ${fmt(100 - cash, 0)} % investis · <span class="lg-pf"></span> portefeuille <span class="lg-bm"></span> indice</span>
+      <span class="bt-foot">pour ${fmt(s.capital_initial, 0)} € de capital fictif, liquidités comprises · ${fmt(100 - cash, 0)} % investis · <span class="lg-pf"></span> fonds <span class="lg-bm"></span> indice</span>
     </div>
     <div class="bt bt-donut">
       <span class="eyebrow">Répartition</span>
@@ -1085,7 +1085,7 @@ function blocPerformance() {
       <p class="pf-meta">Depuis le ${dfr(P.debut)}, ${fmt(P.seances, 0)} séances · taux sans risque : ${esc(P.taux_sans_risque)}</p>
       ${compo}
       <div class="table-scroll"><table class="pf-table">
-        <thead><tr><th></th><th class="n">Portefeuille modèle</th><th class="n">Indice ajusté de l'exposition</th><th class="n">${esc(P.benchmark_nom || "Indice")}</th></tr></thead>
+        <thead><tr><th></th><th class="n">${esc(fondsInfo(FONDS).nom)}</th><th class="n">Indice ajusté de l'exposition</th><th class="n">${esc(P.benchmark_nom || "Indice")}</th></tr></thead>
         <tbody>${lignes}</tbody>
       </table></div>
       <p class="rule-note">L'indice ajusté de l'exposition est investi chaque jour dans l'indice à hauteur de la part du portefeuille investie en actions, le reste étant rémunéré comme les liquidités du portefeuille. L'écart avec lui mesure la sélection des titres ; l'écart avec l'indice ajoute l'effet du rythme d'investissement.</p>
@@ -1132,7 +1132,7 @@ function renderPortefeuille() {
     <div>
       <div class="sec-head"><h2>Performance comparée</h2><p>Base 100 au ${dfr(s.date_lancement)}, dividendes bruts encaissés en liquidités, frais de ${fmt(s.frais_transaction_pct, 2)} % inclus</p></div>
       <div class="chart-box">
-        <div class="legend"><span><i></i>Portefeuille modèle</span><span><i class="b"></i>${esc(s.benchmark_nom)}</span></div>
+        <div class="legend"><span><i></i>${esc(fondsInfo(FONDS).nom)}</span><span><i class="b"></i>${esc(s.benchmark_nom)}</span></div>
         <div class="chart" id="ch-vl"></div>
       </div>
     </div>
@@ -1140,7 +1140,7 @@ function renderPortefeuille() {
     ${blocPerformance()}
 
     <div>
-      <div class="sec-head"><h2>Positions ouvertes</h2><p>Cliquez sur une ligne pour lire la thèse</p></div>
+      <div class="sec-head"><h2>Composition du portefeuille</h2><p>Cliquez sur une ligne pour lire la thèse</p></div>
       ${ouvertes.length ? `<div class="table-scroll"><table class="positions">${head(false)}<tbody>${ouvertes.map(row).join("")}</tbody></table></div>` : `<div class="empty">Aucune position ouverte pour le moment.</div>`}
       <div class="rule-note">
         <span>Chaque ligne est vérifiée automatiquement contre les trois conditions d'achat :</span>
@@ -1168,7 +1168,7 @@ function renderPortefeuille() {
       <div class="table-scroll"><table class="positions">${head(true)}<tbody>${closes.map(row).join("")}</tbody></table></div>
     </div>` : ""}`;
 
-  if (c.dates && c.dates.length > 1) lineChart(document.getElementById("ch-vl"), c.dates, c.portefeuille, c.benchmark, { label: "Valeur liquidative comparée au benchmark", nBench: "Benchmark" });
+  if (c.dates && c.dates.length > 1) lineChart(document.getElementById("ch-vl"), c.dates, c.portefeuille, c.benchmark, { label: "Valeur liquidative comparée à l'indice", nMain: fondsInfo(FONDS).nom, nBench: s.benchmark_nom || "Indice" });
   else document.getElementById("ch-vl").innerHTML = `<div class="empty">La courbe apparaîtra après la première mise à jour des cours.</div>`;
 }
 
