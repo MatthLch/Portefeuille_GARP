@@ -3,10 +3,10 @@
  "debut": "2026-10-22",
  "seances": 32,
  "jours": 46,
- "taux_deploiement_pct": 23.46,
+ "taux_deploiement_pct": 24.95,
  "benchmark_nom": "iShares Core MSCI World (EUR)",
- "exposition_pct": 23.46,
- "nb_lignes": 7,
+ "exposition_pct": 24.95,
+ "nb_lignes": 8,
  "taux_sans_risque": "rendement du fonds monétaire iShares EUR Cash UCITS ETF (Acc)",
  "taux_sans_risque_annualise_pct": 2.52,
  "seuils_mois": {
