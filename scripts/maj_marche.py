@@ -84,7 +84,7 @@ def telecharger(tickers: list[str], debut: str) -> pd.DataFrame:
     import yfinance as yf
 
     df = yf.download(tickers, start=debut, auto_adjust=False, actions=True, progress=False,
-                     threads=True, group_by="column")
+                     threads=False, group_by="column")  # en parallèle, le cache de yfinance se verrouille
     closes = _colonne(df, "Close", tickers)
     divs = _colonne(df, "Dividends", tickers).fillna(0.0)
     divs = divs.loc[:, (divs != 0).any()] if not divs.empty else divs
@@ -470,18 +470,33 @@ def main() -> None:
         dernier = closes.index.max()
         retard = lambda t: closes[t].last_valid_index() is not None and \
             len(pd.bdate_range(closes[t].last_valid_index(), dernier)) > 2
-        vides = [t for t in tickers if t not in closes or closes[t].isna().all() or retard(t)]
+        # Historique tronqué : un téléchargement raté peut ne laisser que le dernier cours (repris par
+        # completer_dernieres_clotures). La position serait alors exécutée à tort ce jour-là.
+        debut_attendu = pd.Timestamp(debut) + pd.offsets.BDay(8)
+        tronque = lambda t: closes[t].first_valid_index() is not None and closes[t].first_valid_index() > debut_attendu
+        vides = [t for t in tickers if t not in closes or closes[t].isna().all() or retard(t) or tronque(t)]
         for t in vides:
             try:
                 c1 = sans_seance_en_cours(telecharger([t], debut))
                 if t in c1 and c1[t].notna().any() and (t not in closes or closes[t].last_valid_index() is None
-                                                        or c1[t].last_valid_index() >= closes[t].last_valid_index()):
+                                                        or c1[t].last_valid_index() >= closes[t].last_valid_index()
+                                                        or c1[t].first_valid_index() < closes[t].first_valid_index()):
+                    ancien = closes[t] if t in closes else None
                     closes = closes.drop(columns=[t], errors="ignore").join(c1[[t]], how="outer")
+                    if ancien is not None:  # garde un dernier cours repris si le second essai ne l'a pas
+                        closes[t] = closes[t].combine_first(ancien)
                     print(f"{t} : cours récupérés au second essai.")
                 else:
                     print(f"{t} : toujours aucun cours au second essai.")
             except Exception as e:  # noqa: BLE001
                 print(f"{t} : échec du second essai ({e}).")
+
+        # Garde-fou : on ne publie pas si l'historique d'une position reste incomplet. Le site garde
+        # alors les derniers chiffres publiés, et l'échec de l'action GitHub signale le problème.
+        manquants = [p["ticker"] for p in positions if p["ticker"] not in closes
+                     or closes[p["ticker"]].first_valid_index() is None or tronque(p["ticker"])]
+        if manquants:
+            sys.exit(f"Historique incomplet pour {', '.join(sorted(set(manquants)))} : rien n'est publié.")
 
     resultat = calculer(site, portefeuille, closes)
     resultat["exemple"] = exemple
