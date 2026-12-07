@@ -173,6 +173,14 @@
       "ticker": "RMV.L",
       "titre": "Rightmove complété à la ligne pleine",
       "texte": "Comme prévu lors de l'entrée du 16 novembre, la seconde moitié de la ligne pleine (2,25 %) est exécutée à la clôture du jour, ce qui porte la ligne à 4,5 %. Phase A confirmée au relevé du 4 décembre. Clôture du 4 décembre à 550 p, à 5,5 % sous le cours du reverse DCF (582,2 p) : l'écart reste sous le seuil de recalcul, et le rendement implicite reste supérieur aux 9,4 % calculés."
+    },
+    {
+      "date": "2026-12-07",
+      "type": "Écarté",
+      "ticker": "BKNG",
+      "titre": "Booking reporté : toujours en phase B",
+      "etape_blocage": "Phase B",
+      "texte": "Rang 4 de la file, toujours en phase B au relevé du 4 décembre (cours 12,7 % sous la moyenne mobile 200 jours). Reporté pour la quatrième semaine consécutive ; il garde son rang."
     }
   ]
 }
