@@ -3,12 +3,12 @@
  "debut": "2026-10-22",
  "seances": 33,
  "jours": 47,
- "taux_deploiement_pct": 27.34,
+ "taux_deploiement_pct": 27.35,
  "benchmark_nom": "iShares Core MSCI World (EUR)",
- "exposition_pct": 27.34,
+ "exposition_pct": 27.35,
  "nb_lignes": 8,
  "taux_sans_risque": "rendement du fonds monétaire iShares EUR Cash UCITS ETF (Acc)",
- "taux_sans_risque_annualise_pct": 2.41,
+ "taux_sans_risque_annualise_pct": 2.58,
  "seuils_mois": {
   "risque": 3,
   "ratios": 6,
@@ -20,9 +20,9 @@
    "libelle": "Performance sur 1 mois",
    "format": "pct",
    "disponible": true,
-   "portefeuille": 0.37,
-   "ajuste": -0.13,
-   "benchmark": 0.35
+   "portefeuille": 0.41,
+   "ajuste": -0.15,
+   "benchmark": 0.2
   },
   {
    "cle": "perf_ytd",
@@ -39,9 +39,9 @@
    "libelle": "Performance depuis le lancement",
    "format": "pct",
    "disponible": true,
-   "portefeuille": 0.5,
-   "ajuste": -0.24,
-   "benchmark": -1.66
+   "portefeuille": 0.55,
+   "ajuste": -0.27,
+   "benchmark": -1.82
   },
   {
    "cle": "cagr",
@@ -185,9 +185,9 @@
   {
    "annee": 2026,
    "mois": 12,
-   "portefeuille": 0.58,
-   "ajuste": -0.15,
-   "benchmark": -0.68,
+   "portefeuille": 0.63,
+   "ajuste": -0.18,
+   "benchmark": -0.83,
    "partiel": true
   }
  ],
