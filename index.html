@@ -1005,7 +1005,7 @@ function renderGamme() {
         <div class="g-vl"><span class="g-k">VL</span><b class="num">${fmt(vlBase100(sy), 2)}</b></div>
         <div class="g-perf"><span class="g-k">Depuis le ${dfr(s.date_lancement)}</span><b class="num ${cls(sy.perf_pct)}">${pct(sy.perf_pct, 2)}</b><span class="g-i">indice ${pct(sy.perf_benchmark_pct, 2)}</span></div>
         <div class="g-exp"><span class="g-k">Exposition</span><b class="num">${sy.taux_deploiement_pct == null ? "—" : fmt(sy.taux_deploiement_pct, 0) + " %"}</b><span class="g-i">${sy.nb_lignes ?? "—"} lignes</span></div>
-        ${sparkVL()}` : `<div class="g-wait">${f.statut === "en_conception" ? "Charte en cours de rédaction" : "Fonds à développer"}</div>`;
+        ${sparkVL()}` : `<div class="g-wait">${esc(f.note || (f.statut === "en_conception" ? "Charte en cours de rédaction" : "Fonds à développer"))}</div>`;
     const tete = `<span class="g-nom">${esc(f.nom)}</span><span class="g-strat">${esc(f.strategie)}</span>`;
     return `<li class="g-row ${actif ? "on" : "off"}" data-c="${esc(f.couleur || "")}">
         <div class="g-id">${actif ? `<a href="#${esc(f.id)}">${tete}</a>` : tete}
