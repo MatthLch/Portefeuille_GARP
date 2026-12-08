@@ -3,13 +3,13 @@
  "maj": "2026-12-08",
  "devise": "EUR",
  "synthese": {
-  "valeur": 100545.45,
-  "perf_pct": 0.55,
+  "valeur": 100562.82,
+  "perf_pct": 0.56,
   "perf_benchmark_pct": -1.82,
   "volatilite_pct": 2.23,
   "drawdown_max_pct": -0.91,
-  "cash_pct": 72.65,
-  "taux_deploiement_pct": 27.35,
+  "cash_pct": 72.63,
+  "taux_deploiement_pct": 27.37,
   "monetaire_actif": true,
   "revenus_monetaire": 21.2,
   "dividendes_encaisses": 20.83,
@@ -123,15 +123,15 @@
      "poids_pct": 3.0
     }
    ],
-   "cours_actuel": 61.93,
-   "date_cours": "2026-12-07",
-   "perf_locale_pct": -2.76,
-   "perf_base_pct": -0.44,
-   "contribution_pct": -0.02,
+   "cours_actuel": 62.17,
+   "date_cours": "2026-12-08",
+   "perf_locale_pct": -2.38,
+   "perf_base_pct": -0.06,
+   "contribution_pct": -0.0,
    "investi_pct": 4.5,
-   "valeur": 4480.12,
+   "valeur": 4497.49,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.46
+   "poids_actuel_pct": 4.47
   },
   "RMV.L": {
    "jour_execution": "2026-11-16",
@@ -303,7 +303,7 @@
    99.91,
    100.251,
    100.485,
-   100.545
+   100.563
   ],
   "benchmark": [
    100.0,
@@ -411,7 +411,7 @@
    0.2316,
    0.23412,
    0.27326,
-   0.27354
+   0.27367
   ],
   "rendement_liquidites": [
    0.0,
