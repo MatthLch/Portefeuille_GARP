@@ -7,6 +7,12 @@ on:
     # Du mardi au samedi à 07:17 UTC : rattrape les clôtures publiées tardivement par Yahoo
     # et intègre celle de Tokyo, avant l'ouverture des marchés européens.
     - cron: "17 7 * * 2-6"
+    # Créneaux de secours : GitHub retarde ou saute parfois les tâches planifiées (aucun des
+    # deux créneaux ci-dessus n'a tourné le 7 décembre 2026). Le calcul est idempotent : un
+    # passage de plus ne change rien si les cours sont déjà à jour.
+    - cron: "47 23 * * 1-5"
+    - cron: "47 8 * * 2-6"
+    - cron: "37 12 * * 2-6"
   # Recalcul immédiat dès qu'une position ou un réglage change via l'admin.
   push:
     branches: [main]
