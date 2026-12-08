@@ -1,20 +1,20 @@
 {
  "exemple": false,
- "maj": "2026-12-07",
+ "maj": "2026-12-08",
  "devise": "EUR",
  "synthese": {
-  "valeur": 100312.85,
-  "perf_pct": 0.31,
-  "perf_benchmark_pct": -0.22,
-  "volatilite_pct": 2.18,
+  "valeur": 100499.1,
+  "perf_pct": 0.5,
+  "perf_benchmark_pct": -1.66,
+  "volatilite_pct": 2.23,
   "drawdown_max_pct": -0.91,
-  "cash_pct": 75.05,
-  "taux_deploiement_pct": 24.95,
+  "cash_pct": 72.66,
+  "taux_deploiement_pct": 27.34,
   "monetaire_actif": true,
-  "revenus_monetaire": 9.3,
+  "revenus_monetaire": 5.38,
   "dividendes_encaisses": 20.83,
   "nb_lignes": 8,
-  "jours": 46
+  "jours": 47
  },
  "positions": {
   "2124.T": {
@@ -36,15 +36,15 @@
      "poids_pct": 2.25
     }
    ],
-   "cours_actuel": 1151.0,
-   "date_cours": "2026-12-07",
-   "perf_locale_pct": 2.04,
-   "perf_base_pct": 3.63,
-   "contribution_pct": 0.16,
+   "cours_actuel": 1163.0,
+   "date_cours": "2026-12-08",
+   "perf_locale_pct": 3.11,
+   "perf_base_pct": 4.76,
+   "contribution_pct": 0.21,
    "investi_pct": 4.5,
-   "valeur": 4663.54,
+   "valeur": 4714.35,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.65
+   "poids_actuel_pct": 4.69
   },
   "EVO.ST": {
    "jour_execution": "2026-10-26",
@@ -65,15 +65,15 @@
      "poids_pct": 3.0
     }
    ],
-   "cours_actuel": 877.6,
-   "date_cours": "2026-12-04",
-   "perf_locale_pct": 1.97,
-   "perf_base_pct": 1.07,
-   "contribution_pct": 0.05,
+   "cours_actuel": 893.0,
+   "date_cours": "2026-12-07",
+   "perf_locale_pct": 3.76,
+   "perf_base_pct": 2.59,
+   "contribution_pct": 0.12,
    "investi_pct": 4.5,
-   "valeur": 4548.36,
+   "valeur": 4616.64,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.53
+   "poids_actuel_pct": 4.59
   },
   "AUTO.L": {
    "jour_execution": "2026-11-02",
@@ -94,15 +94,15 @@
      "poids_pct": 3.0
     }
    ],
-   "cours_actuel": 555.4,
-   "date_cours": "2026-12-04",
-   "perf_locale_pct": 3.69,
-   "perf_base_pct": 3.64,
-   "contribution_pct": 0.16,
+   "cours_actuel": 572.8,
+   "date_cours": "2026-12-07",
+   "perf_locale_pct": 6.94,
+   "perf_base_pct": 6.96,
+   "contribution_pct": 0.31,
    "investi_pct": 4.5,
-   "valeur": 4663.95,
+   "valeur": 4813.3,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.65
+   "poids_actuel_pct": 4.79
   },
   "FHI": {
    "jour_execution": "2026-11-10",
@@ -123,38 +123,44 @@
      "poids_pct": 3.0
     }
    ],
-   "cours_actuel": 63.07,
-   "date_cours": "2026-12-04",
-   "perf_locale_pct": -0.97,
-   "perf_base_pct": 1.47,
-   "contribution_pct": 0.07,
+   "cours_actuel": 61.93,
+   "date_cours": "2026-12-07",
+   "perf_locale_pct": -2.76,
+   "perf_base_pct": -0.44,
+   "contribution_pct": -0.02,
    "investi_pct": 4.5,
-   "valeur": 4566.15,
+   "valeur": 4480.12,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.55
+   "poids_actuel_pct": 4.46
   },
   "RMV.L": {
    "jour_execution": "2026-11-16",
    "cours_execution": 579.6,
-   "pru": 579.6,
-   "nb_mouvements": 1,
+   "pru": 568.9112,
+   "nb_mouvements": 2,
    "mouvements": [
     {
      "date": "2026-11-16",
      "type": "Entrée",
      "cours": 579.6,
      "poids_pct": 2.25
+    },
+    {
+     "date": "2026-12-07",
+     "type": "Renforcement",
+     "cours": 558.6,
+     "poids_pct": 2.25
     }
    ],
-   "cours_actuel": 550.0,
-   "date_cours": "2026-12-04",
-   "perf_locale_pct": -5.11,
-   "perf_base_pct": -5.18,
-   "contribution_pct": -0.12,
-   "investi_pct": 2.25,
-   "valeur": 2133.52,
+   "cours_actuel": 558.6,
+   "date_cours": "2026-12-07",
+   "perf_locale_pct": -1.81,
+   "perf_base_pct": -1.86,
+   "contribution_pct": -0.08,
+   "investi_pct": 4.5,
+   "valeur": 4416.09,
    "dividendes": 0.0,
-   "poids_actuel_pct": 2.13
+   "poids_actuel_pct": 4.39
   },
   "3092.T": {
    "jour_execution": "2026-11-24",
@@ -169,15 +175,15 @@
      "poids_pct": 1.5
     }
    ],
-   "cours_actuel": 1149.0,
-   "date_cours": "2026-12-07",
-   "perf_locale_pct": -2.46,
-   "perf_base_pct": -2.88,
-   "contribution_pct": -0.04,
+   "cours_actuel": 1138.0,
+   "date_cours": "2026-12-08",
+   "perf_locale_pct": -3.4,
+   "perf_base_pct": -3.77,
+   "contribution_pct": -0.06,
    "investi_pct": 1.5,
-   "valeur": 1456.8,
+   "valeur": 1443.52,
    "dividendes": 0.0,
-   "poids_actuel_pct": 1.45
+   "poids_actuel_pct": 1.44
   },
   "MC.PA": {
    "jour_execution": "2026-11-30",
@@ -192,13 +198,13 @@
      "poids_pct": 1.5
     }
    ],
-   "cours_actuel": 396.65,
-   "date_cours": "2026-12-04",
-   "perf_locale_pct": 0.23,
-   "perf_base_pct": 1.52,
-   "contribution_pct": 0.02,
+   "cours_actuel": 399.0,
+   "date_cours": "2026-12-07",
+   "perf_locale_pct": 0.82,
+   "perf_base_pct": 2.11,
+   "contribution_pct": 0.03,
    "investi_pct": 1.5,
-   "valeur": 1501.91,
+   "valeur": 1510.81,
    "dividendes": 20.83,
    "poids_actuel_pct": 1.5
   },
@@ -215,15 +221,15 @@
      "poids_pct": 1.5
     }
    ],
-   "cours_actuel": 1796.0,
-   "date_cours": "2026-12-07",
-   "perf_locale_pct": 0.0,
-   "perf_base_pct": -0.1,
-   "contribution_pct": -0.0,
+   "cours_actuel": 1771.5,
+   "date_cours": "2026-12-08",
+   "perf_locale_pct": -1.36,
+   "perf_base_pct": -1.46,
+   "contribution_pct": -0.02,
    "investi_pct": 1.5,
-   "valeur": 1498.5,
+   "valeur": 1478.06,
    "dividendes": 0.0,
-   "poids_actuel_pct": 1.49
+   "poids_actuel_pct": 1.47
   }
  },
  "courbe": {
@@ -260,7 +266,8 @@
    "2026-12-02",
    "2026-12-03",
    "2026-12-04",
-   "2026-12-07"
+   "2026-12-07",
+   "2026-12-08"
   ],
   "portefeuille": [
    99.998,
@@ -295,7 +302,8 @@
    99.866,
    99.91,
    100.251,
-   100.313
+   100.485,
+   100.499
   ],
   "benchmark": [
    100.0,
@@ -330,7 +338,8 @@
    100.446,
    100.762,
    99.777,
-   99.777
+   98.338,
+   98.338
   ],
   "monetaire": [
    100.0,
@@ -365,7 +374,8 @@
    100.2818,
    100.3048,
    100.3169,
-   100.3169
+   100.3118,
+   100.3118
   ],
   "exposition": [
    0.02248,
@@ -400,7 +410,8 @@
    0.23126,
    0.2316,
    0.23412,
-   0.24955
+   0.27326,
+   0.27336
   ],
   "rendement_liquidites": [
    0.0,
@@ -435,10 +446,9 @@
    0.0,
    0.0,
    0.0001211,
+   -5.1e-05,
    0.0
   ]
  },
- "avertissements": [
-  "RMV.L : mouvement du 2026-12-07 en attente de la clôture."
- ]
+ "avertissements": []
 }
