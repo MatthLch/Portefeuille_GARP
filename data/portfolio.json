@@ -6,7 +6,6 @@
       "nom": "JAC Recruitment",
       "pays": "JP",
       "secteur": "Recrutement de cadres",
-      "archetype": "Franchise asset-light",
       "devise": "JPY",
       "date_entree": "2026-10-22",
       "poids_cible": 2.25,
@@ -43,14 +42,13 @@
       "statut": "ouverte",
       "date_sortie": "2026-10-26",
       "groupe_gics": "Services commerciaux et professionnels",
-      "mecanismes": []
+      "exposition_geographique": "Domestique"
     },
     {
       "ticker": "EVO.ST",
       "nom": "Evolution",
       "pays": "SE",
       "secteur": "Jeux en ligne B2B - Studios de casino en direct",
-      "archetype": "Franchise asset-light",
       "devise": "SEK",
       "date_entree": "2026-10-26",
       "cours_entree": 837,
@@ -89,16 +87,13 @@
       "statut": "ouverte",
       "date_sortie": "2026-11-02",
       "groupe_gics": "Services aux consommateurs",
-      "mecanismes": [
-        "Perte de licence ou sanction réglementaire"
-      ]
+      "exposition_geographique": "International"
     },
     {
       "ticker": "AUTO.L",
       "nom": "Autotrader",
       "pays": "GB",
       "secteur": "Plateforme d'annonces automobiles",
-      "archetype": "Franchise asset-light",
       "devise": "GBX",
       "date_entree": "2026-11-02",
       "cours_entree": 546.4,
@@ -137,16 +132,13 @@
       "statut": "ouverte",
       "date_sortie": "2026-11-02",
       "groupe_gics": "Médias et divertissement",
-      "mecanismes": [
-        "Contournement ou remplacement de l'intermédiaire en place"
-      ]
+      "exposition_geographique": "Domestique"
     },
     {
       "ticker": "FHI",
       "nom": "Federated Hermes",
       "pays": "US",
       "secteur": "Gestion d'actifs",
-      "archetype": "Commissions sur encours",
       "devise": "USD",
       "date_entree": "2026-11-10",
       "poids_cible": 1.5,
@@ -184,16 +176,13 @@
       "statut": "ouverte",
       "date_sortie": "2026-11-13",
       "groupe_gics": "Services financiers",
-      "mecanismes": [
-        "Compression durable des commissions ou des prix"
-      ]
+      "exposition_geographique": "Domestique"
     },
     {
       "ticker": "RMV.L",
       "nom": "Rightmove",
       "pays": "GB",
       "secteur": "Plateforme d'annonces immobilières",
-      "archetype": "Franchise asset-light",
       "devise": "GBX",
       "date_entree": "2026-11-16",
       "poids_cible": 2.25,
@@ -230,16 +219,13 @@
       "statut": "ouverte",
       "date_sortie": "2026-11-23",
       "groupe_gics": "Médias et divertissement",
-      "mecanismes": [
-        "Contournement ou remplacement de l'intermédiaire en place"
-      ]
+      "exposition_geographique": "Domestique"
     },
     {
       "ticker": "3092.T",
       "nom": "ZOZO",
       "pays": "JP",
       "secteur": "Plateforme de mode en ligne",
-      "archetype": "Franchise asset-light",
       "devise": "JPY",
       "date_entree": "2026-11-23",
       "poids_cible": 1.5,
@@ -269,17 +255,13 @@
       "statut": "ouverte",
       "date_sortie": "2026-11-30",
       "groupe_gics": "Distribution et commerce de détail discrétionnaires",
-      "mecanismes": [
-        "Contournement ou remplacement de l'intermédiaire en place",
-        "Dépendance à un actionnaire de contrôle"
-      ]
+      "exposition_geographique": "Domestique"
     },
     {
       "ticker": "MC.PA",
       "nom": "LVMH",
       "pays": "FR",
       "secteur": "Luxe",
-      "archetype": "Marques & medtech",
       "devise": "EUR",
       "date_entree": "2026-11-30",
       "poids_cible": 1.5,
@@ -308,16 +290,13 @@
       "statut": "ouverte",
       "date_sortie": "2026-12-07",
       "groupe_gics": "Biens durables et habillement",
-      "mecanismes": [
-        "Aucun mécanisme partagé identifié"
-      ]
+      "exposition_geographique": "International"
     },
     {
       "ticker": "4732.T",
       "nom": "USS",
       "pays": "JP",
       "secteur": "Enchères de véhicules d'occasion",
-      "archetype": "Franchise asset-light",
       "devise": "JPY",
       "date_entree": "2026-12-08",
       "poids_cible": 1.5,
@@ -345,10 +324,7 @@
       ],
       "statut": "ouverte",
       "groupe_gics": "Distribution et commerce de détail discrétionnaires",
-      "mecanismes": [
-        "Contournement ou remplacement de l'intermédiaire en place",
-        "Dépendance au volume de transactions de biens durables"
-      ]
+      "exposition_geographique": "Domestique"
     }
   ]
 }

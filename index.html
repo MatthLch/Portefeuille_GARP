@@ -741,23 +741,33 @@ const mk = p => (D.marche.positions || {})[p.ticker] || {};
 /* Répartition du portefeuille en % du capital total (poids actuels), liquidités incluses */
 const ZONES = { GB: "Royaume-Uni", US: "Amérique du Nord", CA: "Amérique du Nord", JP: "Japon" };
 const zone = c => ZONES[(c || "").toUpperCase()] || (c ? "Europe continentale" : "Non renseigné");
+// Exposition geographique : ce que mesure la gate pays. Seules les lignes domestiques
+// consomment du budget pays ; les autres sont agregees a part.
+const PAYS_NOM = { JP: "Japon", GB: "Royaume-Uni", US: "États-Unis", FR: "France", DE: "Allemagne",
+  SE: "Suède", DK: "Danemark", NO: "Norvège", CH: "Suisse", NL: "Pays-Bas", ES: "Espagne",
+  IT: "Italie", CA: "Canada", AU: "Australie", IE: "Irlande", BE: "Belgique", FI: "Finlande" };
+const expo = p => {
+  const e = p.exposition_geographique || "";
+  if (e === "Domestique") return PAYS_NOM[(p.pays || "").toUpperCase()] || p.pays || "Non renseigné";
+  return e || "Non renseigné";
+};
 function repartition() {
   const pos = (D.portfolio.positions || []).filter(p => p.statut !== "cloturee");
   const lignes = pos.map(p => ({ p, w: +(mk(p).poids_actuel_pct || 0) })).filter(x => x.w > 0);
   if (!lignes.length) return "";
   const cash = +(D.marche.synthese && D.marche.synthese.cash_pct || 0);
   const axes = [
-    ["Zone", x => zone(x.p.pays)],
+    ["Exposition", x => expo(x.p)],
     ["Devise", x => { const d = (x.p.devise || "").toUpperCase(); return d === "GBX" ? "GBP" : d || "—"; }],
-    ["Archétype", x => x.p.archetype || "Non renseigné"],
+    ["Groupe industriel", x => x.p.groupe_gics || "Non renseigné"],
   ];
   const barre = ([titre, cle]) => {
     const g = {}; lignes.forEach(x => { const k = cle(x); g[k] = (g[k] || 0) + x.w; });
     const parts = Object.entries(g).sort((a, b) => b[1] - a[1]);
     const seg = parts.map(([k, w], i) => `<span class="rp-seg" style="width:${w}%;background:var(--cat${i % 6 + 1})" title="${esc(k)} : ${fmt(w, 1)} %"></span>`).join("")
       + (cash > 0 ? `<span class="rp-seg rp-cash" style="width:${cash}%" title="Liquidités : ${fmt(cash, 1)} %"></span>` : "");
-    const leg = parts.map(([k, w], i) => `<span class="rp-leg"><i style="background:var(--cat${i % 6 + 1})"></i>${esc(k)} <b class="num">${fmt(w, 1)} %</b></span>`).join("")
-      + (cash > 0 ? `<span class="rp-leg"><i class="rp-cash"></i>Liquidités <b class="num">${fmt(cash, 1)} %</b></span>` : "");
+    const leg = parts.map(([k, w], i) => `<span class="rp-leg"><i style="background:var(--cat${i % 6 + 1})"></i>${esc(k)} <b class="num" style="white-space:nowrap">${fmt(w, 1)} %</b></span>`).join("")
+      + (cash > 0 ? `<span class="rp-leg"><i class="rp-cash"></i>Liquidités <b class="num" style="white-space:nowrap">${fmt(cash, 1)} %</b></span>` : "");
     return `<div class="rp-row"><div class="rp-t">${titre}</div><div><div class="rp-bar">${seg}</div><div class="rp-legs">${leg}</div></div></div>`;
   };
   return `<div>
@@ -784,16 +794,16 @@ function bento(sy, ouvertes, ecartMoy, gemMoy) {
   })() : "";
   // Répartition, liquidités comprises, selon trois axes au choix
   const cash = +(sy.cash_pct || 0);
-  const AXES = { zone: ["Zone", p => zone(p.pays)],
+  const AXES = { expo: ["Exposition", p => expo(p)],
     devise: ["Devise", p => { const d = (p.devise || "").toUpperCase(); return d === "GBX" ? "GBP" : d || "—"; }],
-    archetype: ["Archétype", p => p.archetype || "Non renseigné"] };
+    gics: ["Industrie", p => p.groupe_gics || "Non renseigné"] };
   const groupes = cle => { const g = {}; ouvertes.forEach(p => { const w = +(mk(p).poids_actuel_pct || 0); if (w > 0) { const k = cle(p); g[k] = (g[k] || 0) + w; } });
     return Object.entries(g).sort((a, b) => b[1] - a[1]).map(([k, w], i) => [k, w, `var(--cat${i % 6 + 1})`]); };
   const rendu = {}; Object.entries(AXES).forEach(([id, [, cle]]) => {
     const zs = groupes(cle), parts = zs.map(([, w, col]) => [w, col]).concat(cash > 0 ? [[cash, "var(--line-strong)"]] : []);
     rendu[id] = { dn: `${donut(parts)}<div class="bt-dn-c"><b class="num">${fmt(100 - cash, 0)} %</b><span>investis</span></div>`,
-      leg: zs.map(([k, w, col]) => `<span><i style="background:${col}"></i>${esc(k)}<b class="num">${fmt(w, 1)} %</b></span>`).join("")
-        + (cash > 0 ? `<span><i style="background:var(--line-strong)"></i>Liquidités<b class="num">${fmt(cash, 1)} %</b></span>` : "") };
+      leg: zs.map(([k, w, col]) => `<span><i style="background:${col}"></i>${esc(k)}<b class="num" style="white-space:nowrap">${fmt(w, 1)} %</b></span>`).join("")
+        + (cash > 0 ? `<span><i style="background:var(--line-strong)"></i>Liquidités<b class="num" style="white-space:nowrap">${fmt(cash, 1)} %</b></span>` : "") };
   });
   window.__repartition = rendu;
   const prochain = (typeof prochainesExecutions === "function" ? prochainesExecutions() : [])[0];
@@ -809,8 +819,8 @@ function bento(sy, ouvertes, ecartMoy, gemMoy) {
     <div class="bt bt-donut">
       <span class="eyebrow">Répartition</span>
       <div class="bt-seg" role="tablist" aria-label="Axe de répartition">${Object.entries(AXES).map(([id, [lib]], i) => `<button type="button" role="tab" data-axe="${id}" aria-selected="${i === 0}">${lib}</button>`).join("")}</div>
-      <div class="bt-dn">${rendu.zone.dn}</div>
-      <div class="bt-leg">${rendu.zone.leg}</div>
+      <div class="bt-dn">${rendu.expo.dn}</div>
+      <div class="bt-leg">${rendu.expo.leg}</div>
     </div>
     <div class="bt"><span class="eyebrow">Lignes</span><span class="bt-v num">${nb}<small>/ ${lignesCible}</small></span>
       <span class="bt-dots">${Array.from({ length: 18 }, (_, i) => `<i class="${i < nb ? "on" : i < 12 ? "" : "opt"}"></i>`).join("")}</span><span class="bt-d">cible 12 à 18 lignes</span></div>
@@ -1193,7 +1203,7 @@ function ouvrirFiche(ticker, pousser = true) {
   const dr = document.getElementById("drawer");
   dr.innerHTML = `
     <div class="drawer-head">
-      <div><span class="eyebrow">${p.statut === "cloturee" ? "Position clôturée" : "En portefeuille"} · ${esc(p.archetype)}</span>
+      <div><span class="eyebrow">${p.statut === "cloturee" ? "Position clôturée" : "En portefeuille"} · ${esc(p.groupe_gics || p.secteur)}</span>
         <h2 id="fiche-titre">${esc(p.nom)}</h2>
         <div class="meta"><span class="tk">${esc(p.ticker)}</span> · ${esc(p.pays)} · ${esc(p.secteur)}</div></div>
       <button class="close" id="close" aria-label="Fermer la fiche">×</button>

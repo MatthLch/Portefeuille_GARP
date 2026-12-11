@@ -24,13 +24,8 @@ content:
           - { name: nom, label: Société, type: string, required: true }
           - { name: pays, label: "Pays (code ISO : US, GB, DE…)", type: string }
           - { name: secteur, label: Secteur, type: string }
-          - name: archetype
-            label: "Archétype (descriptif : explique le modèle économique, ne porte aucun plafond)"
-            type: select
-            options:
-              values: [Franchise asset-light, Acquéreur en série, Distributeur / réseau, Marques & medtech, Services B2B, Commissions sur encours]
           - name: groupe_gics
-            label: "Groupe industriel GICS (plafond de 20 % du fonds)"
+            label: "Groupe industriel GICS (sert au contrôle de concentration et au reporting)"
             type: select
             options:
               values:
@@ -64,6 +59,11 @@ content:
             type: select
             options:
               values: [EUR, USD, CAD, GBX, GBP, CHF, SEK, DKK, NOK, JPY]
+          - name: exposition_geographique
+            label: "Exposition géographique. Domestique = plus de la moitié du chiffre d'affaires dans le pays de domiciliation. En cas de doute ou d'information non publiée : Domestique, car une donnée manquante ne desserre jamais une contrainte"
+            type: select
+            options:
+              values: [Domestique, Régional, International]
           - name: date_entree
             label: Date d'exécution
             type: date
@@ -111,20 +111,6 @@ content:
           - { name: these, label: Thèse (5 lignes environ), type: text }
           - { name: catalyseurs, label: Catalyseurs, type: string, list: true }
           - { name: invalidation, label: La thèse est invalidée si…, type: string, list: true }
-          - name: mecanismes
-            label: "Mécanismes d'échec partagés (plafond de 15 % du fonds par mécanisme). N'étiqueter que ce qu'un même événement extérieur pourrait casser sur plusieurs lignes à la fois : un seuil de marge ou un pilier Gem est un test individuel, pas un mécanisme."
-            type: select
-            options:
-              multiple: true
-              values:
-                - Aucun mécanisme partagé identifié
-                - Contournement ou remplacement de l'intermédiaire en place
-                - Dépendance au volume de transactions de biens durables
-                - Perte de licence ou sanction réglementaire
-                - Compression durable des commissions ou des prix
-                - Dépendance à un actionnaire de contrôle
-                - Rupture technologique sur le cœur de métier
-                - Dépendance à un client ou un fournisseur unique
           - name: date_derniere_publication
             label: "Date de la dernière publication de comptes (gel de 5 séances après publication). À mettre à jour à chaque publication, pas à l'entrée"
             type: date
