@@ -720,6 +720,39 @@ const PHASES = {
   C: { nom: "Controverse", decision: "Tranche réduite" },
   B: { nom: "Baisse", decision: "Aucun achat" },
 };
+// Plafonds de concentration (charte du 11 decembre 2026).
+// Le pays se plafonne à 4x son poids dans le MSCI World, avec un plancher de
+// 9 % — deux lignes pleines. Poids figés à la revue annuelle de la charte.
+const POIDS_INDICE = { US: 0.728, JP: 0.057, GB: 0.035, CA: 0.034, FR: 0.024, CH: 0.023 };
+const PLAFOND_GICS = 0.20, MULTIPLE_INDICE = 4, PLANCHER_PAYS = 0.09;
+const plafondPays = c => Math.max(MULTIPLE_INDICE * (POIDS_INDICE[(c || "").toUpperCase()] || 0), PLANCHER_PAYS);
+
+// Poids d'un groupe une fois les tranches programmées exécutées : une ligne encore en
+// montée en charge compte pour une ligne pleine, puisque ses tranches ont des dates fixées.
+function poidsATerme(cle, val) {
+  const pleine = (D.site.ligne_pleine_pct || 4.5) / 100;
+  return (D.portfolio.positions || []).filter(q => q.statut !== "cloturee" && cle(q) === val)
+    .reduce((t, q) => {
+      const m = mk(q), inv = (+m.investi_pct || 0) / 100, w = (+m.poids_actuel_pct || 0) / 100;
+      return t + (inv > 0 && inv < pleine - 1e-9 ? pleine : w);
+    }, 0);
+}
+
+function plafondsOk(p) {
+  const manque = [];
+  if (!p.groupe_gics) manque.push("groupe industriel");
+  if (!p.pays) manque.push("pays");
+  if (manque.length) return { ok: false, lbl: `Plafonds non vérifiables : ${manque.join(" et ")} non renseigné` };
+  const g = poidsATerme(q => q.groupe_gics, p.groupe_gics);
+  const c = poidsATerme(q => (q.pays || "").toUpperCase(), (p.pays || "").toUpperCase());
+  const pc = plafondPays(p.pays);
+  const okG = g <= PLAFOND_GICS + 1e-9, okC = c <= pc + 1e-9;
+  if (okG && okC) return { ok: true,
+    lbl: `Plafonds respectés : ${esc(p.groupe_gics)} à ${fmt(g * 100, 1)} % pour 20 %, ${esc((p.pays || "").toUpperCase())} à ${fmt(c * 100, 1)} % pour ${fmt(pc * 100, 1)} %` };
+  return { ok: false,
+    lbl: `Plafond franchi une fois les tranches exécutées : ${okG ? "" : `${esc(p.groupe_gics)} à ${fmt(g * 100, 1)} % pour 20 %`}${!okG && !okC ? ", " : ""}${okC ? "" : `${esc((p.pays || "").toUpperCase())} à ${fmt(c * 100, 1)} % pour ${fmt(pc * 100, 1)} %`}` };
+}
+
 function regles(p) {
   const s = D.site, g = gemTotal(p), plancher = s.plancher_pilier ?? 3;
   const exig = rdtExige(g), impl = rdtImplicite(p), der = deriveDcf(p);
@@ -735,6 +768,7 @@ function regles(p) {
     { ok: retenu, lbl: `Gem retenu : ${fmtG(g)}/20 (seuil ${s.seuil_gem}), aucun pilier sous ${plancher}, aucun veto` },
     { ok: exig != null && impl != null && impl >= exig - 1e-9 && !(der != null && Math.abs(der) >= seuilDer), lbl: lblRdt },
     { ok: ph != null && ph !== "B", lbl: ph ? `Phase ${ph} · ${PHASES[ph].nom} : ${PHASES[ph].decision.toLowerCase()}` : "Phase de momentum non renseignée" },
+    plafondsOk(p),
   ];
 }
 const mk = p => (D.marche.positions || {})[p.ticker] || {};
@@ -1534,16 +1568,20 @@ function renderMethode() {
           <li>Dossier retenu au Gem : score d'au moins ${s.seuil_gem}/20, aucun pilier sous ${s.plancher_pilier ?? 3}, aucun veto.</li>
           <li>Rendement implicite du cours au moins égal au rendement exigé, soit un cours inférieur ou égal au prix d'entrée maximal.</li>
           <li>Phase de momentum autre que B.</li>
+          <li>Les deux plafonds de concentration restent respectés après l'opération, tranches complémentaires déjà programmées comprises.</li>
         </ol>
-        <p class="rule-note">Ordre à cours limité, jamais au marché. Entrée en tranches à des dates fixées à l'avance, jamais en fonction du cours entre-temps : c'est ce qui empêche le « j'attends encore un peu ». Au plus une nouvelle position par semaine, dans l'ordre d'une file d'attente publiée à l'avance et classée par écart entre rendement implicite et rendement exigé ; la phase de momentum ne modifie pas cet ordre.</p>
+        <p class="rule-note">Décision sur la clôture du vendredi, exécution au cours de clôture de la séance suivante. Entrée en tranches à des dates fixées à l'avance, jamais en fonction du cours entre-temps : c'est ce qui empêche le « j'attends encore un peu ». Au plus une nouvelle position par semaine, dans l'ordre d'une file d'attente publiée à l'avance et classée par écart entre rendement implicite et rendement exigé ; la phase de momentum ne modifie pas cet ordre.</p>
       </div>
       <div>
         <div class="sec-head"><h2>Construction du portefeuille</h2></div>
         ${t(["Paramètre", "Valeur"], [
           ["Nombre de lignes", "15 (12 à 18)"], ["Ligne pleine", "4,5 %, atteinte en deux ou trois tranches"], ["Plafond au coût", "10 %"],
-          ["Plafond après appréciation", "15 %"], ["Maximum par archétype", "25 %"], ["Maximum par devise", "40 %"],
+          ["Plafond après appréciation", "15 %"], ["Plafond par groupe industriel", "20 %, soit 4 lignes pleines"],
+          ["Plafond par pays de domiciliation", "4x le poids du pays dans l'indice, plancher 9 %"],
         ], ["", "n num"])}
-        <p class="rule-note">Un portefeuille Quality Growth reste un pari factoriel unique : ces titres corrèlent brutalement sur un choc de taux, comme en 2022. Benchmark : ${esc(s.benchmark_nom)}. Frais simulés de ${fmt(s.frais_transaction_pct, 2)} % par transaction.</p>
+        <p class="rule-note">Les plafonds de concentration reposent sur deux nomenclatures externes, qui ne s'ajustent pas. Le plafond pays est un multiple plutôt qu'un pourcentage uniforme : une ligne de 10 % dans un pays qui pèse 2 % de l'univers est un pari de cinq fois, et mérite d'être arrêtée plus tôt que la même ligne au Japon. Au Japon il autorise 5 lignes pleines, au Royaume-Uni 3, en France 2. Ils se vérifient <b>avant</b> l'achat : un plafond constaté après coup ne se corrige plus que par une vente.</p>
+        <p class="rule-note">Un dépassement né de la seule hausse des cours est toléré jusqu'à un cinquième du plafond — il interdit tout nouvel achat sur le groupe ou le pays, sans déclencher de vente, puisque la hausse du cours n'est jamais à elle seule un motif de vente. Un dépassement né d'une opération n'est jamais toléré. Une donnée manquante est traitée dans le sens qui resserre la contrainte : une absence de publication peut bloquer un achat, jamais l'autoriser.</p>
+        <p class="rule-note">Ce que ces plafonds ne mesurent pas : la domiciliation dit la juridiction et la devise, pas l'économie dont dépend le chiffre d'affaires. La répartition par origine du chiffre d'affaires est donc publiée à part, sans plafond adossé. Un portefeuille Quality Growth reste par ailleurs un pari factoriel unique : ces titres corrèlent brutalement sur un choc de taux, comme en 2022, et cette exposition-là ne se plafonne pas — elle se chiffre, par des stress tests semestriels. Benchmark : ${esc(s.benchmark_nom)}. Frais simulés de ${fmt(s.frais_transaction_pct, 2)} % par transaction.</p>
       </div>
     </div>
 
@@ -1554,7 +1592,7 @@ function renderMethode() {
         ["B · Valorisation extrême", "Croissance implicite supérieure à 1,5x la croissance réalisée sur 10 ans", "Allègement à 50 %"],
         ["", "Cours supérieur à 2x la valeur intrinsèque (valeur par action au taux de 8,5 %)", "Sortie totale"],
         ["C · Momentum", "Passage en phase B, sans déclencheur A ni B", "Réduction au tiers, jamais de sortie totale"],
-        ["D · Taille", "Position au-delà de 15 % ou sous 2 %, archétype au-delà de 25 %, devise au-delà de 40 %", "Écrêtage à 10 %, renfort ou sortie, rééquilibrage"],
+        ["D · Taille", "Position au-delà de 15 % ou sous 2 %, groupe industriel ou pays au-delà de son plafond de plus d'un cinquième de ce plafond", "Écrêtage à 10 %, renfort ou sortie, rééquilibrage"],
       ])}
       <p class="rule-note">Aucune vente dans les cinq séances qui suivent une publication, sauf cause A. Ni la hausse ni la baisse du cours ne sont à elles seules un motif de vente. Toute vente, comme toute décision de conserver malgré un déclencheur, est datée et motivée par écrit avant l'exécution.</p>
     </div>`;
