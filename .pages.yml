@@ -25,10 +25,40 @@ content:
           - { name: pays, label: "Pays (code ISO : US, GB, DE…)", type: string }
           - { name: secteur, label: Secteur, type: string }
           - name: archetype
-            label: Archétype
+            label: "Archétype (descriptif : explique le modèle économique, ne porte aucun plafond)"
             type: select
             options:
-              values: [Franchise asset-light, Acquéreur en série, Distributeur / réseau, Marques & medtech, Services B2B]
+              values: [Franchise asset-light, Acquéreur en série, Distributeur / réseau, Marques & medtech, Services B2B, Commissions sur encours]
+          - name: groupe_gics
+            label: "Groupe industriel GICS (plafond de 20 % du fonds)"
+            type: select
+            options:
+              values:
+                - Énergie
+                - Matériaux
+                - Biens d'équipement
+                - Services commerciaux et professionnels
+                - Transport
+                - Automobile et équipements
+                - Biens durables et habillement
+                - Services aux consommateurs
+                - Distribution et commerce de détail discrétionnaires
+                - Distribution et commerce de détail de base
+                - Alimentation, boissons et tabac
+                - Produits ménagers et de soin personnel
+                - Équipements et services de santé
+                - Pharmacie, biotechnologie et sciences de la vie
+                - Banques
+                - Services financiers
+                - Assurance
+                - Logiciels et services
+                - Matériel et équipements technologiques
+                - Semi-conducteurs et équipements
+                - Télécommunications
+                - Médias et divertissement
+                - Services aux collectivités
+                - Foncières cotées
+                - Gestion et promotion immobilières
           - name: devise
             label: "Devise de cotation (GBX = pence, actions cotées à Londres)"
             type: select
@@ -45,6 +75,7 @@ content:
           - { name: rendement_implicite_pct, label: "Rendement implicite à ce cours (%)", type: number }
           - { name: prix_entree_max, label: "Prix d'entrée maximal (cours donnant le rendement exigé)", type: number }
           - { name: valeur_intrinseque, label: "Valeur par action au taux de référence (facultatif)", type: number }
+          - { name: ratio_croissance_implicite, label: "Lecture inverse : croissance implicite années 1-5 ÷ croissance du CA réalisée sur 10 ans (1,5 déclenche l'allègement). À refaire avec le reverse DCF", type: number }
           - { name: methode_valo, label: Méthode de valorisation, type: string }
           - { name: gem_moat, label: "Gem 1 – Moat & pricing power (1 à 5)", type: number }
           - { name: gem_management, label: "Gem 2 – Management & allocation du capital (1 à 5)", type: number }
@@ -80,6 +111,25 @@ content:
           - { name: these, label: Thèse (5 lignes environ), type: text }
           - { name: catalyseurs, label: Catalyseurs, type: string, list: true }
           - { name: invalidation, label: La thèse est invalidée si…, type: string, list: true }
+          - name: mecanismes
+            label: "Mécanismes d'échec partagés (plafond de 15 % du fonds par mécanisme). N'étiqueter que ce qu'un même événement extérieur pourrait casser sur plusieurs lignes à la fois : un seuil de marge ou un pilier Gem est un test individuel, pas un mécanisme."
+            type: select
+            options:
+              multiple: true
+              values:
+                - Aucun mécanisme partagé identifié
+                - Contournement ou remplacement de l'intermédiaire en place
+                - Dépendance au volume de transactions de biens durables
+                - Perte de licence ou sanction réglementaire
+                - Compression durable des commissions ou des prix
+                - Dépendance à un actionnaire de contrôle
+                - Rupture technologique sur le cœur de métier
+                - Dépendance à un client ou un fournisseur unique
+          - name: date_derniere_publication
+            label: "Date de la dernière publication de comptes (gel de 5 séances après publication). À mettre à jour à chaque publication, pas à l'entrée"
+            type: date
+            options:
+              format: yyyy-MM-dd
           - name: statut
             label: Statut
             type: select
