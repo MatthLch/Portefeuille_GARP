@@ -42,7 +42,8 @@
       "statut": "ouverte",
       "date_sortie": "2026-10-26",
       "groupe_gics": "Services commerciaux et professionnels",
-      "exposition_geographique": "Domestique"
+      "exposition_geographique": "Domestique",
+      "ratio_croissance_implicite": 0.26
     },
     {
       "ticker": "EVO.ST",
@@ -132,7 +133,8 @@
       "statut": "ouverte",
       "date_sortie": "2026-11-02",
       "groupe_gics": "Médias et divertissement",
-      "exposition_geographique": "Domestique"
+      "exposition_geographique": "Domestique",
+      "ratio_croissance_implicite": 0.15
     },
     {
       "ticker": "FHI",
@@ -219,7 +221,8 @@
       "statut": "ouverte",
       "date_sortie": "2026-11-23",
       "groupe_gics": "Médias et divertissement",
-      "exposition_geographique": "Domestique"
+      "exposition_geographique": "Domestique",
+      "ratio_croissance_implicite": 0.7
     },
     {
       "ticker": "3092.T",
@@ -255,7 +258,8 @@
       "statut": "ouverte",
       "date_sortie": "2026-11-30",
       "groupe_gics": "Distribution et commerce de détail discrétionnaires",
-      "exposition_geographique": "Domestique"
+      "exposition_geographique": "Domestique",
+      "ratio_croissance_implicite": 0.46
     },
     {
       "ticker": "MC.PA",
@@ -290,7 +294,8 @@
       "statut": "ouverte",
       "date_sortie": "2026-12-07",
       "groupe_gics": "Biens durables et habillement",
-      "exposition_geographique": "International"
+      "exposition_geographique": "International",
+      "ratio_croissance_implicite": 0.54
     },
     {
       "ticker": "4732.T",
@@ -324,7 +329,8 @@
       ],
       "statut": "ouverte",
       "groupe_gics": "Distribution et commerce de détail discrétionnaires",
-      "exposition_geographique": "Domestique"
+      "exposition_geographique": "Domestique",
+      "ratio_croissance_implicite": 1.04
     }
   ]
 }
