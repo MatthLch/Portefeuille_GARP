@@ -188,6 +188,36 @@
       "ticker": "4732.T",
       "titre": "Entrée partielle sur USS",
       "texte": "Pourquoi ce dossier : Premier réseau d'enchères de véhicules d'occasion au Japon, rémunéré par des frais sans porter de stock : marge opérationnelle de 49 % sur dix ans, ROIC de 24 %, trésorerie nette.\nDécision : Rang 10 de la file, Booking étant reporté (phase B) et Zoetis sorti de la file. Clôture du 4 décembre à 1 761 JPY, à moins de 10 % du cours du reverse DCF (1 910 JPY) : le rendement implicite de 8,4 % pour 8 % exigés reste valable, et la baisse du cours l'améliore. Phase P : tranche réduite de 1,5 %, exécutée à la clôture de Tokyo du 8 décembre (marché déjà fermé à la passation de l'ordre). Le solde suivra au passage en phase A, et au plus tard le 8 mars 2027.\nPoint de vigilance : La croissance est modeste, portée par les frais plutôt que par les volumes, dans un marché automobile japonais qui ne croît plus. Au cours du calcul, l'écart avec le rendement exigé n'est que de 0,4 point."
+    },
+    {
+      "date": "2026-12-15",
+      "type": "Écarté",
+      "ticker": "BKNG",
+      "titre": "Booking reporté : toujours en phase B",
+      "etape_blocage": "Phase B",
+      "texte": "Rang 4 de la file, toujours en phase B au relevé du 11 décembre (cours 9,4 % sous la moyenne mobile 200 jours). Un passage en C est en attente de confirmation. Reporté pour la cinquième semaine consécutive ; il garde son rang."
+    },
+    {
+      "date": "2026-12-15",
+      "type": "Écarté",
+      "ticker": "7747.T",
+      "titre": "Asahi Intecc : rendement implicite passé sous le rendement exigé",
+      "etape_blocage": "Rendement",
+      "texte": "Dossier suivant de la file (Gem 17,5/20, rendement exigé de 9 %), en phase A. Le cours ayant progressé de 24 % depuis le calcul initial, le reverse DCF a été refait à la clôture du 11 décembre (4 072 JPY) : le rendement implicite ressort à 8,0 %, sous les 9 % exigés. Le dossier sort de la file d'attente et passe en liste de suivi. Il pourra y revenir sous 3 476 JPY, cours auquel le rendement implicite retrouve 9 %."
+    },
+    {
+      "date": "2026-12-15",
+      "type": "Écarté",
+      "ticker": "ULTA",
+      "titre": "Ulta Beauty : rendement implicite passé sous le rendement exigé",
+      "etape_blocage": "Rendement",
+      "texte": "Dernier dossier de la file (Gem 16/20, rendement exigé de 9 %). Le cours ayant progressé de 17 % depuis le calcul initial, le reverse DCF a été refait à la clôture du 11 décembre (637,04 $) : le rendement implicite ressort à 8,5 %, sous les 9 % exigés. Le dossier sort de la file d'attente et passe en liste de suivi. Il pourra y revenir sous 579,82 $."
+    },
+    {
+      "date": "2026-12-15",
+      "type": "Note",
+      "titre": "Aucune nouvelle position cette semaine : file d'attente épuisée",
+      "texte": "Au relevé du 11 décembre, aucun dossier de la file ne réunit les conditions d'achat. Booking reste en phase B, et les deux derniers dossiers (Asahi Intecc, Ulta Beauty) sortent de la file après recalcul du reverse DCF, leur cours ayant monté de 17 à 24 % depuis le calcul initial. Comme le prévoit la charte, la trésorerie attend en fonds monétaire : le fonds n'est jamais investi pour être investi. La file sera reconstituée à partir d'un nouveau passage du screener."
     }
   ]
 }
