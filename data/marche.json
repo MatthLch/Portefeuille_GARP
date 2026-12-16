@@ -3,13 +3,13 @@
  "maj": "2026-12-16",
  "devise": "EUR",
  "synthese": {
-  "valeur": 99889.47,
-  "perf_pct": -0.11,
+  "valeur": 99976.18,
+  "perf_pct": -0.02,
   "perf_benchmark_pct": -4.54,
-  "volatilite_pct": 2.42,
+  "volatilite_pct": 2.36,
   "drawdown_max_pct": -0.91,
-  "cash_pct": 73.16,
-  "taux_deploiement_pct": 26.84,
+  "cash_pct": 73.1,
+  "taux_deploiement_pct": 26.9,
   "monetaire_actif": true,
   "revenus_monetaire": 59.66,
   "dividendes_encaisses": 20.83,
@@ -44,7 +44,7 @@
    "investi_pct": 4.5,
    "valeur": 4613.15,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.62
+   "poids_actuel_pct": 4.61
   },
   "EVO.ST": {
    "jour_execution": "2026-10-26",
@@ -123,15 +123,15 @@
      "poids_pct": 3.0
     }
    ],
-   "cours_actuel": 57.89,
-   "date_cours": "2026-12-15",
-   "perf_locale_pct": -9.1,
-   "perf_base_pct": -6.26,
-   "contribution_pct": -0.28,
+   "cours_actuel": 59.08,
+   "date_cours": "2026-12-16",
+   "perf_locale_pct": -7.24,
+   "perf_base_pct": -4.33,
+   "contribution_pct": -0.19,
    "investi_pct": 4.5,
-   "valeur": 4218.41,
+   "valeur": 4305.12,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.22
+   "poids_actuel_pct": 4.31
   },
   "RMV.L": {
    "jour_execution": "2026-11-16",
@@ -160,7 +160,7 @@
    "investi_pct": 4.5,
    "valeur": 4321.24,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.33
+   "poids_actuel_pct": 4.32
   },
   "3092.T": {
    "jour_execution": "2026-11-24",
@@ -206,7 +206,7 @@
    "investi_pct": 1.5,
    "valeur": 1354.42,
    "dividendes": 20.83,
-   "poids_actuel_pct": 1.36
+   "poids_actuel_pct": 1.35
   },
   "4732.T": {
    "jour_execution": "2026-12-08",
@@ -229,7 +229,7 @@
    "investi_pct": 1.5,
    "valeur": 1504.28,
    "dividendes": 0.0,
-   "poids_actuel_pct": 1.51
+   "poids_actuel_pct": 1.5
   }
  },
  "courbe": {
@@ -315,7 +315,7 @@
    100.484,
    100.281,
    100.188,
-   99.889
+   99.976
   ],
   "benchmark": [
    100.0,
@@ -441,7 +441,7 @@
    0.27293,
    0.27142,
    0.27059,
-   0.26839
+   0.26902
   ],
   "rendement_liquidites": [
    0.0,
