@@ -679,7 +679,7 @@ button[aria-expanded="true"] .chev { transform: translateY(1px) rotate(-135deg);
 /* ------------------------------------------------------------------ */
 /* Données                                                             */
 /* ------------------------------------------------------------------ */
-const FICHIERS = ["site", "gamme", "portfolio", "journal", "marche", "backtest", "performance"];
+const FICHIERS = ["site", "gamme", "portfolio", "journal", "marche", "backtest", "performance", "fiches"];
 const FONDS = "garp-monde";   // seul fonds en gestion : ses données sont dans data/*.json
 const D = {};
 
@@ -1086,6 +1086,14 @@ function gemMini(p) {
 // Calendrier mensuel : à l'ouverture, on fait défiler jusqu'aux mois les plus récents (utile sur mobile).
 document.addEventListener("toggle", e => { if (e.target.classList && e.target.classList.contains("perf-fonds") && e.target.open)
   e.target.querySelectorAll("table.calendar").forEach(t => { t.parentElement.scrollLeft = t.parentElement.scrollWidth; }); }, true);
+/* Fiches de reporting mensuel (data/fiches.json et rapport/fiches/, publiés par le back office) */
+function ficheLien() {
+  const F = (D.fiches && D.fiches.fiches) || [];
+  if (!F.length) return "";
+  const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+  const der = F.map(f => f.mois).sort().pop(), [a, m] = der.split("-");
+  return `<p class="rule-note"><a href="rapport/fiches/" target="_blank" rel="noopener">Reporting mensuel</a> : ${F.length} fiche${F.length > 1 ? "s" : ""}, la dernière pour ${MOIS[+m - 1]} ${a}.</p>`;
+}
 function blocPerformance() {
   const P = D.performance;
   if (!P || !(P.indicateurs || []).length) return "";
@@ -1139,6 +1147,7 @@ function blocPerformance() {
         <tbody>${cal}</tbody>
       </table></div>
       <p class="rule-note">* Mois incomplet. Survolez une case pour voir l'indice ajusté et l'indice.${P.rapport ? ` <a href="${esc(P.rapport)}" target="_blank" rel="noopener">Rapport de performance détaillé</a> (quantstats).` : ""}</p>` : ""}
+      ${ficheLien()}
       </div>
     </details>`;
 }
@@ -1840,7 +1849,7 @@ function audience(code) {
 /* Démarrage                                                           */
 /* ------------------------------------------------------------------ */
 Promise.all(FICHIERS.map(f => fetch(`data/${f}.json`, { cache: "no-cache" })
-  .then(r => r.ok ? r.json() : (["backtest", "marche", "performance", "gamme"].includes(f) ? {} : Promise.reject(new Error(f))))))
+  .then(r => r.ok ? r.json() : (["backtest", "marche", "performance", "gamme", "fiches"].includes(f) ? {} : Promise.reject(new Error(f))))))
   .then(res => {
     FICHIERS.forEach((f, i) => D[f] = res[i] || {});
     D.marche.positions = D.marche.positions || {};
