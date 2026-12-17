@@ -44,32 +44,20 @@
   ],
   "file_attente": [
     {
-      "ticker": "EVO.ST",
-      "nom": "Evolution"
-    },
-    {
-      "ticker": "AUTO.L",
-      "nom": "Autotrader"
-    },
-    {
-      "ticker": "FHI",
-      "nom": "Federated Hermes"
+      "ticker": "LULU",
+      "nom": "lululemon athletica inc."
     },
     {
       "ticker": "BKNG",
-      "nom": "Booking Holdings"
+      "nom": "Booking Holdings Inc."
     },
     {
-      "ticker": "RMV.L",
-      "nom": "Rightmove"
+      "ticker": "ASML.AS",
+      "nom": "ASML Holding N.V."
     },
     {
-      "ticker": "3092.T",
-      "nom": "ZOZO"
-    },
-    {
-      "ticker": "MC.PA",
-      "nom": "LVMH"
+      "ticker": "4021.T",
+      "nom": "Nissan Chemical Corporation"
     }
   ]
 }
