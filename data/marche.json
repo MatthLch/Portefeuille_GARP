@@ -1,5 +1,198 @@
 {
  "exemple": false,
+ "mensuel": {
+  "2026-10": {
+   "debut": "2026-10-22",
+   "fin": "2026-10-30",
+   "complet": true,
+   "valeur_debut": 100000.0,
+   "valeur_fin": 99950.44,
+   "vl_base100": 99.95,
+   "perf_pct": -0.05,
+   "perf_annee_pct": -0.05,
+   "perf_lancement_pct": -0.05,
+   "perf_benchmark_pct": -0.185,
+   "contributions_pct": {
+    "2124.T": -0.042,
+    "EVO.ST": -0.008
+   },
+   "poids_fin_pct": {
+    "2124.T": 2.21,
+    "EVO.ST": 1.49
+   },
+   "exposition_fin_pct": 3.7,
+   "monetaire_pct": 0.0,
+   "mouvements": [
+    {
+     "ticker": "2124.T",
+     "date": "2026-10-22",
+     "type": "Entrée",
+     "cours": 1123.0,
+     "poids_pct": 2.25
+    },
+    {
+     "ticker": "EVO.ST",
+     "date": "2026-10-26",
+     "type": "Entrée",
+     "cours": 837.0,
+     "poids_pct": 1.5
+    }
+   ],
+   "perf_benchmark_lancement_pct": -0.185,
+   "perf_benchmark_annee_pct": -0.185
+  },
+  "2026-11": {
+   "debut": "2026-11-02",
+   "fin": "2026-11-30",
+   "complet": true,
+   "valeur_debut": 99950.44,
+   "valeur_fin": 99914.57,
+   "vl_base100": 99.915,
+   "perf_pct": -0.036,
+   "perf_annee_pct": -0.085,
+   "perf_lancement_pct": -0.085,
+   "perf_benchmark_pct": -0.81,
+   "contributions_pct": {
+    "2124.T": 0.173,
+    "3092.T": 0.03,
+    "AUTO.L": -0.051,
+    "EVO.ST": 0.157,
+    "FHI": -0.144,
+    "MC.PA": -0.002,
+    "RMV.L": -0.2
+   },
+   "poids_fin_pct": {
+    "2124.T": 4.64,
+    "EVO.ST": 4.65,
+    "AUTO.L": 4.45,
+    "FHI": 4.36,
+    "RMV.L": 2.05,
+    "3092.T": 1.53,
+    "MC.PA": 1.5
+   },
+   "exposition_fin_pct": 23.18,
+   "monetaire_pct": 0.0,
+   "mouvements": [
+    {
+     "ticker": "AUTO.L",
+     "date": "2026-11-02",
+     "type": "Entrée",
+     "cours": 546.4,
+     "poids_pct": 1.5
+    },
+    {
+     "ticker": "FHI",
+     "date": "2026-11-10",
+     "type": "Entrée",
+     "cours": 65.53,
+     "poids_pct": 1.5
+    },
+    {
+     "ticker": "2124.T",
+     "date": "2026-11-16",
+     "type": "Renforcement",
+     "cours": 1133.0,
+     "poids_pct": 2.25
+    },
+    {
+     "ticker": "EVO.ST",
+     "date": "2026-11-16",
+     "type": "Renforcement",
+     "cours": 873.0,
+     "poids_pct": 3.0
+    },
+    {
+     "ticker": "FHI",
+     "date": "2026-11-16",
+     "type": "Renforcement",
+     "cours": 62.79,
+     "poids_pct": 3.0
+    },
+    {
+     "ticker": "RMV.L",
+     "date": "2026-11-16",
+     "type": "Entrée",
+     "cours": 579.6,
+     "poids_pct": 2.25
+    },
+    {
+     "ticker": "3092.T",
+     "date": "2026-11-24",
+     "type": "Entrée",
+     "cours": 1178.0,
+     "poids_pct": 1.5
+    },
+    {
+     "ticker": "AUTO.L",
+     "date": "2026-11-30",
+     "type": "Renforcement",
+     "cours": 530.4,
+     "poids_pct": 3.0
+    },
+    {
+     "ticker": "MC.PA",
+     "date": "2026-11-30",
+     "type": "Entrée",
+     "cours": 395.75,
+     "poids_pct": 1.5
+    }
+   ],
+   "perf_benchmark_lancement_pct": -0.993,
+   "perf_benchmark_annee_pct": -0.993
+  },
+  "2026-12": {
+   "debut": "2026-12-01",
+   "fin": "2026-12-17",
+   "complet": false,
+   "valeur_debut": 99914.57,
+   "valeur_fin": 99944.23,
+   "vl_base100": 99.944,
+   "perf_pct": 0.03,
+   "perf_annee_pct": -0.056,
+   "perf_lancement_pct": -0.056,
+   "perf_benchmark_pct": -0.723,
+   "contributions_pct": {
+    "2124.T": -0.051,
+    "3092.T": -0.041,
+    "4732.T": 0.011,
+    "AUTO.L": 0.293,
+    "EVO.ST": -0.06,
+    "FHI": -0.046,
+    "MC.PA": -0.103,
+    "RMV.L": -0.043
+   },
+   "poids_fin_pct": {
+    "2124.T": 4.58,
+    "EVO.ST": 4.59,
+    "AUTO.L": 4.74,
+    "FHI": 4.31,
+    "RMV.L": 4.26,
+    "3092.T": 1.49,
+    "MC.PA": 1.38,
+    "4732.T": 1.51
+   },
+   "exposition_fin_pct": 26.87,
+   "monetaire_pct": 0.07,
+   "mouvements": [
+    {
+     "ticker": "RMV.L",
+     "date": "2026-12-07",
+     "type": "Renforcement",
+     "cours": 558.6,
+     "poids_pct": 2.25
+    },
+    {
+     "ticker": "4732.T",
+     "date": "2026-12-08",
+     "type": "Entrée",
+     "cours": 1771.5,
+     "poids_pct": 1.5
+    }
+   ],
+   "perf_benchmark_lancement_pct": -1.708,
+   "perf_benchmark_annee_pct": -1.708
+  }
+ },
  "maj": "2026-12-17",
  "devise": "EUR",
  "synthese": {
