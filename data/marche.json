@@ -145,33 +145,33 @@
    "fin": "2026-12-18",
    "complet": false,
    "valeur_debut": 99914.57,
-   "valeur_fin": 100164.52,
-   "vl_base100": 100.165,
-   "perf_pct": 0.25,
-   "perf_annee_pct": 0.165,
-   "perf_lancement_pct": 0.165,
+   "valeur_fin": 100116.76,
+   "vl_base100": 100.117,
+   "perf_pct": 0.202,
+   "perf_annee_pct": 0.117,
+   "perf_lancement_pct": 0.117,
    "perf_benchmark_pct": 1.166,
    "contributions_pct": {
-    "2124.T": 0.01,
-    "3092.T": -0.036,
-    "4732.T": 0.034,
-    "AUTO.L": 0.316,
-    "EVO.ST": -0.031,
-    "FHI": -0.011,
+    "2124.T": 0.003,
+    "3092.T": -0.038,
+    "4732.T": 0.032,
+    "AUTO.L": 0.301,
+    "EVO.ST": -0.01,
+    "FHI": -0.041,
     "MC.PA": -0.084,
-    "RMV.L": -0.032
+    "RMV.L": -0.045
    },
    "poids_fin_pct": {
     "2124.T": 4.63,
-    "EVO.ST": 4.61,
-    "AUTO.L": 4.76,
-    "FHI": 4.34,
-    "RMV.L": 4.26,
+    "EVO.ST": 4.63,
+    "AUTO.L": 4.74,
+    "FHI": 4.31,
+    "RMV.L": 4.25,
     "3092.T": 1.49,
     "MC.PA": 1.39,
     "4732.T": 1.53
    },
-   "exposition_fin_pct": 27.01,
+   "exposition_fin_pct": 26.98,
    "monetaire_pct": 0.085,
    "mouvements": [
     {
@@ -196,15 +196,15 @@
  "maj": "2026-12-18",
  "devise": "EUR",
  "synthese": {
-  "valeur": 100164.52,
-  "perf_pct": 0.16,
+  "valeur": 100116.76,
+  "perf_pct": 0.12,
   "perf_benchmark_pct": 0.16,
-  "volatilite_pct": 2.37,
+  "volatilite_pct": 2.36,
   "drawdown_max_pct": -0.91,
-  "cash_pct": 72.99,
-  "taux_deploiement_pct": 27.01,
+  "cash_pct": 73.02,
+  "taux_deploiement_pct": 26.98,
   "monetaire_actif": true,
-  "revenus_monetaire": 84.79,
+  "revenus_monetaire": 84.78,
   "dividendes_encaisses": 20.83,
   "nb_lignes": 8,
   "jours": 57
@@ -232,10 +232,10 @@
    "cours_actuel": 1139.0,
    "date_cours": "2026-12-18",
    "perf_locale_pct": 0.98,
-   "perf_base_pct": 3.14,
-   "contribution_pct": 0.14,
+   "perf_base_pct": 2.99,
+   "contribution_pct": 0.13,
    "investi_pct": 4.5,
-   "valeur": 4641.21,
+   "valeur": 4634.38,
    "dividendes": 0.0,
    "poids_actuel_pct": 4.63
   },
@@ -261,12 +261,12 @@
    "cours_actuel": 904.2,
    "date_cours": "2026-12-18",
    "perf_locale_pct": 5.06,
-   "perf_base_pct": 2.62,
-   "contribution_pct": 0.12,
+   "perf_base_pct": 3.1,
+   "contribution_pct": 0.14,
    "investi_pct": 4.5,
-   "valeur": 4618.0,
+   "valeur": 4639.43,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.61
+   "poids_actuel_pct": 4.63
   },
   "AUTO.L": {
    "jour_execution": "2026-11-02",
@@ -290,12 +290,12 @@
    "cours_actuel": 569.0,
    "date_cours": "2026-12-18",
    "perf_locale_pct": 6.23,
-   "perf_base_pct": 5.88,
-   "contribution_pct": 0.26,
+   "perf_base_pct": 5.56,
+   "contribution_pct": 0.25,
    "investi_pct": 4.5,
-   "valeur": 4764.62,
+   "valeur": 4750.13,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.76
+   "poids_actuel_pct": 4.74
   },
   "FHI": {
    "jour_execution": "2026-11-10",
@@ -316,15 +316,15 @@
      "poids_pct": 3.0
     }
    ],
-   "cours_actuel": 59.23,
-   "date_cours": "2026-12-17",
-   "perf_locale_pct": -7.0,
-   "perf_base_pct": -3.44,
-   "contribution_pct": -0.16,
+   "cours_actuel": 59.14,
+   "date_cours": "2026-12-18",
+   "perf_locale_pct": -7.14,
+   "perf_base_pct": -4.12,
+   "contribution_pct": -0.19,
    "investi_pct": 4.5,
-   "valeur": 4344.99,
+   "valeur": 4314.54,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.34
+   "poids_actuel_pct": 4.31
   },
   "RMV.L": {
    "jour_execution": "2026-11-16",
@@ -348,12 +348,12 @@
    "cours_actuel": 541.8,
    "date_cours": "2026-12-18",
    "perf_locale_pct": -4.77,
-   "perf_base_pct": -5.15,
-   "contribution_pct": -0.23,
+   "perf_base_pct": -5.44,
+   "contribution_pct": -0.24,
    "investi_pct": 4.5,
-   "valeur": 4268.27,
+   "valeur": 4255.29,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.26
+   "poids_actuel_pct": 4.25
   },
   "3092.T": {
    "jour_execution": "2026-11-24",
@@ -371,10 +371,10 @@
    "cours_actuel": 1172.0,
    "date_cours": "2026-12-18",
    "perf_locale_pct": -0.51,
-   "perf_base_pct": -0.37,
+   "perf_base_pct": -0.52,
    "contribution_pct": -0.01,
    "investi_pct": 1.5,
-   "valeur": 1494.43,
+   "valeur": 1492.23,
    "dividendes": 0.0,
    "poids_actuel_pct": 1.49
   },
@@ -417,10 +417,10 @@
    "cours_actuel": 1800.0,
    "date_cours": "2026-12-18",
    "perf_locale_pct": 1.61,
-   "perf_base_pct": 2.25,
+   "perf_base_pct": 2.1,
    "contribution_pct": 0.03,
    "investi_pct": 1.5,
-   "valeur": 1533.78,
+   "valeur": 1531.53,
    "dividendes": 0.0,
    "poids_actuel_pct": 1.53
   }
@@ -512,7 +512,7 @@
    100.188,
    99.929,
    100.032,
-   100.165
+   100.117
   ],
   "benchmark": [
    100.0,
@@ -644,7 +644,7 @@
    0.27059,
    0.26868,
    0.26932,
-   0.27014
+   0.2698
   ],
   "rendement_liquidites": [
    0.0,
