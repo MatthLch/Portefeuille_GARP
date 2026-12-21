@@ -218,6 +218,12 @@
       "type": "Note",
       "titre": "Aucune nouvelle position cette semaine : file d'attente épuisée",
       "texte": "Au relevé du 11 décembre, aucun dossier de la file ne réunit les conditions d'achat. Booking reste en phase B, et les deux derniers dossiers (Asahi Intecc, Ulta Beauty) sortent de la file après recalcul du reverse DCF, leur cours ayant monté de 17 à 24 % depuis le calcul initial. Comme le prévoit la charte, la trésorerie attend en fonds monétaire : le fonds n'est jamais investi pour être investi. La file sera reconstituée à partir d'un nouveau passage du screener."
+    },
+    {
+      "date": "2026-12-21",
+      "type": "Note",
+      "titre": "Pas d'entrée cette semaine",
+      "texte": "Au relevé du 18/12, Lululemon et Booking, premiers de la file d'attente, sont en phase B : l'achat est bloqué. ASML et Nissan Chemical figuraient dans la file publiée le 17/12 sur la base d'un FCF non audité, ce qui était une erreur. J'ai audité les deux FCF sur les trois derniers exercices publiés. ASML ressort à un rendement implicite de 5,48% pour 9% exigés, Nissan Chemical à 7,15% pour 9% exigés : aucun des deux ne remplit plus la condition de prix et les deux sortent de la file. Aucune nouvelle position cette semaine."
     }
   ]
 }
