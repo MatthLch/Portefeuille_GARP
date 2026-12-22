@@ -45,19 +45,15 @@
   "file_attente": [
     {
       "ticker": "LULU",
-      "nom": "lululemon athletica inc."
+      "nom": "Lululemon Athletica"
     },
     {
       "ticker": "BKNG",
-      "nom": "Booking Holdings Inc."
+      "nom": "Booking Holdings"
     },
     {
-      "ticker": "ASML.AS",
-      "nom": "ASML Holding N.V."
-    },
-    {
-      "ticker": "4021.T",
-      "nom": "Nissan Chemical Corporation"
+      "ticker": "4527.T",
+      "nom": "Rohto Pharmaceutical"
     }
   ]
 }
