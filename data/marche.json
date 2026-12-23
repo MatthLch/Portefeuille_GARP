@@ -142,19 +142,19 @@
   },
   "2026-12": {
    "debut": "2026-12-01",
-   "fin": "2026-12-22",
+   "fin": "2026-12-23",
    "complet": false,
    "valeur_debut": 99914.57,
-   "valeur_fin": 100280.3,
-   "vl_base100": 100.28,
-   "perf_pct": 0.366,
-   "perf_annee_pct": 0.28,
-   "perf_lancement_pct": 0.28,
+   "valeur_fin": 100248.25,
+   "vl_base100": 100.248,
+   "perf_pct": 0.334,
+   "perf_annee_pct": 0.248,
+   "perf_lancement_pct": 0.248,
    "perf_benchmark_pct": 1.259,
    "contributions_pct": {
-    "2124.T": -0.028,
-    "3092.T": -0.085,
-    "4732.T": 0.053,
+    "2124.T": -0.045,
+    "3092.T": -0.09,
+    "4732.T": 0.042,
     "AUTO.L": 0.421,
     "EVO.ST": 0.016,
     "FHI": -0.081,
@@ -162,16 +162,16 @@
     "RMV.L": 0.06
    },
    "poids_fin_pct": {
-    "2124.T": 4.59,
+    "2124.T": 4.58,
     "EVO.ST": 4.65,
     "AUTO.L": 4.86,
     "FHI": 4.26,
     "RMV.L": 4.35,
     "3092.T": 1.44,
     "MC.PA": 1.39,
-    "4732.T": 1.55
+    "4732.T": 1.54
    },
-   "exposition_fin_pct": 27.09,
+   "exposition_fin_pct": 27.06,
    "monetaire_pct": 0.096,
    "mouvements": [
     {
@@ -193,21 +193,21 @@
    "perf_benchmark_annee_pct": 0.254
   }
  },
- "maj": "2026-12-22",
+ "maj": "2026-12-23",
  "devise": "EUR",
  "synthese": {
-  "valeur": 100280.3,
-  "perf_pct": 0.28,
+  "valeur": 100248.25,
+  "perf_pct": 0.25,
   "perf_benchmark_pct": 0.25,
-  "volatilite_pct": 2.32,
+  "volatilite_pct": 2.3,
   "drawdown_max_pct": -0.91,
-  "cash_pct": 72.91,
-  "taux_deploiement_pct": 27.09,
+  "cash_pct": 72.94,
+  "taux_deploiement_pct": 27.06,
   "monetaire_actif": true,
   "revenus_monetaire": 95.95,
   "dividendes_encaisses": 20.83,
   "nb_lignes": 8,
-  "jours": 61
+  "jours": 62
  },
  "positions": {
   "2124.T": {
@@ -229,15 +229,15 @@
      "poids_pct": 2.25
     }
    ],
-   "cours_actuel": 1130.0,
-   "date_cours": "2026-12-22",
-   "perf_locale_pct": 0.18,
-   "perf_base_pct": 2.3,
-   "contribution_pct": 0.1,
+   "cours_actuel": 1126.0,
+   "date_cours": "2026-12-23",
+   "perf_locale_pct": -0.17,
+   "perf_base_pct": 1.93,
+   "contribution_pct": 0.09,
    "investi_pct": 4.5,
-   "valeur": 4603.32,
+   "valeur": 4587.02,
    "dividendes": 0.0,
-   "poids_actuel_pct": 4.59
+   "poids_actuel_pct": 4.58
   },
   "EVO.ST": {
    "jour_execution": "2026-10-26",
@@ -368,13 +368,13 @@
      "poids_pct": 1.5
     }
    ],
-   "cours_actuel": 1134.0,
-   "date_cours": "2026-12-22",
-   "perf_locale_pct": -3.74,
-   "perf_base_pct": -3.63,
-   "contribution_pct": -0.05,
+   "cours_actuel": 1130.0,
+   "date_cours": "2026-12-23",
+   "perf_locale_pct": -4.07,
+   "perf_base_pct": -3.97,
+   "contribution_pct": -0.06,
    "investi_pct": 1.5,
-   "valeur": 1445.59,
+   "valeur": 1440.49,
    "dividendes": 0.0,
    "poids_actuel_pct": 1.44
   },
@@ -414,15 +414,15 @@
      "poids_pct": 1.5
     }
    ],
-   "cours_actuel": 1822.5,
-   "date_cours": "2026-12-22",
-   "perf_locale_pct": 2.88,
-   "perf_base_pct": 3.5,
-   "contribution_pct": 0.05,
+   "cours_actuel": 1810.0,
+   "date_cours": "2026-12-23",
+   "perf_locale_pct": 2.17,
+   "perf_base_pct": 2.79,
+   "contribution_pct": 0.04,
    "investi_pct": 1.5,
-   "valeur": 1552.54,
+   "valeur": 1541.89,
    "dividendes": 0.0,
-   "poids_actuel_pct": 1.55
+   "poids_actuel_pct": 1.54
   }
  },
  "courbe": {
@@ -470,7 +470,8 @@
    "2026-12-17",
    "2026-12-18",
    "2026-12-21",
-   "2026-12-22"
+   "2026-12-22",
+   "2026-12-23"
   ],
   "portefeuille": [
    99.998,
@@ -516,7 +517,8 @@
    100.032,
    100.102,
    100.252,
-   100.28
+   100.28,
+   100.248
   ],
   "benchmark": [
    100.0,
@@ -562,6 +564,7 @@
    98.292,
    98.292,
    98.292,
+   100.254,
    100.254
   ],
   "monetaire": [
@@ -608,6 +611,7 @@
    100.4006,
    100.4006,
    100.4006,
+   100.4358,
    100.4358
   ],
   "exposition": [
@@ -654,7 +658,8 @@
    0.26932,
    0.26984,
    0.27093,
-   0.27088
+   0.27088,
+   0.27064
   ],
   "rendement_liquidites": [
    0.0,
@@ -700,7 +705,8 @@
    0.0001464,
    0.0,
    0.0,
-   0.00035
+   0.00035,
+   0.0
   ]
  },
  "avertissements": []
