@@ -1198,8 +1198,8 @@ function renderPortefeuille() {
       <div class="sec-head"><h2>Composition du portefeuille</h2><p>Cliquez sur une ligne pour lire la thèse</p></div>
       ${ouvertes.length ? `<div class="table-scroll"><table class="positions">${head(false)}<tbody>${ouvertes.map(row).join("")}</tbody></table></div>` : `<div class="empty">Aucune position ouverte pour le moment.</div>`}
       <div class="rule-note">
-        <span>Chaque ligne est vérifiée automatiquement contre les trois conditions d'achat :</span>
-        <span>① dossier retenu au Gem</span><span>② rendement implicite au moins égal au rendement exigé pour ce score</span><span>③ phase de momentum autre que B</span>
+        <span>Chaque ligne est vérifiée automatiquement contre les quatre conditions d'achat :</span>
+        <span>① dossier retenu au Gem</span><span>② rendement implicite au moins égal au rendement exigé pour ce score</span><span>③ phase de momentum autre que B</span><span>④ plafonds de concentration respectés, tranches programmées comprises</span>
       </div>
       <p class="rule-note">Le cours d'exécution est la clôture réelle du jour d'exécution, relevée automatiquement, et non un cours saisi à la main.</p>
     </div>
