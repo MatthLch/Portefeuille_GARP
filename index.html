@@ -1481,13 +1481,15 @@ function renderMethode() {
     <div class="steps">
       ${step(1, "Univers et filtres de base", `
         <p>Quinze pays : États-Unis, Canada, France, Allemagne, Pays-Bas, Royaume-Uni, Irlande, Suisse, Suède, Danemark, Norvège, Finlande, Italie, Espagne et Japon. Capitalisation d'au moins 1 milliard d'euros, volume quotidien moyen supérieur à 3 millions d'euros, au moins huit ans d'historique.</p>
-        <p style="margin-top:8px">Les exclusions sectorielles ont été abandonnées : elles écartaient Visa, Mastercard, Moody's ou MSCI, rangés dans la finance alors que ce sont des franchises de données très rentables, et laissaient passer des cycliques déguisées en industrielles. Quatre règles fondées sur le modèle économique les remplacent.</p>
+        <p style="margin-top:8px">Les exclusions sectorielles ont été abandonnées : elles écartaient Visa, Mastercard, Moody's ou MSCI, rangés dans la finance alors que ce sont des franchises de données très rentables, et laissaient passer des cycliques déguisées en industrielles. Quatre règles calculées et une liste fermée d'industries les remplacent, toutes fondées sur le modèle économique.</p>
         ${t(["Règle", "Seuil", "Ce qu'elle écarte"], [
           ["R1 · Rotation du capital tangible", "≥ 0,40", "Modèles à spread de bilan : banques, assurance, foncières"],
           ["R2 · Volatilité de marge (dérive 3 ans contre 10 ans)", "≤ 0,35", "Preneurs de prix : mines, pétrole, chimie de base"],
           ["R3 · Intensité capitalistique (capex / CA)", "≤ 25 %", "Infrastructures régulées, utilities"],
           ["R4 · Profitabilité établie", "EBIT positif 4 ans sur 5", "Sociétés sans revenus, biotechs en développement"],
+          ["R5 · Industries exclues", "liste fermée", "Matières premières et énergie, transport maritime, services collectifs, foncières hypothécaires"],
         ], ["", "num", ""])}
+        <p class="rule-note">La règle R5 complète les quatre autres : quand le cycle est porteur, la marge d'un producteur de matières premières paraît stable et passe la règle R2. La liste vise des modèles économiques, pas des secteurs entiers, et ne change qu'à la révision annuelle de la charte.</p>
         ${sub("Filtres du screener")}
         <p>Ce qui est éliminé au screener est irrécupérable : les seuils y sont donc volontairement plus larges que les gates. Aucun filtre de valorisation à ce stade, sous peine d'éliminer mécaniquement les meilleures franchises.</p>
         ${t(["Critère", "Seuil"], [
@@ -1631,7 +1633,7 @@ const LECONS = [
   { t: "Les exclusions sectorielles écartaient de vrais compounders",
     ex: "Visa · Mastercard · Moody's · MSCI",
     p: "La première version excluait des secteurs entiers selon la classification GICS. Elle éliminait des franchises de données très rentables, rangées dans la finance, et laissait passer des cycliques déguisées en industrielles.",
-    f: "Quatre règles fondées sur le modèle économique remplacent la liste de secteurs : rotation du capital, volatilité des marges, intensité capitalistique, absence de revenus." },
+    f: "Quatre règles calculées remplacent la liste de secteurs : rotation du capital, volatilité des marges, intensité capitalistique, profitabilité établie. Une liste fermée d'industries écarte en plus les preneurs de prix que ces calculs laissent passer quand le cycle est porteur." },
   { t: "Des seuils uniformes pénalisaient certains modèles",
     ex: "Distributeurs · acquéreurs en série",
     p: "Un distributeur ne peut pas afficher la marge brute d'un éditeur de logiciels, et un acquéreur en série ne peut pas afficher le ROIC d'une société à croissance organique. Un seuil unique crée un biais systématique contre des archétypes entiers.",
