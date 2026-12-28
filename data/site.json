@@ -54,6 +54,10 @@
     {
       "ticker": "4527.T",
       "nom": "Rohto Pharmaceutical"
+    },
+    {
+      "ticker": "TEL",
+      "nom": "TE Connectivity"
     }
   ]
 }
