@@ -331,6 +331,42 @@
       "groupe_gics": "Distribution et commerce de détail discrétionnaires",
       "exposition_geographique": "Domestique",
       "ratio_croissance_implicite": 1.04
+    },
+    {
+      "ticker": "4527.T",
+      "nom": "Rohto Pharmaceutical",
+      "pays": "JP",
+      "secteur": "Personal Care Products",
+      "devise": "JPY",
+      "date_entree": "2026-12-29",
+      "cours_entree": null,
+      "poids_cible": 1.5,
+      "cours_dcf": 2520.0,
+      "rendement_implicite_pct": 9.5,
+      "prix_entree_max": 2703.7,
+      "valeur_intrinseque": 2911.53,
+      "methode_valo": "Reverse DCF : rendement implicite de 9,5 % au cours de 2 520,00, contre 9 % exigés pour un Gem de 17,1/20.",
+      "gem_moat": 3.03,
+      "gem_management": 4.43,
+      "gem_reinvestissement": 4.6,
+      "gem_transparence": 5.0,
+      "vetos_ok": true,
+      "phase": "P",
+      "mouvements": [],
+      "these": "Groupe japonais de santé et de beauté grand public : collyres Rohto, soins de la peau Hada Labo et Melano CC, médicaments sans ordonnance. Le Japon apporte la moitié des ventes et l'Asie, en forte croissance, plus du tiers. La marge opérationnelle est de 12 % et la trésorerie nette positive. Au cours du calcul, le marché n'attend que 5,5 % de croissance par an, contre 8,3 % réalisés sur dix ans.",
+      "catalyseurs": [
+        "Croissance en Asie du Sud-Est",
+        "Intégration d'Eu Yan Sang et remontée de la rentabilité du capital",
+        "Pression des actionnaires pour une allocation du capital plus stricte"
+      ],
+      "invalidation": [
+        "La marge opérationnelle passe sous 10 % pendant deux exercices consécutifs",
+        "La rentabilité du capital recule encore pendant deux exercices, malgré l'intégration d'Eu Yan Sang",
+        "Une nouvelle acquisition importante hors du cœur de métier, ou une forte dépréciation d'Eu Yan Sang"
+      ],
+      "statut": "ouverte",
+      "groupe_gics": "Produits domestiques et de soins personnels",
+      "exposition_geographique": "Japon 49 %, Asie 36 %, Europe 7 %, Amériques 6 %"
     }
   ]
 }

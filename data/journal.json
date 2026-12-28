@@ -224,6 +224,13 @@
       "type": "Note",
       "titre": "Pas d'entrée cette semaine",
       "texte": "Au relevé du 18/12, Lululemon et Booking, premiers de la file d'attente, sont en phase B : l'achat est bloqué. ASML et Nissan Chemical figuraient dans la file publiée le 17/12 sur la base d'un FCF non audité, ce qui était une erreur. J'ai audité les deux FCF sur les trois derniers exercices publiés. ASML ressort à un rendement implicite de 5,48% pour 9% exigés, Nissan Chemical à 7,15% pour 9% exigés : aucun des deux ne remplit plus la condition de prix et les deux sortent de la file. Aucune nouvelle position cette semaine."
+    },
+    {
+      "date": "2026-12-28",
+      "type": "Entrée",
+      "ticker": "4527.T",
+      "titre": "Entrée partielle sur Rohto Pharmaceutical",
+      "texte": "Pourquoi ce dossier : marques de santé et de beauté grand public, bilan sans dette nette et croissance portée par l'Asie, à un prix qui n'exige pas de prolonger le rythme passé.\nDécision : rang 3 de la file, Lululemon et Booking étant en phase B. Le cours du 25 décembre reste à moins de 10 % de celui du reverse DCF (2 520 JPY) : rendement implicite de 9,5 % pour 9 % exigés. Phase P : tranche réduite de 1,5 %, exécutée à la clôture de Tokyo du 29 décembre (marché déjà fermé à la passation de l'ordre). Le solde suivra au passage confirmé en phase A, au plus tard au relevé du 26 mars 2027.\nPoint de vigilance : l'écart avec le rendement exigé n'est que de 0,5 point. La rentabilité du capital a baissé depuis l'acquisition d'Eu Yan Sang, et la gouvernance est contestée par un actionnaire activiste."
     }
   ]
 }
