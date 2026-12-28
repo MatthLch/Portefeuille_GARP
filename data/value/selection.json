@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-28",
+  "reperes": [
+    {
+      "zone": "Amérique du Nord",
+      "voie": "Financière",
+      "univers": 363,
+      "qualite": 168,
+      "eligibles": 24,
+      "quarantaine": 3,
+      "q20": 1.2473,
+      "juste_valeur": 1.451,
+      "q80": 1.9
+    },
+    {
+      "zone": "Amérique du Nord",
+      "voie": "Générale",
+      "univers": 2281,
+      "qualite": 225,
+      "eligibles": 34,
+      "quarantaine": 9,
+      "q20": 8.0873,
+      "juste_valeur": 13.9553,
+      "q80": 22.5373
+    },
+    {
+      "zone": "Europe",
+      "voie": "Financière",
+      "univers": 95,
+      "qualite": 38,
+      "eligibles": 5,
+      "quarantaine": 0,
+      "q20": 1.3,
+      "juste_valeur": 1.7822,
+      "q80": 2.9781
+    },
+    {
+      "zone": "Europe",
+      "voie": "Générale",
+      "univers": 1746,
+      "qualite": 327,
+      "eligibles": 55,
+      "quarantaine": 10,
+      "q20": 7.902,
+      "juste_valeur": 13.3012,
+      "q80": 21.8445
+    }
+  ],
+  "file": []
+}

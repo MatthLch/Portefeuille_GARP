@@ -51,6 +51,7 @@
     --shadow: 0 18px 50px rgba(0, 0, 0, .5);
     color-scheme: dark;
   }
+  :root[data-fonds="value"]:not([data-theme="light"]) { --accent-soft: #33271a; }
 }
 :root[data-theme="dark"] {
   --bg: #12181c; --surface: #192126; --ink: #e4e8e6; --muted: #98a39e;
@@ -680,8 +681,10 @@ button[aria-expanded="true"] .chev { transform: translateY(1px) rotate(-135deg);
 /* Données                                                             */
 /* ------------------------------------------------------------------ */
 const FICHIERS = ["site", "gamme", "portfolio", "journal", "marche", "backtest", "performance", "fiches"];
-const FONDS = "garp-monde";   // seul fonds en gestion : ses données sont dans data/*.json
-const D = {};
+const FICHIERS_VALUE = ["fonds", "selection", "portfolio", "journal", "marche", "performance", "fiches"];   // data/value/
+const GARP = "garp-monde", QVA = "quality-value-atlantique";
+let FONDS = GARP;             // fonds affiché : ses données sont copiées dans D à chaque changement de fonds
+const D = {}, LIVRES = {};
 
 const nf = (d = 0) => new Intl.NumberFormat("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
 const fmt = (v, d = 0) => (v == null || isNaN(v)) ? "—" : nf(d).format(v);
@@ -828,7 +831,8 @@ function bento(sy, ouvertes, ecartMoy, gemMoy) {
   })() : "";
   // Répartition, liquidités comprises, selon trois axes au choix
   const cash = +(sy.cash_pct || 0);
-  const AXES = { expo: ["Exposition", p => expo(p)],
+  const V = FONDS === QVA;
+  const AXES = { expo: V ? ["Zone", p => p.zone] : ["Exposition", p => expo(p)],
     devise: ["Devise", p => { const d = (p.devise || "").toUpperCase(); return d === "GBX" ? "GBP" : d || "—"; }],
     gics: ["Industrie", p => p.groupe_gics || "Non renseigné"] };
   const groupes = cle => { const g = {}; ouvertes.forEach(p => { const w = +(mk(p).poids_actuel_pct || 0); if (w > 0) { const k = cle(p); g[k] = (g[k] || 0) + w; } });
@@ -841,12 +845,15 @@ function bento(sy, ouvertes, ecartMoy, gemMoy) {
   });
   window.__repartition = rendu;
   const prochain = (typeof prochainesExecutions === "function" ? prochainesExecutions() : [])[0];
-  const lignesCible = 15, nb = ouvertes.length;
+  const nb = ouvertes.length, [lignesCible, mini, maxi] = V ? [30, 25, 40] : [15, 12, 18];
+  const fin = V ? ouvertes.filter(p => p.voie === "Voie financière").reduce((t, p) => t + (+mk(p).poids_actuel_pct || 0), 0) : 0;
+  const dec = V ? ouvertes.map(p => p.valorisation_entree || {}).filter(e => e.multiple && e.juste_valeur_x).map(e => e.multiple / e.juste_valeur_x * 100) : [];
+  const decMoy = dec.length ? dec.reduce((a, b) => a + b, 0) / dec.length : null, prochaine = ((D.selection || {}).file || []).find(x => !ouvertes.some(p => p.ticker === x.ticker));
   return `<div class="bento">
     <div class="bt bt-hero">
       <span class="eyebrow">Encours du fonds</span>
       <span class="bt-big num">${fmt(sy.valeur, 0)} €</span>
-      <span class="bt-sub"><b class="num ${cls(sy.perf_pct)}">${pct(sy.perf_pct, 2)}</b> depuis le ${dfr(s.date_lancement)} · ${esc(s.benchmark_nom)} <b class="num">${pct(sy.perf_benchmark_pct, 2)}</b>${ecart == null ? "" : ` · écart <b class="num ${cls(ecart)}">${(ecart > 0 ? "+" : "") + fmt(ecart, 2)} pt</b>`}</span>
+      <span class="bt-sub"><b class="num ${cls(sy.perf_pct)}">${pct(sy.perf_pct, 2)}</b> depuis le ${dfr(s.date_lancement)} · ${esc(s.benchmark_court || s.benchmark_nom)} <b class="num">${pct(sy.perf_benchmark_pct, 2)}</b>${ecart == null ? "" : ` · écart <b class="num ${cls(ecart)}">${(ecart > 0 ? "+" : "") + fmt(ecart, 2)} pt</b>`}</span>
       ${spark}
       <span class="bt-foot">pour ${fmt(s.capital_initial, 0)} € de capital fictif, liquidités comprises · ${fmt(100 - cash, 0)} % investis · <span class="lg-pf"></span> fonds <span class="lg-bm"></span> indice</span>
     </div>
@@ -857,14 +864,16 @@ function bento(sy, ouvertes, ecartMoy, gemMoy) {
       <div class="bt-leg">${rendu.expo.leg}</div>
     </div>
     <div class="bt"><span class="eyebrow">Lignes</span><span class="bt-v num">${nb}<small>/ ${lignesCible}</small></span>
-      <span class="bt-dots">${Array.from({ length: 18 }, (_, i) => `<i class="${i < nb ? "on" : i < 12 ? "" : "opt"}"></i>`).join("")}</span><span class="bt-d">cible 12 à 18 lignes</span></div>
+      <span class="bt-dots"${V ? ' style="grid-template-columns:repeat(20,1fr)"' : ""}>${Array.from({ length: maxi }, (_, i) => `<i class="${i < nb ? "on" : i < mini ? "" : "opt"}"></i>`).join("")}</span><span class="bt-d">cible ${mini} à ${maxi} lignes</span></div>
     <div class="bt"><span class="eyebrow">Liquidités</span><span class="bt-v num">${fmt(cash, 1)} %</span>
       <span class="bt-bar"><i style="width:${Math.min(100, cash)}%"></i></span>${sy.monetaire_actif && s.monetaire ? `<span class="bt-d">placées en monétaire euro (${esc(s.monetaire.nom.replace(/ UCITS ETF.*$/, ""))})${sy.revenus_monetaire ? `, ${fmt(sy.revenus_monetaire, 0)} € d'intérêts` : ""}</span>` : ""}</div>
-    <div class="bt"><span class="eyebrow">Rendement implicite à l'entrée</span><span class="bt-v num">${ecartMoy == null ? "—" : "+" + fmt(ecartMoy, 1) + " pt"}</span><span class="bt-d">en moyenne au-dessus du rendement exigé (8 à 10 % selon le score)</span></div>
+    ${V ? `<div class="bt"><span class="eyebrow">Prix payé</span><span class="bt-v num">${decMoy == null ? "—" : fmt(decMoy, 0) + " %"}</span><span class="bt-d">de la juste valeur, en moyenne à l'achat</span></div>
+    <div class="bt"><span class="eyebrow">Financières</span><span class="bt-v num">${fmt(fin, 1)} %</span><span class="bt-bar"><i style="width:${Math.min(100, fin / 25 * 100)}%"></i></span><span class="bt-d">plafond 25 %</span></div>
+    <div class="bt bt-next"><span class="eyebrow">Prochaine de la file</span><span class="bt-d">${prochaine ? `<b>${esc(prochaine.nom)}</b> · deux nouvelles positions au plus par semaine` : "Aucune société prête pour le moment"}</span></div>` : `<div class="bt"><span class="eyebrow">Rendement implicite à l'entrée</span><span class="bt-v num">${ecartMoy == null ? "—" : "+" + fmt(ecartMoy, 1) + " pt"}</span><span class="bt-d">en moyenne au-dessus du rendement exigé (8 à 10 % selon le score)</span></div>
     <div class="bt"><span class="eyebrow">Score Gem moyen</span><span class="bt-v num">${fmt(gemMoy, 1)}<small>/20</small></span>
       <span class="bt-bar"><i style="width:${Math.min(100, gemMoy / 20 * 100)}%"></i><em style="left:${s.seuil_gem / 20 * 100}%"></em></span><span class="bt-d">seuil ${s.seuil_gem}/20, aucun pilier sous ${s.plancher_pilier ?? 3}</span></div>
     <div class="bt bt-next"><span class="eyebrow">Prochaine exécution</span>
-      ${prochain ? `<span class="bt-v num">${prochain.semaine ? "sem. du " : prochain.borne ? "≤ " : ""}${dfr(prochain.date).slice(0, 5)}</span><span class="bt-d"><b>${esc(prochain.p ? prochain.p.nom : prochain.nom)}</b> · ${esc(prochain.action)}</span>` : `<span class="bt-d">Aucune échéance prévue</span>`}</div>
+      ${prochain ? `<span class="bt-v num">${prochain.semaine ? "sem. du " : prochain.borne ? "≤ " : ""}${dfr(prochain.date).slice(0, 5)}</span><span class="bt-d"><b>${esc(prochain.p ? prochain.p.nom : prochain.nom)}</b> · ${esc(prochain.action)}</span>` : `<span class="bt-d">Aucune échéance prévue</span>`}</div>`}
   </div>`;
 }
 document.addEventListener("click", e => {
@@ -1000,19 +1009,20 @@ function fondsInfo(id) { return ((D.gamme && D.gamme.fonds) || []).find(f => f.i
 function renderHeader() {
   const s = D.site, sy = D.marche.synthese || {}, F = fondsInfo(FONDS);
   document.getElementById("brand-nom").textContent = s.nom;
-  document.documentElement.dataset.fonds = F.couleur || "garp";
   document.getElementById("nom").textContent = F.nom;
   document.getElementById("role").textContent = F.strategie;
   document.getElementById("pitch").textContent = s.accroche || F.description || "";
   document.getElementById("fund-facts").innerHTML = [
-    ["Lancement", dfr(s.date_lancement)],
-    ["Indice de référence", esc(s.benchmark_nom)],
+    ["Lancement", s.date_lancement ? dfr(s.date_lancement) : "À la première position"],
+    ["Indice de référence", esc(s.benchmark_court || s.benchmark_nom)],
     ["Encours fictif initial", fmt(s.capital_initial, 0) + " €"],
     ["Exposition actions", sy.taux_deploiement_pct == null ? "—" : fmt(sy.taux_deploiement_pct, 0) + " %"],
     ["Lignes", sy.nb_lignes ?? "—"],
-  ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+  ].filter(([k]) => estLance(D) || !["Exposition actions", "Lignes"].includes(k)).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
   const ecart = sy.perf_pct != null && sy.perf_benchmark_pct != null ? sy.perf_pct - sy.perf_benchmark_pct : null;
-  document.getElementById("vlcard").innerHTML = `
+  document.querySelectorAll("nav.tabs a").forEach(a => a.href = hashDe(a.dataset.view));
+  document.getElementById("vlcard").innerHTML = !estLance(D) ? `<div class="vl-k">Valeur liquidative</div>
+    <div class="big">100</div><div class="vl-base">au jour de la première position<br>${s.date_lancement ? `le ${dfr(s.date_lancement)}` : "fonds pas encore lancé"}</div>` : `
     <div class="vl-k">Valeur liquidative au ${dfr(D.marche.maj)}</div>
     <div class="big">${fmt(vlBase100(sy), 2)}</div>
     <div class="vl-base">base 100 le ${dfr(s.date_lancement)}</div>
@@ -1033,27 +1043,28 @@ function renderHeader() {
 /* ------------------------------------------------------------------ */
 /* La gamme                                                            */
 /* ------------------------------------------------------------------ */
-function sparkVL() {
-  const c = D.marche.courbe || {}, v = (c.portefeuille || []).filter(x => x != null);
+function sparkVL(marche) {
+  const c = marche.courbe || {}, v = (c.portefeuille || []).filter(x => x != null);
   if (v.length < 2) return "";
   const W = 160, H = 40, mn = Math.min(...v), mx = Math.max(...v), r = mx - mn || 1;
   const pts = v.map((y, i) => `${(i / (v.length - 1) * W).toFixed(1)},${(H - 3 - (y - mn) / r * (H - 6)).toFixed(1)}`).join(" ");
   return `<svg class="g-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}"/></svg>`;
 }
+const statutFonds = f => LIVRES[f.id] ? (estLance(LIVRES[f.id]) ? "En gestion" : "Prêt, pas encore lancé") : ({ en_conception: "En conception", a_developper: "À développer" }[f.statut] || "");
 function renderGamme() {
-  const G = D.gamme || {}, s = D.site, sy = D.marche.synthese || {};
-  const STATUT = { en_gestion: "En gestion", en_conception: "En conception", a_developper: "À développer" };
+  const G = D.gamme || {}, s = D.site;
   const lignes = (G.fonds || []).map(f => {
-    const actif = f.id === FONDS && f.statut === "en_gestion";
-    const chiffres = actif ? `
+    const L = LIVRES[f.id], actif = !!L, lance = estLance(L), fs = lance ? L.site : {}, sy = lance ? L.marche.synthese : {};
+    const elig = actif && !lance ? ((L.selection || {}).reperes || []).reduce((a, r) => a + (r.eligibles || 0), 0) : 0;
+    const chiffres = lance ? `
         <div class="g-vl"><span class="g-k">VL</span><b class="num">${fmt(vlBase100(sy), 2)}</b></div>
-        <div class="g-perf"><span class="g-k">Depuis le ${dfr(s.date_lancement)}</span><b class="num ${cls(sy.perf_pct)}">${pct(sy.perf_pct, 2)}</b><span class="g-i">indice ${pct(sy.perf_benchmark_pct, 2)}</span></div>
+        <div class="g-perf"><span class="g-k">Depuis le ${dfr(fs.date_lancement)}</span><b class="num ${cls(sy.perf_pct)}">${pct(sy.perf_pct, 2)}</b><span class="g-i">indice ${pct(sy.perf_benchmark_pct, 2)}</span></div>
         <div class="g-exp"><span class="g-k">Exposition</span><b class="num">${sy.taux_deploiement_pct == null ? "—" : fmt(sy.taux_deploiement_pct, 0) + " %"}</b><span class="g-i">${sy.nb_lignes ?? "—"} lignes</span></div>
-        ${sparkVL()}` : `<div class="g-wait">${esc(f.note || (f.statut === "en_conception" ? "Charte en cours de rédaction" : "Fonds à développer"))}</div>`;
+        ${sparkVL(L.marche)}` : `<div class="g-wait">${actif ? `Charte écrite et testée.${elig ? ` ${fmt(elig, 0)} sociétés éligibles au ${dfr(L.selection.date)}.` : ""} La valeur liquidative partira de 100 à la première position.` : esc(f.note || (f.statut === "en_conception" ? "Charte en cours de rédaction" : "Fonds à développer"))}</div>`;
     const tete = `<span class="g-nom">${esc(f.nom)}</span><span class="g-strat">${esc(f.strategie)}</span>`;
     return `<li class="g-row ${actif ? "on" : "off"}" data-c="${esc(f.couleur || "")}">
         <div class="g-id">${actif ? `<a href="#${esc(f.id)}">${tete}</a>` : tete}
-          <span class="g-statut">${STATUT[f.statut] || ""}</span></div>
+          <span class="g-statut"${actif && !lance ? ' style="color:var(--muted)"' : ""}>${statutFonds(f)}</span></div>
         <p class="g-desc">${esc(f.description)}<span>${esc(f.univers)}</span></p>
         <div class="g-fig">${chiffres}</div>
       </li>`;
@@ -1065,7 +1076,7 @@ function renderGamme() {
       <p>${esc(G.introduction || "")}</p>
     </div>
     <div>
-      <div class="sec-head"><h2>La gamme</h2><p>Valeurs liquidatives au ${dfr(D.marche.maj)}</p></div>
+      <div class="sec-head"><h2>La gamme</h2><p>Valeurs liquidatives au ${dfr(LIVRES[GARP].marche.maj)}</p></div>
       <ol class="gamme">${lignes}</ol>
     </div>
     ${regles ? `<div class="home-rules"><div class="sec-head"><h2>Règles communes à tous les fonds</h2></div><dl>${regles}</dl></div>` : ""}
@@ -1092,7 +1103,7 @@ function ficheLien() {
   if (!F.length) return "";
   const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
   const der = F.map(f => f.mois).sort().pop(), [a, m] = der.split("-");
-  return `<p class="rule-note"><a href="rapport/fiches/" target="_blank" rel="noopener">Reporting mensuel</a> : ${F.length} fiche${F.length > 1 ? "s" : ""}, la dernière pour ${MOIS[+m - 1]} ${a}.</p>`;
+  return `<p class="rule-note"><a href="${FONDS === QVA ? "rapport/value/fiches/" : "rapport/fiches/"}" target="_blank" rel="noopener">Reporting mensuel</a> : ${F.length} fiche${F.length > 1 ? "s" : ""}, la dernière pour ${MOIS[+m - 1]} ${a}.</p>`;
 }
 function blocPerformance() {
   const P = D.performance;
@@ -1114,7 +1125,7 @@ function blocPerformance() {
     .sort((a, b) => mk(b).poids_actuel_pct - mk(a).poids_actuel_pct).slice(0, 5);
   const compo = `<div class="pf-compo">
       <div><span class="eyebrow">Exposition actions</span><b class="num">${expo == null ? "—" : fmt(expo, 1) + " %"}</b><span class="sub">reste en fonds monétaire</span></div>
-      <div><span class="eyebrow">Lignes</span><b class="num">${sy.nb_lignes ?? "—"}</b><span class="sub">cible 12 à 18</span></div>
+      <div><span class="eyebrow">Lignes</span><b class="num">${sy.nb_lignes ?? "—"}</b><span class="sub">cible ${FONDS === QVA ? "25 à 40" : "12 à 18"}</span></div>
       <div class="pf-top"><span class="eyebrow">Cinq premières positions</span>
         <ol>${top.map(p => `<li><span>${esc(p.nom)}</span><b class="num">${fmt(mk(p).poids_actuel_pct, 1)} %</b></li>`).join("")}</ol></div>
     </div>`;
@@ -1234,6 +1245,7 @@ let dernierFocus = null;
 function ouvrirFiche(ticker, pousser = true) {
   const p = (D.portfolio.positions || []).find(x => x.ticker === ticker);
   if (!p) return;
+  if (FONDS === QVA) { afficherFiche(p, corpsFicheValue(p), pousser); return; }
   const s = D.site, m = mk(p), r = regles(p), g = gemTotal(p);
   const notes = notesGem(p), exig = rdtExige(g), impl = rdtImplicite(p);
   const exec = m.cours_execution ?? p.cours_entree, pru = m.pru ?? exec;
@@ -1243,14 +1255,7 @@ function ouvrirFiche(ticker, pousser = true) {
   const xp = v => ((v - lo) / (hi - lo) * 100).toFixed(2) + "%";
   const mvts = m.mouvements || [];
   const hist = (D.journal.entrees || []).filter(e => e.ticker === p.ticker).sort((a, b) => a.date.localeCompare(b.date));
-  const dr = document.getElementById("drawer");
-  dr.innerHTML = `
-    <div class="drawer-head">
-      <div><span class="eyebrow">${p.statut === "cloturee" ? "Position clôturée" : "En portefeuille"} · ${esc(p.groupe_gics || p.secteur)}</span>
-        <h2 id="fiche-titre">${esc(p.nom)}</h2>
-        <div class="meta"><span class="tk">${esc(p.ticker)}</span> · ${esc(p.pays)} · ${esc(p.secteur)}</div></div>
-      <button class="close" id="close" aria-label="Fermer la fiche">×</button>
-    </div>
+  afficherFiche(p, `
     <div class="facts">
       <div class="fact"><span class="k">${mvts.length > 1 ? "Prix de revient" : "Exécution"}</span><span class="v">${prix(pru, p.devise)}</span><span class="k">${mvts.length > 1 ? mvts.length + " tranches depuis le " : ""}${dfr(m.jour_execution || p.date_entree)}</span></div>
       <div class="fact"><span class="k">${p.statut === "cloturee" ? "Sortie" : "Cours actuel"}</span><span class="v">${prix(p.statut === "cloturee" ? (m.cours_sortie_marche ?? p.cours_sortie) : m.cours_actuel, p.devise)}</span><span class="k">${dfr(p.statut === "cloturee" ? (m.jour_sortie || p.date_sortie) : (m.date_cours || D.marche.maj))}</span></div>
@@ -1293,14 +1298,25 @@ function ouvrirFiche(ticker, pousser = true) {
     ${(p.invalidation || []).length ? `<div class="block"><h3>La thèse est invalidée si</h3><ul class="plain invalid">${p.invalidation.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
     ${p.note_url ? `<div class="block"><a class="btn" href="${esc(p.note_url)}" target="_blank" rel="noopener">Lire la note de recherche complète ↗</a></div>` : ""}
     ${hist.length ? `<div class="block"><h3>Historique</h3><div class="gem-rows">${hist.map(e => `<div class="gem-row" style="grid-template-columns:90px minmax(0,1fr)"><span class="num muted">${dfr(e.date)}</span><span><b style="font-weight:600">${esc(e.type)}</b> · ${esc(e.texte)}</span></div>`).join("")}</div></div>` : ""}
-  `;
+  `, pousser);
+}
+function afficherFiche(p, corps, pousser) {
+  const dr = document.getElementById("drawer");
+  dr.innerHTML = `
+    <div class="drawer-head">
+      <div><span class="eyebrow">${p.statut === "cloturee" ? "Position clôturée" : "En portefeuille"} · ${esc(p.groupe_gics || p.secteur)}</span>
+        <h2 id="fiche-titre">${esc(p.nom)}</h2>
+        <div class="meta"><span class="tk">${esc(p.ticker)}</span> · ${esc(p.pays)} · ${esc(p.secteur)}</div></div>
+      <button class="close" id="close" aria-label="Fermer la fiche">×</button>
+    </div>
+    ${corps}`;
   dernierFocus = document.activeElement;
   dr.hidden = false; document.getElementById("backdrop").hidden = false;
   document.body.style.overflow = "hidden";
   dr.scrollTop = 0;
   document.getElementById("close").focus();
   document.getElementById("close").onclick = () => fermerFiche();
-  if (pousser) history.pushState(null, "", "#f-" + slug(p.ticker));
+  if (pousser) history.pushState(null, "", (FONDS === QVA ? "#q-" : "#f-") + slug(p.ticker));
 }
 function fermerFiche(pousser = true) {
   const dr = document.getElementById("drawer");
@@ -1319,7 +1335,10 @@ function reperes(x) {
   const out = [];
   if (x.type === "Écarté" && x.etape_blocage) out.push(`<span class="mark ko">Bloqué : ${esc(x.etape_blocage)}</span>`);
   const p = (D.portfolio.positions || []).find(q => q.ticker === x.ticker);
-  if (p && (x.type === "Entrée" || x.type === "Renforcement" || x.type === "Allègement")) {
+  if (p && FONDS === QVA) {
+    const e = p.valorisation_entree || {};
+    if (x.type === "Entrée") out.push(...[e.multiple && `${fois(e.multiple)} ${baseMult(p)}`, p.phase && `Phase ${esc(p.phase)} · ${PHASES[p.phase] ? PHASES[p.phase].nom : ""}`, `${fmt(+p.poids_cible, 0)} % du capital`].filter(Boolean).map(t => `<span class="mark">${t}</span>`));
+  } else if (p && (x.type === "Entrée" || x.type === "Renforcement" || x.type === "Allègement")) {
     const g = gemTotal(p), ri = rdtImplicite(p), re = rdtExige(g);
     if (x.type === "Entrée") {
       if (g) out.push(`<span class="mark">Gem ${fmtG(g)}</span>`);
@@ -1363,9 +1382,9 @@ function renderJournal() {
         const parEtape = {}; ec.forEach(x => { const k = x.etape_blocage || "autre motif"; parEtape[k] = (parEtape[k] || 0) + 1; });
         return `<p class="tally-line"><b>${ec.length}</b> dossier${ec.length > 1 ? "s" : ""} écarté${ec.length > 1 ? "s" : ""} pour <b>${e.filter(x => x.type === "Entrée").length}</b> entrée${e.filter(x => x.type === "Entrée").length > 1 ? "s" : ""} · ${Object.entries(parEtape).map(([k, n]) => `${esc(k)} : ${n}`).join(" · ")}</p>`;
       })()}
-      <div class="filters" role="group" aria-label="Filtrer par type">${types.map(t => `<button class="chip" aria-pressed="${t === filtreJournal}" data-filtre="${esc(t)}">${esc(t === "Écarté" ? "Écartés" : t === "Tout" ? "Toutes les décisions" : t + "s")}</button>`).join("")}</div>
+      ${e.length ? `<div class="filters" role="group" aria-label="Filtrer par type">${types.map(t => `<button class="chip" aria-pressed="${t === filtreJournal}" data-filtre="${esc(t)}">${esc(t === "Écarté" ? "Écartés" : t === "Tout" ? "Toutes les décisions" : t + "s")}</button>`).join("")}</div>` : ""}
     </div>
-    ${liste.length ? `<div class="timeline">${html}</div>` : `<div class="empty">Aucune entrée de ce type.</div>`}`;
+    ${liste.length ? `<div class="timeline">${html}</div>` : `<div class="empty">${e.length ? "Aucune entrée de ce type." : "Le journal s'ouvrira avec la première décision."}</div>`}`;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1747,6 +1766,246 @@ function renderAPropos() {
   };
 }
 
+/* ================================================================== */
+/* Quality Value Atlantique                                            */
+/* ================================================================== */
+/* Chiffres et positions : data/value/, publiés par le back office. Textes : charte du 28/12/2026, modifiables ici. */
+const estLance = L => !!(L && L.site && L.site.date_lancement && (L.marche.synthese || {}).valeur != null);
+const fois = v => v == null ? "—" : fmt(v, 2) + "x";
+const baseMult = p => p.voie === "Voie financière" ? "l'actif net tangible" : "la CAF";
+const tableau = (head, rows, cl = []) => `<div class="table-scroll" style="margin-top:12px"><table>
+    <thead><tr>${head.map((h, i) => `<th class="${cl[i] || ""}">${h}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td class="${cl[i] || ""}">${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+
+function blocSelection() {
+  const S = D.selection || {}, R = S.reperes || [];
+  if (!R.length) return "";
+  const som = k => R.reduce((a, r) => a + (r[k] || 0), 0), file = S.file || [];
+  const ordre = r => (r.zone === "Europe" ? 0 : 2) + (r.voie === "Générale" ? 0 : 1);
+  return `<div>
+      <div class="sec-head"><h2>La sélection de la semaine</h2><p>Screening des deux zones du ${dfr(S.date)}</p></div>
+      <div class="tally">
+        <div><span class="eyebrow">Sociétés passées en revue</span><span class="v num">${fmt(som("univers"), 0)}</span><span class="d">de dix-huit pays, de 150 M€ à 10 Md€</span></div>
+        <div><span class="eyebrow">De qualité</span><span class="v num">${fmt(som("qualite"), 0)}</span><span class="d">rentables, en croissance, peu endettées</span></div>
+        <div><span class="eyebrow">Parmi les moins chères</span><span class="v num">${fmt(som("eligibles"), 0)}</span><span class="d">de leur zone : les sociétés éligibles</span></div>
+        <div><span class="eyebrow">En quarantaine</span><span class="v num">${fmt(som("quarantaine"), 0)}</span><span class="d">prix trop bas pour être vrai : comptes à vérifier à la main</span></div>
+      </div>
+      ${tableau(["Zone et voie de sélection", "Multiple", "Seuil d'achat", "Juste valeur", "Seuil de sortie", "Éligibles"],
+        R.slice().sort((a, b) => ordre(a) - ordre(b)).map(r => [`<b>${esc(r.zone)}</b><span class="sub">${r.voie === "Générale" ? "voie générale" : "banques, assurances, crédit"}</span>`,
+          r.voie === "Générale" ? "capitalisation / CAF" : "cours / actif net tangible",
+          fois(r.voie === "Générale" ? Math.min(r.q20, 10) : r.q20), fois(r.juste_valeur), fois(r.q80), fmt(r.eligibles, 0)]), ["", "", "n num", "n num", "n num", "n num"])}
+      <p class="rule-note">Seuil d'achat : le multiple sous lequel se trouvent les 20 % les moins chères. Juste valeur : la médiane. Seuil de sortie : le début des 20 % les plus chères. Recalculés à chaque screening parmi les sociétés de qualité de la même zone. CAF : capacité d'autofinancement.</p>
+    </div>
+    <div>
+      <div class="sec-head"><h2>File d'attente</h2><p>Dans l'ordre d'achat, les moins chères d'abord</p></div>
+      ${file.length ? `<ol class="plain">${file.map(x => `<li>${esc(x.nom)} <span class="tk">${esc(x.ticker)}</span></li>`).join("")}</ol>
+      <p class="rule-note">Seules les sociétés qui ont passé toutes les vérifications y figurent, rapport annuel compris. Deux nouvelles positions au plus par semaine.</p>`
+      : `<div class="empty">Aucune société n'a encore passé toutes les vérifications. Une société entre dans la file après la lecture de son rapport annuel.</div>`}
+    </div>`;
+}
+
+function renderPortefeuilleValue() {
+  const s = D.site, sy = D.marche.synthese || {}, c = D.marche.courbe || {}, v = document.getElementById("v-portefeuille");
+  if (!estLance(D)) {
+    v.innerHTML = `
+    <div class="callout"><span class="eyebrow">${s.date_lancement ? `Première position exécutée à la clôture du ${dfr(s.date_lancement)}` : "Le fonds n'est pas encore lancé"}</span>
+      <p>${s.date_lancement ? "La valeur liquidative part de 100 à cette clôture. Les premiers chiffres paraîtront après elle."
+        : "La charte est écrite, l'indice de référence est raccordé et le premier screening est fait. Le fonds démarre le jour où une première société aura passé toutes les vérifications : sa valeur liquidative partira alors de 100. Aucune performance n'est reconstituée avant cette date."}</p></div>
+    ${blocSelection()}`;
+    return;
+  }
+  const pos = D.portfolio.positions || [];
+  const ouvertes = pos.filter(p => p.statut !== "cloturee").sort((a, b) => (mk(b).poids_actuel_pct || 0) - (mk(a).poids_actuel_pct || 0));
+  const closes = pos.filter(p => p.statut === "cloturee");
+  const row = p => {
+    const m = mk(p), e = p.valorisation_entree || {}, fin = p.statut === "cloturee";
+    return `<tr class="clickable" tabindex="0" data-fiche="${esc(p.ticker)}" aria-label="Ouvrir la fiche ${esc(p.nom)}">
+      <td class="c-co"><div class="co"><b>${esc(p.nom)}</b><small><span class="tk">${esc(p.ticker)}</span> · ${esc(p.pays)} · ${esc(p.groupe_gics)}</small></div></td>
+      <td class="n" data-label="Exécution">${dfr(m.jour_execution || p.date_entree)}<span class="sub num">PRU ${prix(m.pru ?? m.cours_execution, p.devise)}</span></td>
+      <td class="n" data-label="${fin ? "Sortie" : "Cours"}">${fin ? `${dfr(m.jour_sortie || p.date_sortie)}<span class="sub num">${prix(m.cours_sortie_marche, p.devise)}</span>` : `<span class="num">${prix(m.cours_actuel, p.devise)}</span>${m.date_cours ? `<span class="sub num">clôture ${dfr(m.date_cours).slice(0, 5)}</span>` : ""}`}</td>
+      <td class="n" data-label="Performance"><span class="num ${cls(m.perf_base_pct)}">${pct(m.perf_base_pct)}</span>${p.devise === s.devise_portefeuille ? "" : `<span class="sub num">${pct(m.perf_locale_pct)} en ${esc(devise(p.devise))}</span>`}</td>
+      ${fin ? `<td class="n num ${cls(m.contribution_pct)}" data-label="Contribution">${pct(m.contribution_pct, 2)}</td>` : `<td class="n num" data-label="Poids">${fmt(m.poids_actuel_pct, 1)} %</td>`}
+      <td class="n num" data-label="Multiple payé">${fois(e.multiple)}<span class="sub">juste valeur ${fois(e.juste_valeur_x)}</span></td>
+      <td data-label="Zone">${esc(p.zone)}</td>
+    </tr>`;
+  };
+  const head = f => `<thead><tr><th>Société</th><th class="n">Exécution</th><th class="n">${f ? "Sortie" : "Cours"}</th><th class="n">Performance en euros</th>
+      <th class="n">${f ? "Contribution" : "Poids"}</th><th class="n" title="Capitalisation / CAF, ou cours / actif net tangible pour les financières">Multiple payé</th><th>Zone</th></tr></thead>`;
+  v.innerHTML = `
+    ${bento(sy, ouvertes)}
+    <div>
+      <div class="sec-head"><h2>Performance comparée</h2><p>Base 100 au ${dfr(s.date_lancement)}, dividendes bruts encaissés en liquidités, frais de ${fmt(s.frais_transaction_pct, 2)} % inclus</p></div>
+      <div class="chart-box"><div class="legend"><span><i></i>${esc(fondsInfo(FONDS).nom)}</span><span><i class="b"></i>${esc(s.benchmark_court)}</span></div><div class="chart" id="ch-vl"></div></div>
+    </div>
+    ${blocPerformance()}
+    <div>
+      <div class="sec-head"><h2>Composition du portefeuille</h2><p>Cliquez sur une ligne pour lire la thèse</p></div>
+      ${ouvertes.length ? `<div class="table-scroll"><table class="positions">${head(false)}<tbody>${ouvertes.map(row).join("")}</tbody></table></div>` : `<div class="empty">Aucune position ouverte pour le moment.</div>`}
+      <p class="rule-note">Multiple payé : celui du screening au moment de la décision. Le cours d'exécution est la clôture réelle du jour, relevée automatiquement.</p>
+    </div>
+    ${blocSelection()}
+    ${closes.length ? `<div><div class="sec-head"><h2>Positions clôturées</h2><p>Performance entre l'exécution et la sortie</p></div>
+      <div class="table-scroll"><table class="positions">${head(true)}<tbody>${closes.map(row).join("")}</tbody></table></div></div>` : ""}`;
+  if (c.dates && c.dates.length > 1) lineChart(document.getElementById("ch-vl"), c.dates, c.portefeuille, c.benchmark, { label: "Valeur liquidative comparée à l'indice", nMain: fondsInfo(FONDS).nom, nBench: s.benchmark_court });
+  else document.getElementById("ch-vl").innerHTML = `<div class="empty">La courbe apparaîtra après la deuxième clôture.</div>`;
+}
+
+function corpsFicheValue(p) {
+  const m = mk(p), e = p.valorisation_entree || {}, fin = p.statut === "cloturee", mvts = m.mouvements || [];
+  const hist = (D.journal.entrees || []).filter(x => x.ticker === p.ticker).sort((a, b) => a.date.localeCompare(b.date));
+  const hi = (e.seuil_haut_x || e.juste_valeur_x || e.multiple || 1) * 1.12, xp = v => (v / hi * 100).toFixed(2) + "%";
+  return `
+    <div class="facts">
+      <div class="fact"><span class="k">Exécution</span><span class="v">${prix(m.pru ?? m.cours_execution, p.devise)}</span><span class="k">${dfr(m.jour_execution || p.date_entree)}</span></div>
+      <div class="fact"><span class="k">${fin ? "Sortie" : "Cours actuel"}</span><span class="v">${prix(fin ? m.cours_sortie_marche : m.cours_actuel, p.devise)}</span><span class="k">${dfr(fin ? (m.jour_sortie || p.date_sortie) : (m.date_cours || D.marche.maj))}</span></div>
+      <div class="fact"><span class="k">Performance en euros</span><span class="v ${cls(m.perf_base_pct)}">${pct(m.perf_base_pct)}</span><span class="k">dividendes et frais compris</span></div>
+      <div class="fact"><span class="k">Multiple payé</span><span class="v">${fois(e.multiple)}</span><span class="k">${baseMult(p)}</span></div>
+      <div class="fact"><span class="k">Phase à l'achat</span><span class="v">${esc(p.phase)}</span><span class="k">${PHASES[p.phase] ? PHASES[p.phase].nom : ""}</span></div>
+      <div class="fact"><span class="k">${fin ? "Contribution" : "Poids actuel"}</span><span class="v">${fin ? pct(m.contribution_pct, 2) : fmt(m.poids_actuel_pct, 1) + " %"}</span></div>
+    </div>
+    ${fin && p.motif_sortie ? `<div class="block"><h3>Motif de sortie</h3><div class="exit"><p>${esc(p.motif_sortie)}</p></div></div>` : ""}
+    <div class="block"><h3>Thèse</h3><p>${esc(p.these)}</p></div>
+    ${e.multiple && e.juste_valeur_x ? `<div class="block"><h3>Valorisation à l'achat</h3>
+      <div class="scale" aria-hidden="true"><div class="track"></div><div class="zone" style="left:0;width:${xp(e.juste_valeur_x)}"></div>
+        <div class="mk" style="left:${xp(e.multiple)}"><span>Achat</span><i></i></div>
+        <div class="mk th" style="left:${xp(e.juste_valeur_x)}"><span>Juste valeur</span><i></i></div>
+        ${e.seuil_haut_x ? `<div class="mk th lbl-below" style="left:${xp(e.seuil_haut_x)}"><i></i><span>Seuil de sortie</span></div>` : ""}</div>
+      <p class="scale-caption">Payée ${fois(e.multiple)} ${baseMult(p)}, pour une juste valeur de ${fois(e.juste_valeur_x)} : la médiane des sociétés de qualité de sa zone. Ces repères sont recalculés chaque semaine.</p></div>` : ""}
+    ${mvts.length ? `<div class="block"><h3>Exécutions</h3><div class="gem-rows">${mvts.map(x => `<div class="gem-row" style="grid-template-columns:90px minmax(0,1fr) auto"><span class="num muted">${dfr(x.date)}</span><span>${esc(x.type)}${x.poids_pct != null ? ` · ${fmt(x.poids_pct, 2)} % du capital` : ""}${x.part_vendue_pct != null ? ` · ${fmt(x.part_vendue_pct, 0)} % de la ligne` : ""}</span><span class="num">${prix(x.cours, p.devise)}</span></div>`).join("")}</div></div>` : ""}
+    ${(p.catalyseurs || []).length ? `<div class="block"><h3>Catalyseurs</h3><ul class="plain">${p.catalyseurs.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+    ${(p.invalidation || []).length ? `<div class="block"><h3>La thèse est invalidée si</h3><ul class="plain invalid">${p.invalidation.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+    ${hist.length ? `<div class="block"><h3>Historique</h3><div class="gem-rows">${hist.map(x => `<div class="gem-row" style="grid-template-columns:90px minmax(0,1fr)"><span class="num muted">${dfr(x.date)}</span><span><b style="font-weight:600">${esc(x.type)}</b> · ${esc(x.texte)}</span></div>`).join("")}</div></div>` : ""}`;
+}
+
+function renderMethodeValue() {
+  const step = (no, titre, corps) => `<div class="step"><div class="no">${no}</div><div><h3>${titre}</h3>${corps}</div></div>`;
+  document.getElementById("v-methode").innerHTML = `
+    <div>
+      <div class="sec-head"><h2>Philosophie</h2></div>
+      <p class="lede">Acheter des sociétés rentables et en croissance quand le marché les paie parmi les moins chères de leur zone, et les garder tant qu'elles restent rentables et que leur prix reste raisonnable. La qualité demandée est suffisante, pas exceptionnelle : c'est ce qui sépare ce fonds de GARP Monde. Les seuils d'achat sont stricts, les seuils de vente sont larges, pour garder longtemps les bons dossiers.</p>
+    </div>
+    <div class="steps">
+      ${step(1, "Univers et qualité", `
+        <p>Seize pays d'Europe, les États-Unis et le Canada. Capitalisation de 150 M€ à 10 Md€, volume quotidien moyen d'au moins 0,3 M€ sur 60 séances, au moins six exercices publiés. Le plafond de 10 Md€ ne vaut qu'à l'achat : une société qui le dépasse en grandissant n'est pas vendue pour cela.</p>
+        ${tableau(["Critère", "Seuil", "Rôle"], [
+          ["Rentabilité des fonds propres (ROE)", "≥ 10 % sur 5 ans et au dernier exercice", "Rentabilité pour l'actionnaire"],
+          ["Rentabilité des capitaux employés (ROCE)", "≥ 10 % sur 5 ans", "Rentabilité du métier, hors financement"],
+          ["Bénéfice net", "positif 4 exercices sur 5", "Écarter les profits accidentels"],
+          ["Free cash-flow", "cumul sur 5 ans positif", "Écarter les sociétés qui absorbent tout leur cash"],
+          ["Croissance du chiffre d'affaires", "≥ 3 % par an sur 5 ans", "Croître plus vite que l'économie"],
+          ["Dette nette / EBITDA", "≤ 2,5x", "Bon marché et endettée : souvent un piège"]])}
+        <p style="margin-top:12px">Les banques, les assurances et les sociétés de crédit suivent une voie à part, car la dette nette et l'EBITDA n'y ont pas de sens. Elles se jugent sur la rentabilité de leurs fonds propres tangibles et sur un critère de solidité propre à leur métier.</p>`)}
+      ${step(2, "Valorisation par le rang", `
+        <p>Une société est éligible quand son multiple est parmi les 20 % les plus bas des sociétés de qualité de sa zone, et son PER dans la moitié la moins chère. Le multiple est la capitalisation rapportée à la capacité d'autofinancement, ou à l'actif net tangible pour les financières.</p>
+        <p style="margin-top:8px">Comparer chaque société à son propre marché évite de prendre pour une décote ce qui n'est qu'un écart durable entre l'Europe et l'Amérique du Nord. Un plafond absolu de 10 fois la CAF complète la règle : dans un marché devenu cher, les moins chères peuvent l'être encore trop.</p>
+        <p class="rule-note">Les sociétés cycliques sont mesurées sur cinq exercices, pour ne pas acheter un haut de cycle. Un multiple sous 3 fois la CAF ou un PER sous 5 envoie le dossier en quarantaine : ses comptes sont vérifiés à la main avant qu'il prenne sa place.</p>`)}
+      ${step(3, "Vetos", `
+        <p>Lus dans le dernier rapport annuel avant tout achat. Un seul veto écarte le dossier, sans compensation possible, et le doute vaut un refus.</p>
+        ${tableau(["Veto", "Déclencheur"], [
+          ["V1 · Passif juridique", "Provisions, passifs éventuels et déficit de retraite &gt; 15 % de la capitalisation, ou contentieux de masse"],
+          ["V2 · Opacité", "Auditeur changé depuis moins de 3 ans hors rotation obligatoire, réserve, retraitement, faiblesse du contrôle interne"],
+          ["V3 · Trésorerie non vérifiable", "Plus de 30 % chez des tiers, sous séquestre ou non rapatriable"],
+          ["V4 · Dépendance client", "Un client &gt; 25 % du chiffre d'affaires, ou les trois premiers &gt; 50 % ; l'État compte pour un seul client"],
+          ["V5 · Dilution", "Actions +2 % par an sur 5 ans sans gain par action, ou augmentation de capital &gt; 10 % en 24 mois"],
+          ["V6 · Continuité", "Résultat opérationnel / charges d'intérêts &lt; 2x"],
+          ["V7 · Mur de refinancement", "Dette à moins de 24 mois supérieure à la trésorerie et aux lignes de crédit confirmées"],
+          ["V8 · Minoritaires lésés", "Conventions significatives avec l'actionnaire de contrôle, contrôle sans intérêt économique proportionnel, retrait de cote à bas prix déjà tenté"]])}
+        <p class="rule-note">V3, V4, V6 et V7 ne s'appliquent pas aux financières, dont le critère de solidité prend le relais.</p>`)}
+      ${step(4, "Juste valeur et zones de détention", `
+        <p>La juste valeur d'une société est le prix qu'elle aurait si elle était payée comme une société de qualité moyenne de son marché. Si ses résultats progressent, sa juste valeur monte avec eux.</p>
+        ${tableau(["Zone", "Position du multiple", "Conséquence"], [
+          ["Zone 1", "Sous la juste valeur (médiane de la zone, 15 fois la CAF au plus)", "Conservation, quel que soit le momentum"],
+          ["Zone 2", "Entre la juste valeur et le seuil de sortie", "Conservation, et vente si la tendance casse"],
+          ["Zone 3", "Dans les 20 % les plus chères", "<b>Sortie</b>"]])}`)}
+      ${step(5, "Prise en compte du momentum et exécution", `
+        <p>Un titre en baisse établie (cours sous sa moyenne à 50 jours, elle-même sous celle à 200 jours, orientée à la baisse) n'est pas acheté. Dans les autres cas, la ligne s'achète en une seule fois, à 3 % du capital. Un titre détenu sous sa juste valeur n'est jamais vendu sur sa tendance : il a été acheté dans la faiblesse.</p>
+        <p style="margin-top:8px">Décision sur la clôture du vendredi, exécution à la clôture de la séance suivante. Deux nouvelles positions au plus par semaine, les moins chères d'abord : le fonds atteint sa taille cible en quatre mois environ, si les dossiers sont disponibles.</p>`)}
+    </div>
+    <div class="two">
+      <div>
+        <div class="sec-head"><h2>Construction du portefeuille</h2></div>
+        ${tableau(["Paramètre", "Valeur"], [["Nombre de lignes", "30 (25 à 40)"], ["Taille à l'achat", "3 %, en une seule fois"], ["Plafond après appréciation", "6 %, ramené à 4 %"],
+          ["Plafond par zone", "60 %"], ["Plafond par groupe d'industries", "20 %"], ["Plafond pour les financières", "25 %"], ["Change", "non couvert"]], ["", "n num"])}
+      </div>
+      <div>
+        <div class="sec-head"><h2>Indice de référence</h2></div>
+        <p class="lede" style="font-size:var(--s-base);margin-top:12px">Moitié petites valeurs européennes, moitié petites valeurs américaines, dans les versions de MSCI qui pondèrent les sociétés par leurs ventes, leurs bénéfices, leur cash-flow et leur actif net. En euros, dividendes réinvestis, rééquilibré chaque mois.</p>
+        <p class="rule-note">Mesuré par deux ETF, donc frais compris. Son inclinaison value est plus diluée que celle du fonds, et le Canada n'y figure pas : une partie de l'écart viendra du style et du pays, pas du choix des titres.</p>
+      </div>
+    </div>
+    <div>
+      <div class="sec-head"><h2>Discipline de vente</h2><p>La cause détermine l'action. Priorité stricte, de A à E.</p></div>
+      ${tableau(["Cause", "Déclencheur", "Action"], [
+        ["A · Thèse cassée", "Un veto se déclenche en cours de détention", "<b>Sortie totale</b>, sans attendre"],
+        ["B · Qualité dégradée", "Un critère de qualité échoue deux exercices de suite", "Sortie totale"],
+        ["C · Trop chère", "Zone 3", "Sortie totale"],
+        ["D · Plus-value à protéger", "Zone 2 et baisse établie du cours", "Sortie totale"],
+        ["E · Taille", "Ligne au-dessus de 6 %, ou plafond de concentration dépassé de plus de 5 points", "Retour à 4 %, ou réduction de la ligne la moins décotée du groupe"]])}
+      <p class="rule-note">Aucune vente dans les cinq séances qui suivent une publication, sauf cause A. Ni la hausse ni la baisse du cours ne sont à elles seules un motif de vente. Conserver malgré un déclencheur se motive et se date comme une vente.</p>
+    </div>`;
+}
+
+const TESTS_VALUE = [
+  { t: "Les pièges restent-ils dehors ?", ex: "17 sociétés européennes, 2013-2022", ok: true,
+    p: "Orpea, Casino, Atos, Carillion, NMC, Grenke… Aucune ne franchit le processus : quinze sont arrêtées par la qualité, une par la valorisation, une est hors de l'univers." },
+  { t: "Les belles revalorisations sont-elles captées ?", ex: "10 sociétés européennes, 2016-2022", ok: false,
+    p: "Deux sur dix seulement, Pandora et Rheinmetall, pour un objectif de deux tiers. La plupart étaient des redressements, que ce fonds n'est pas conçu pour acheter. Assouplir les seuils les aurait fait entrer, avec Atos et Carillion : ils n'ont pas bougé." },
+  { t: "Éviter les titres en baisse établie rapporte-t-il ?", ex: "13 dates européennes, 2013-2022", ok: false,
+    p: "Un point par an, pour un objectif de deux. Sur l'ensemble des sociétés de qualité, l'écart est de 4,5 points. La règle reste pour limiter le risque, pas pour un gain démontré en Europe." },
+  { t: "Faut-il entrer en plusieurs fois ?", ex: "31 852 entrées simulées, 2010-2025", ok: null,
+    p: "Non. Attendre pour acheter la seconde moitié n'apporte pas d'avantage visible : le risque ne baisse que parce que la ligne est moins investie. La règle des deux tranches a été abandonnée avant le lancement." },
+];
+const LECONS_VALUE = [
+  { t: "Les prix trop beaux étaient souvent faux", ex: "Premier calibrage européen", p: "Dix sociétés ressortaient sous 3 fois leur CAF et huit sous un PER de 5, dont au moins une erreur de donnée manifeste. Comme la file commence par les moins chères, elles auraient été achetées en premier.", f: "Une quarantaine : les comptes sont vérifiés à la main avant tout classement." },
+  { t: "Un haut de cycle ressemble à une décote", ex: "Pétrole, métaux, chimie, transport maritime", p: "Les bénéfices d'un exercice exceptionnel font paraître une cyclique très bon marché.", f: "Résultats moyennés sur cinq exercices pour les cycliques, avec une liste fermée d'industries quand la donnée manque." },
+  { t: "Certaines banques paraissaient deux fois moins chères", ex: "Caisses d'épargne norvégiennes", p: "Leur titre coté ne donne droit qu'à une partie des fonds propres : rapporter le cours à la totalité faussait le multiple.", f: "Exclues, sauf correction par la part réelle des porteurs." },
+  { t: "Le rang seul créait un pari sectoriel", ex: "32 % de banques en Amérique du Nord", p: "Les moins chères du moment se concentrent sur quelques secteurs, sans que personne ne l'ait décidé.", f: "Un plafond de 20 % par groupe d'industries et de 25 % pour les financières." },
+  { t: "Un test sur trois effondrements a précisé les vetos", ex: "Carillion, NMC, Grenke", p: "Les trois étaient écartées, mais sur des lectures ambiguës : fallait-il compter les retraites, l'État comme un seul client, une rotation d'auditeur obligatoire ?", f: "Quatre définitions écrites, avant la première position." },
+];
+function renderConstructionValue() {
+  const verdict = o => o === null ? `<span class="mark">Règle abandonnée</span>` : o ? `<span class="mark">Critère atteint</span>` : `<span class="mark ko">Critère non atteint</span>`;
+  document.getElementById("v-construction").innerHTML = `
+    <div><div class="sec-head"><h2>Construction de la stratégie</h2></div>
+      <p class="lede">Les trois premiers tests avaient un critère de réussite écrit à l'avance. Deux ne l'ont pas atteint : ils sont publiés avec les autres, et aucun seuil n'a été déplacé pour les rattraper.</p></div>
+    <div><div class="sec-head"><h2>Ce qui a été testé</h2></div>
+      <div class="lessons">${TESTS_VALUE.map(l => `<div class="lesson"><div><h3>${esc(l.t)}</h3><div class="ex">${esc(l.ex)}</div></div><div><p>${esc(l.p)}</p><div class="marks" style="margin-top:10px">${verdict(l.ok)}</div></div></div>`).join("")}</div></div>
+    <div><div class="sec-head"><h2>Ce que le calibrage a corrigé</h2><p>Avant le lancement, sans lien avec un résultat de performance</p></div>
+      <div class="lessons">${LECONS_VALUE.map(l => `<div class="lesson"><div><h3>${esc(l.t)}</h3><div class="ex">${esc(l.ex)}</div></div><div><p>${esc(l.p)}</p><p class="fix"><b>Correction</b>${esc(l.f)}</p></div></div>`).join("")}</div></div>
+    <div class="limits"><h2>Ce que la méthode ne sait pas faire</h2><p>Limites connues, inscrites dans la charte.</p>
+      <ul class="plain">
+        <li>Elle ne capte pas les redressements : elle achète une rentabilité déjà là et mal payée, pas une rentabilité qui remonte.</li>
+        <li>Elle arrête des sociétés fragiles, pas des fraudes : une fraude absente des comptes publiés passe les vetos.</li>
+        <li>Elle peut faire moins bien que le marché pendant des années. De 2013 à 2022 en Europe, les sociétés éligibles ont progressé de 5,6 % par an, contre 10,2 % pour l'ensemble des sociétés de qualité, hors dividendes.</li>
+        <li>Trois critères de qualité reposent sur des moyennes, faute de données exercice par exercice : une moyenne positive peut masquer une très mauvaise année.</li>
+      </ul></div>`;
+}
+
+function renderBacktestValue() {
+  const L = [["Indice (Russell 2000 Value)", "7,7 %", "23,2 %", "−44,7 %", "", ""], ["1 · Qualité seule", "12,0 %", "21,9 %", "−37,8 %", "51 %", ""],
+    ["2 · avec la valorisation", "9,8 %", "19,2 %", "−34,7 %", "105 %", "71 %"], ["3 · avec les trois zones de détention", "10,9 %", "20,5 %", "−40,9 %", "41 %", "86 %"],
+    ["4 · avec le momentum", "11,2 %", "17,9 %", "−34,5 %", "35 %", "77 %"],
+    ["<b>Méthode retenue</b><span class=\"sub\">sortie sur la qualité après deux exercices</span>", "<b>10,7 %</b>", "<b>16,6 %</b>", "<b>−34,7 %</b>", "<b>22 %</b>", "<b>75 %</b>"]];
+  document.getElementById("v-backtest").innerHTML = `
+    <div class="callout"><span class="eyebrow">Périmètre du backtest · janvier 2017 à décembre 2026</span>
+      <p>Sociétés cotées à New York dont le siège est aux États-Unis ou au Canada, avec leurs comptes tels que publiés à chaque date. Seules les règles automatiques sont simulées, chaque semaine : ni les vetos, ni la lecture des rapports annuels. L'Europe n'a été testée que sur la sélection, sans portefeuille simulé.</p></div>
+    <div><div class="sec-head"><h2>Ce que chaque étage apporte</h2><p>En dollars, frais de 0,10 % inclus</p></div>
+      ${tableau(["", "Rendement annuel", "Volatilité", "Perte maximale", "Rotation annuelle", "Part investie"], L, ["", "n num", "n num", "n num", "n num", "n num"])}
+      <p class="rule-note">Critère écrit avant le lancement : au moins 2 points par an de mieux que l'indice, une perte maximale pas plus de 5 points supérieure à la sienne, une rotation sous 50 %. Atteint : +3,0 points, 10 points de perte maximale en moins, 22 % de rotation.</p></div>
+    <div><div class="sec-head"><h2>Ce que montrent les résultats</h2></div><div class="lessons">
+      ${[["Autant de rendement que la qualité seule, ou presque, avec moins de risque", "La valorisation et le momentum ont surtout réduit le risque. Ils n'ont pas ajouté de rendement sur cette période, défavorable aux petites valeurs et au style value."],
+        ["Les seuils de vente larges font leur travail", "Garder un titre jusqu'à sa juste valeur, au lieu de le vendre dès qu'il n'est plus parmi les moins chers, divise la rotation par 2,5 et ajoute un point de rendement."],
+        ["Attendre deux exercices coûte un peu et calme beaucoup", "Vendre au premier critère manqué rapportait 0,5 point de plus, mais 57 % des ventes visaient des titres détenus depuis moins d'un an. La règle retenue est moins performante et plus cohérente avec une détention longue."],
+        ["Le résultat ne tient pas à un réglage", "Testé sur l'étage 4 : rang d'achat à 15 ou 25 %, juste valeur ou seuil de sortie déplacés, le rendement reste entre 11,2 et 11,7 % par an."]]
+        .map(([a, b]) => `<div class="lesson"><div><h3>${a}</h3></div><div><p>${b}</p></div></div>`).join("")}</div></div>
+    <div class="limits"><h2>Limites de ce backtest</h2><p>À lire avant tout chiffre ci-dessus.</p>
+      <ul class="plain">
+        <li>Biais du survivant : l'univers ne contient que des sociétés encore cotées aujourd'hui, donc aucune faillite. L'écart avec l'indice en est flatté.</li>
+        <li>Le test achetait chaque ligne en deux fois. Le fonds achète en une fois : sa part investie devrait être un peu plus élevée.</li>
+        <li>La capacité d'autofinancement a été redéfinie après le test, sans les provisions. Les chiffres ne sont donc pas strictement reproductibles avec la règle actuelle.</li>
+        <li>L'indice du test est le Russell 2000 Value. Celui du fonds est composite, moitié Europe, moitié États-Unis.</li>
+      </ul></div>`;
+}
+
 /* ------------------------------------------------------------------ */
 /* Navigation                                                          */
 /* ------------------------------------------------------------------ */
@@ -1754,6 +2013,14 @@ const VUES = ["gamme", "portefeuille", "journal", "methode", "construction", "ba
 const VUES_FONDS = ["portefeuille", "journal", "methode", "construction", "backtest"];
 const hashDe = v => v === "gamme" ? "#gamme" : v === "apropos" ? "#gerant" : v === "portefeuille" ? "#" + FONDS : "#" + FONDS + "/" + v;
 const rendus = {};
+const RENDER_VALUE = { portefeuille: renderPortefeuilleValue, methode: renderMethodeValue, construction: renderConstructionValue, backtest: renderBacktestValue };
+/* Changement de fonds : ses livres remplacent ceux de D, et ses vues sont à dessiner de nouveau. */
+function choisirFonds(id) {
+  if (id === FONDS || !LIVRES[id]) return;
+  FONDS = id; Object.assign(D, LIVRES[id]); filtreJournal = "Tout";
+  VUES_FONDS.forEach(v => { delete rendus[v]; });
+  renderHeader();
+}
 const RENDER = { gamme: renderGamme, portefeuille: renderPortefeuille, journal: renderJournal, backtest: renderBacktest, methode: renderMethode, construction: renderConstruction, apropos: renderAPropos };
 let vueCourante = null;
 function montrer(vue) {
@@ -1768,7 +2035,8 @@ function montrer(vue) {
   document.querySelectorAll("nav.tabs a").forEach(a => {
     if (a.dataset.view === vue) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   });
-  if (!rendus[vue]) { RENDER[vue](); rendus[vue] = true; }
+  document.documentElement.dataset.fonds = fonds ? fondsInfo(FONDS).couleur || "garp" : "garp";
+  if (!rendus[vue]) { (FONDS === QVA && RENDER_VALUE[vue] || RENDER[vue])(); rendus[vue] = true; }
   const actif = document.querySelector(`nav.tabs a[data-view="${vue}"]`);
   if (actif) { const nav = actif.parentElement; nav.scrollTo({ left: Math.max(0, actif.offsetLeft - (nav.clientWidth - actif.offsetWidth) / 2) }); }
 }
@@ -1780,13 +2048,11 @@ function montrer(vue) {
 })();
 /* Menu « Les fonds » : la liste de la gamme, le fonds affiché marqué comme courant */
 function renderMenuFonds() {
-  const STATUT = { en_gestion: "En gestion", en_conception: "En conception", a_developper: "À développer" };
-  const sy = D.marche.synthese || {};
   document.getElementById("liste-fonds").innerHTML = `<ul>${((D.gamme && D.gamme.fonds) || []).map(f => {
-    const actif = f.statut === "en_gestion" && f.id === FONDS;
+    const L = LIVRES[f.id], actif = !!L, lance = estLance(L), sy = lance ? L.marche.synthese : {};
     const corps = `<span class="mf-nom">${esc(f.nom)}</span>${f.strategie && f.strategie !== f.nom ? `<span class="mf-strat">${esc(f.strategie)}</span>` : ""}`;
-    const droite = actif ? `<span class="mf-vl"><b class="num">${fmt(vlBase100(sy), 2)}</b><span class="${cls(sy.perf_pct)}">${pct(sy.perf_pct, 2)}</span></span>` : `<span class="mf-st">${STATUT[f.statut] || ""}</span>`;
-    return `<li data-c="${esc(f.couleur || "")}">${actif ? `<a href="#${esc(f.id)}"${VUES_FONDS.includes(vueCourante) ? ' aria-current="page"' : ""}>${corps}${droite}</a>` : `<span class="mf-off">${corps}${droite}</span>`}</li>`;
+    const droite = lance ? `<span class="mf-vl"><b class="num">${fmt(vlBase100(sy), 2)}</b><span class="${cls(sy.perf_pct)}">${pct(sy.perf_pct, 2)}</span></span>` : `<span class="mf-st">${statutFonds(f)}</span>`;
+    return `<li data-c="${esc(f.couleur || "")}">${actif ? `<a href="#${esc(f.id)}"${f.id === FONDS && VUES_FONDS.includes(vueCourante) ? ' aria-current="page"' : ""}>${corps}${droite}</a>` : `<span class="mf-off">${corps}${droite}</span>`}</li>`;
   }).join("")}</ul><a class="mf-all" href="#gamme">Voir la gamme et les règles communes</a>`;
 }
 function menuFonds(ouvrir) {
@@ -1806,17 +2072,21 @@ document.addEventListener("keydown", ev => {
 
 function route() {
   let h = decodeURIComponent(location.hash.slice(1));
-  if (h.startsWith("f-")) {
+  if (h.startsWith("f-") || h.startsWith("q-")) {
+    choisirFonds(h[0] === "q" ? QVA : GARP);
     if (!vueCourante || !VUES_FONDS.includes(vueCourante)) montrer("portefeuille");
     const p = (D.portfolio.positions || []).find(x => slug(x.ticker) === h.slice(2));
     if (p) ouvrirFiche(p.ticker, false);
     return;
   }
   fermerFiche(false);
-  if (h.startsWith(FONDS)) h = h.slice(FONDS.length + 1) || "portefeuille";
+  const id = [QVA, GARP].find(f => LIVRES[f] && (h === f || h.startsWith(f + "/")));
+  const avant = FONDS;
+  if (id) { choisirFonds(id); h = h.slice(id.length + 1) || "portefeuille"; if (!VUES_FONDS.includes(h)) h = "portefeuille"; }
   else if (h === "gerant" || h === "apropos") h = "apropos";
-  else if (!VUES_FONDS.includes(h)) h = "gamme";   // anciens liens (#journal, #methode…) : vues du fonds GARP
-  if (vueCourante && vueCourante !== h) window.scrollTo(0, 0);
+  else if (VUES_FONDS.includes(h)) choisirFonds(GARP);
+  else h = "gamme";   // anciens liens (#journal, #methode…) : vues du fonds GARP
+  if (vueCourante && (vueCourante !== h || avant !== FONDS)) window.scrollTo(0, 0);
   montrer(h);
 }
 
@@ -1850,11 +2120,18 @@ function audience(code) {
 /* ------------------------------------------------------------------ */
 /* Démarrage                                                           */
 /* ------------------------------------------------------------------ */
-Promise.all(FICHIERS.map(f => fetch(`data/${f}.json`, { cache: "no-cache" })
-  .then(r => r.ok ? r.json() : (["backtest", "marche", "performance", "gamme", "fiches"].includes(f) ? {} : Promise.reject(new Error(f))))))
+Promise.all([...FICHIERS.map(f => fetch(`data/${f}.json`, { cache: "no-cache" })
+  .then(r => r.ok ? r.json() : (["backtest", "marche", "performance", "gamme", "fiches"].includes(f) ? {} : Promise.reject(new Error(f))))),
+  ...FICHIERS_VALUE.map(f => fetch(`data/value/${f}.json`, { cache: "no-cache" }).then(r => r.ok ? r.json() : null).catch(() => null))])
   .then(res => {
     FICHIERS.forEach((f, i) => D[f] = res[i] || {});
-    D.marche.positions = D.marche.positions || {};
+    const V = {}; FICHIERS_VALUE.forEach((f, i) => V[f] = res[FICHIERS.length + i]);
+    const livre = (site, o) => ({ site, selection: o.selection || {}, portfolio: o.portfolio || {}, journal: o.journal || {}, marche: { ...(o.marche || {}), positions: (o.marche || {}).positions || {} },
+      performance: o.performance || {}, fiches: o.fiches || {} });
+    LIVRES[GARP] = livre(D.site, D);
+    // Sans fichier de paramètres publié, le fonds reste une ligne de la gamme, sans page.
+    if (V.fonds) LIVRES[QVA] = livre({ ...D.site, accroche: "", ...V.fonds }, V);
+    Object.assign(D, LIVRES[GARP]);
     renderHeader();
     route();
     audience(D.site.goatcounter);

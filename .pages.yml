@@ -35,7 +35,6 @@ content:
         type: object
         fields:
           - { name: nom, label: Nom du fonds, type: string }
-          - { name: isin, label: ISIN, type: string }
           - { name: ticker, label: "Ticker Yahoo (coté en euros)", type: string }
           - name: date_debut
             label: "Date de mise en place (liquidités placées à la clôture de ce jour)"

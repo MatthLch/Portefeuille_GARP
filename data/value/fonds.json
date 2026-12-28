@@ -1,0 +1,11 @@
+{
+  "date_lancement": null,
+  "capital_initial": 100000,
+  "devise_portefeuille": "EUR",
+  "frais_transaction_pct": 0.1,
+  "benchmark_nom": "50 % MSCI Europe Small Cap Value Weighted (ETF ZPRX) + 50 % MSCI USA Small Cap Value Weighted (ETF ZPRV), en euros, dividendes réinvestis, rééquilibré chaque mois",
+  "benchmark_court": "MSCI petites valeurs, style value, Europe et États-Unis",
+  "monetaire": {
+    "nom": "iShares EUR Cash UCITS ETF (Acc)"
+  }
+}

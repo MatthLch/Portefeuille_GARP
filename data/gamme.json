@@ -17,9 +17,8 @@
       "strategie": "Quality Value",
       "description": "Petites et moyennes valeurs rentables et en croissance, achetées parmi les moins chères de leur marché et conservées tant que la thèse tient.",
       "univers": "Europe et Amérique du Nord, capitalisation de 150 M€ à 10 Md€",
-      "statut": "en_conception",
-      "couleur": "value",
-      "note": "Charte rédigée, calibrage européen en cours"
+      "statut": "en_preparation",
+      "couleur": "value"
     },
     {
       "id": "obligataire",
