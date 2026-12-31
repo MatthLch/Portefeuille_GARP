@@ -142,38 +142,38 @@
   },
   "2026-12": {
    "debut": "2026-12-01",
-   "fin": "2026-12-30",
-   "complet": false,
+   "fin": "2026-12-31",
+   "complet": true,
    "valeur_debut": 99914.57,
-   "valeur_fin": 100665.53,
-   "vl_base100": 100.666,
-   "perf_pct": 0.752,
-   "perf_annee_pct": 0.666,
-   "perf_lancement_pct": 0.666,
-   "perf_benchmark_pct": 3.047,
+   "valeur_fin": 100638.23,
+   "vl_base100": 100.638,
+   "perf_pct": 0.724,
+   "perf_annee_pct": 0.638,
+   "perf_lancement_pct": 0.638,
+   "perf_benchmark_pct": 2.487,
    "contributions_pct": {
     "2124.T": 0.167,
     "3092.T": -0.12,
     "4527.T": 0.009,
     "4732.T": 0.006,
-    "AUTO.L": 0.429,
+    "AUTO.L": 0.419,
     "EVO.ST": 0.124,
     "FHI": 0.005,
-    "MC.PA": -0.074,
-    "RMV.L": 0.043
+    "MC.PA": -0.086,
+    "RMV.L": 0.038
    },
    "poids_fin_pct": {
     "2124.T": 4.69,
     "EVO.ST": 4.74,
-    "AUTO.L": 4.85,
+    "AUTO.L": 4.8,
     "FHI": 4.33,
     "RMV.L": 4.31,
     "3092.T": 1.4,
-    "MC.PA": 1.39,
+    "MC.PA": 1.38,
     "4732.T": 1.5,
     "4527.T": 1.5
    },
-   "exposition_fin_pct": 28.71,
+   "exposition_fin_pct": 28.66,
    "monetaire_pct": 0.164,
    "mouvements": [
     {
@@ -198,25 +198,25 @@
      "poids_pct": 1.5
     }
    ],
-   "perf_benchmark_lancement_pct": 2.024,
-   "perf_benchmark_annee_pct": 2.024
+   "perf_benchmark_lancement_pct": 1.47,
+   "perf_benchmark_annee_pct": 1.47
   }
  },
- "maj": "2026-12-30",
+ "maj": "2026-12-31",
  "devise": "EUR",
  "synthese": {
-  "valeur": 100665.53,
-  "perf_pct": 0.67,
-  "perf_benchmark_pct": 2.02,
-  "volatilite_pct": 2.22,
+  "valeur": 100638.23,
+  "perf_pct": 0.64,
+  "perf_benchmark_pct": 1.47,
+  "volatilite_pct": 2.2,
   "drawdown_max_pct": -0.91,
-  "cash_pct": 71.29,
-  "taux_deploiement_pct": 28.71,
+  "cash_pct": 71.34,
+  "taux_deploiement_pct": 28.66,
   "monetaire_actif": true,
   "revenus_monetaire": 163.55,
-  "dividendes_encaisses": 98.02,
+  "dividendes_encaisses": 133.25,
   "nb_lignes": 9,
-  "jours": 69
+  "jours": 70
  },
  "positions": {
   "2124.T": {
@@ -296,15 +296,15 @@
      "poids_pct": 3.0
     }
    ],
-   "cours_actuel": 581.4,
-   "date_cours": "2026-12-30",
-   "perf_locale_pct": 8.55,
-   "perf_base_pct": 8.39,
-   "contribution_pct": 0.38,
+   "cours_actuel": 576.0,
+   "date_cours": "2026-12-31",
+   "perf_locale_pct": 7.54,
+   "perf_base_pct": 8.17,
+   "contribution_pct": 0.37,
    "investi_pct": 4.5,
-   "valeur": 4877.67,
-   "dividendes": 0.0,
-   "poids_actuel_pct": 4.85
+   "valeur": 4832.36,
+   "dividendes": 35.24,
+   "poids_actuel_pct": 4.8
   },
   "FHI": {
    "jour_execution": "2026-11-10",
@@ -354,13 +354,13 @@
      "poids_pct": 2.25
     }
    ],
-   "cours_actuel": 550.2,
-   "date_cours": "2026-12-30",
-   "perf_locale_pct": -3.29,
-   "perf_base_pct": -3.5,
+   "cours_actuel": 549.6,
+   "date_cours": "2026-12-31",
+   "perf_locale_pct": -3.39,
+   "perf_base_pct": -3.6,
    "contribution_pct": -0.16,
    "investi_pct": 4.5,
-   "valeur": 4342.65,
+   "valeur": 4337.91,
    "dividendes": 0.0,
    "poids_actuel_pct": 4.31
   },
@@ -400,15 +400,15 @@
      "poids_pct": 1.5
     }
    ],
-   "cours_actuel": 370.75,
-   "date_cours": "2026-12-30",
-   "perf_locale_pct": -6.32,
-   "perf_base_pct": -5.02,
-   "contribution_pct": -0.08,
+   "cours_actuel": 367.45,
+   "date_cours": "2026-12-31",
+   "perf_locale_pct": -7.15,
+   "perf_base_pct": -5.86,
+   "contribution_pct": -0.09,
    "investi_pct": 1.5,
-   "valeur": 1403.84,
+   "valeur": 1391.34,
    "dividendes": 20.83,
-   "poids_actuel_pct": 1.39
+   "poids_actuel_pct": 1.38
   },
   "4732.T": {
    "jour_execution": "2026-12-08",
@@ -508,7 +508,8 @@
    "2026-12-25",
    "2026-12-28",
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ],
   "portefeuille": [
    99.998,
@@ -560,7 +561,8 @@
    100.502,
    100.496,
    100.616,
-   100.666
+   100.666,
+   100.638
   ],
   "benchmark": [
    100.0,
@@ -612,7 +614,8 @@
    101.632,
    101.839,
    102.093,
-   102.024
+   102.024,
+   101.47
   ],
   "monetaire": [
    100.0,
@@ -664,6 +667,7 @@
    100.4665,
    100.5048,
    100.5073,
+   100.5291,
    100.5291
   ],
   "exposition": [
@@ -716,7 +720,8 @@
    0.27226,
    0.27194,
    0.28693,
-   0.28713
+   0.28713,
+   0.28659
   ],
   "rendement_liquidites": [
    0.0,
@@ -768,7 +773,8 @@
    0.0,
    0.0003816,
    2.54e-05,
-   0.0002161
+   0.0002161,
+   0.0
   ]
  },
  "avertissements": []
