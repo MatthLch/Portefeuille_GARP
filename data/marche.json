@@ -213,7 +213,7 @@
   "cash_pct": 71.29,
   "taux_deploiement_pct": 28.71,
   "monetaire_actif": true,
-  "revenus_monetaire": 163.56,
+  "revenus_monetaire": 163.55,
   "dividendes_encaisses": 98.02,
   "nb_lignes": 9,
   "jours": 69
@@ -302,7 +302,7 @@
    "perf_base_pct": 8.39,
    "contribution_pct": 0.38,
    "investi_pct": 4.5,
-   "valeur": 4877.66,
+   "valeur": 4877.67,
    "dividendes": 0.0,
    "poids_actuel_pct": 4.85
   },
@@ -768,7 +768,7 @@
    0.0,
    0.0003816,
    2.54e-05,
-   0.0002162
+   0.0002161
   ]
  },
  "avertissements": []
